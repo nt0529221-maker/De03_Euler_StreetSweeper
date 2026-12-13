@@ -1,0 +1,31 @@
+﻿edge_id,u,v,road_name,road_type,length_m,unit,is_duplicated
+E01,N01,N02,Đường Nguyễn Xí (đoạn BXMĐ – ĐBL),Trục chính,360,m,False
+E02,N03,N04,Đường Lê Quang Định (Chu Văn An – PVT),Trục chính,380,m,False
+E03,N04,N05,Đường Phạm Văn Đồng (đoạn Bình Lợi),Trục chính,420,m,False
+E04,N06,N07,Đường Bùi Đình Túy (đoạn Tây),Đường nội khu,340,m,False
+E05,N07,N08,Đường Bùi Đình Túy – Bạch Đằng,Đường nội khu,260,m,False
+E06,N08,N09,Đường Bạch Đằng (Phan Đăng Lưu – XVNT),Trục chính,350,m,False
+E07,N09,N10,Đường Xô Viết Nghệ Tĩnh (Bạch Đằng – UVK),Trục chính,360,m,False
+E08,N11,N12,Đường Điện Biên Phủ (ĐBL – Hàng Xanh),Trục chính,350,m,False
+E09,N12,N13,Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH),Trục chính,320,m,False
+E10,N13,N14,Đường Điện Biên Phủ (Cổng UTH – D2),Trục chính,310,m,False
+E11,N14,N15,Đường Điện Biên Phủ (D2 – Ung Văn Khiêm),Trục chính,430,m,False
+E12,N16,N17,Đường Trường Sa (Cầu Bông – Cầu ĐBP),Đường ven kênh,360,m,False
+E13,N18,N19,Đường Nguyễn Hữu Cảnh (Võ Oanh – D2),Trục chính,380,m,False
+E14,N19,N20,Đường Nguyễn Hữu Cảnh (D2 – Cầu Sài Gòn),Trục chính,410,m,False
+E15,N01,N06,Đường Đinh Bộ Lĩnh (BXMĐ – Bùi Đình Túy),Trục chính,450,m,False
+E16,N11,N16,Đường Đinh Bộ Lĩnh – Trường Sa,Đường kết nối,430,m,False
+E17,N02,N07,Đường Phan Chu Trinh (Nguyễn Xí – BĐT),Đường nội khu,420,m,False
+E18,N07,N12,Đường Bạch Đằng nối dài – Hàng Xanh,Đường nội khu,460,m,False
+E19,N12,N17,Đường Xô Viết Nghệ Tĩnh (Hàng Xanh – Trường Sa),Trục chính,440,m,False
+E20,N03,N08,Đường Nơ Trang Long – Phan Đăng Lưu,Trục chính,410,m,False
+E21,N08,N13,Đường Võ Oanh (Bạch Đằng – Cổng UTH),Đường nội khu,450,m,False
+E22,N13,N18,Đường Võ Oanh (Cổng UTH – Nguyễn Hữu Cảnh),Đường nội khu,430,m,False
+E23,N04,N09,Đường Đinh Bộ Lĩnh nhánh Đông – XVNT,Đường kết nối,440,m,False
+E24,N09,N14,Đường Nguyễn Gia Trí (D2 Bắc),Đường nội khu,520,m,False
+E25,N14,N19,Đường Nguyễn Gia Trí (D2 Nam),Đường nội khu,420,m,False
+E26,N05,N10,Đường Bình Quới – Ung Văn Khiêm Bắc,Đường ven kênh,470,m,False
+E27,N10,N15,Đường Ung Văn Khiêm (XVNT – ĐBP),Trục chính,450,m,False
+E28,N15,N20,Đường Tân Cảng – Cầu Sài Gòn,Đường ven kênh,440,m,False
+E29,N04,N10,Đường ven rạch Xuyên Tâm Bắc,Đường ven kênh,560,m,False
+E30,N15,N19,Đường Tân Cảng – Nguyễn Hữu Cảnh,Đường kết nối,540,m,False

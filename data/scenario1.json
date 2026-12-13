@@ -1,0 +1,516 @@
+{
+  "name": "Kịch bản 1 — Khu vực Bắc Bình Thạnh (Thỏa Euler: 0 đỉnh lẻ)",
+  "description": "Mạng lưới đô thị mô phỏng 20 ngã tư và 30 đoạn đường quanh khu vực Trường ĐH GTVT TP.HCM (Bình Thạnh). Tất cả 20 đỉnh đều có bậc chẵn (10 đỉnh bậc 2, 10 đỉnh bậc 4), liên thông hoàn toàn -> tồn tại Chu trình Euler khép kín với 0% quãng đường đi lặp.",
+  "unit": "m",
+  "default_start": "N01",
+  "num_nodes": 20,
+  "num_edges": 30,
+  "total_length": 12360.0,
+  "is_connected": true,
+  "is_all_nodes_connected": true,
+  "odd_vertices": [],
+  "nodes": [
+    {
+      "id": "N01",
+      "name": "Trạm tập kết xe – BXMĐ cũ",
+      "zone": "Phường 26",
+      "node_type": "Trạm tập kết xe quét rác",
+      "x": 10,
+      "y": 86,
+      "degree": 2,
+      "is_odd": false
+    },
+    {
+      "id": "N02",
+      "name": "Ngã tư Đinh Bộ Lĩnh – Nguyễn Xí",
+      "zone": "Phường 26",
+      "node_type": "Ngã tư chính",
+      "x": 30,
+      "y": 88,
+      "degree": 2,
+      "is_odd": false
+    },
+    {
+      "id": "N03",
+      "name": "Ngã tư Chu Văn An – Nơ Trang Long",
+      "zone": "Phường 12",
+      "node_type": "Ngã tư chính",
+      "x": 50,
+      "y": 86,
+      "degree": 2,
+      "is_odd": false
+    },
+    {
+      "id": "N04",
+      "name": "Ngã tư Phan Văn Trị – Lê Quang Định",
+      "zone": "Phường 11",
+      "node_type": "Ngã tư trọng điểm",
+      "x": 70,
+      "y": 88,
+      "degree": 4,
+      "is_odd": false
+    },
+    {
+      "id": "N05",
+      "name": "Vòng xoay Bình Lợi – Phạm Văn Đồng",
+      "zone": "Phường 13",
+      "node_type": "Nút giao cửa ngõ",
+      "x": 90,
+      "y": 84,
+      "degree": 2,
+      "is_odd": false
+    },
+    {
+      "id": "N06",
+      "name": "Ngã tư Đinh Bộ Lĩnh – Bùi Đình Túy",
+      "zone": "Phường 24",
+      "node_type": "Ngã tư chính",
+      "x": 10,
+      "y": 62,
+      "degree": 2,
+      "is_odd": false
+    },
+    {
+      "id": "N07",
+      "name": "Ngã tư Bùi Đình Túy – Phan Chu Trinh",
+      "zone": "Phường 24",
+      "node_type": "Ngã tư nội khu",
+      "x": 30,
+      "y": 64,
+      "degree": 4,
+      "is_odd": false
+    },
+    {
+      "id": "N08",
+      "name": "Ngã tư Phan Đăng Lưu – Bạch Đằng",
+      "zone": "Phường 14",
+      "node_type": "Ngã tư chính",
+      "x": 50,
+      "y": 62,
+      "degree": 4,
+      "is_odd": false
+    },
+    {
+      "id": "N09",
+      "name": "Ngã tư Xô Viết Nghệ Tĩnh – Bạch Đằng",
+      "zone": "Phường 25",
+      "node_type": "Ngã tư trọng điểm",
+      "x": 70,
+      "y": 64,
+      "degree": 4,
+      "is_odd": false
+    },
+    {
+      "id": "N10",
+      "name": "Ngã tư Ung Văn Khiêm – XVNT",
+      "zone": "Phường 25",
+      "node_type": "Ngã tư chính",
+      "x": 90,
+      "y": 60,
+      "degree": 4,
+      "is_odd": false
+    },
+    {
+      "id": "N11",
+      "name": "Ngã tư Điện Biên Phủ – Đinh Bộ Lĩnh",
+      "zone": "Phường 15",
+      "node_type": "Ngã tư chính",
+      "x": 10,
+      "y": 38,
+      "degree": 2,
+      "is_odd": false
+    },
+    {
+      "id": "N12",
+      "name": "Vòng xoay Hàng Xanh",
+      "zone": "Phường 21",
+      "node_type": "Vòng xoay trọng điểm",
+      "x": 30,
+      "y": 40,
+      "degree": 4,
+      "is_odd": false
+    },
+    {
+      "id": "N13",
+      "name": "Ngã tư Điện Biên Phủ – Võ Oanh (Cổng UTH)",
+      "zone": "Phường 25",
+      "node_type": "Nút giao UTH",
+      "x": 50,
+      "y": 38,
+      "degree": 4,
+      "is_odd": false
+    },
+    {
+      "id": "N14",
+      "name": "Ngã tư Điện Biên Phủ – Nguyễn Gia Trí (D2)",
+      "zone": "Phường 25",
+      "node_type": "Ngã tư trọng điểm",
+      "x": 70,
+      "y": 40,
+      "degree": 4,
+      "is_odd": false
+    },
+    {
+      "id": "N15",
+      "name": "Ngã tư Điện Biên Phủ – Ung Văn Khiêm",
+      "zone": "Phường 25",
+      "node_type": "Ngã tư chính",
+      "x": 90,
+      "y": 36,
+      "degree": 4,
+      "is_odd": false
+    },
+    {
+      "id": "N16",
+      "name": "Ngã tư Trường Sa – Cầu Bông",
+      "zone": "Phường 17",
+      "node_type": "Giao lộ ven kênh",
+      "x": 10,
+      "y": 14,
+      "degree": 2,
+      "is_odd": false
+    },
+    {
+      "id": "N17",
+      "name": "Ngã tư Trường Sa – Cầu Điện Biên Phủ",
+      "zone": "Phường 17",
+      "node_type": "Giao lộ ven kênh",
+      "x": 30,
+      "y": 12,
+      "degree": 2,
+      "is_odd": false
+    },
+    {
+      "id": "N18",
+      "name": "Ngã tư Nguyễn Hữu Cảnh – Võ Oanh",
+      "zone": "Phường 22",
+      "node_type": "Ngã tư nội khu",
+      "x": 50,
+      "y": 14,
+      "degree": 2,
+      "is_odd": false
+    },
+    {
+      "id": "N19",
+      "name": "Ngã tư Nguyễn Hữu Cảnh – D2 nối dài",
+      "zone": "Phường 22",
+      "node_type": "Ngã tư chính",
+      "x": 70,
+      "y": 12,
+      "degree": 4,
+      "is_odd": false
+    },
+    {
+      "id": "N20",
+      "name": "Cầu Sài Gòn – Công viên Vinhomes",
+      "zone": "Phường 22",
+      "node_type": "Nút giao ven sông",
+      "x": 90,
+      "y": 16,
+      "degree": 2,
+      "is_odd": false
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "E01",
+      "u": "N01",
+      "v": "N02",
+      "road_name": "Đường Nguyễn Xí (đoạn BXMĐ – ĐBL)",
+      "road_type": "Trục chính",
+      "length_m": 360.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E02",
+      "u": "N03",
+      "v": "N04",
+      "road_name": "Đường Lê Quang Định (Chu Văn An – PVT)",
+      "road_type": "Trục chính",
+      "length_m": 380.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E03",
+      "u": "N04",
+      "v": "N05",
+      "road_name": "Đường Phạm Văn Đồng (đoạn Bình Lợi)",
+      "road_type": "Trục chính",
+      "length_m": 420.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E04",
+      "u": "N06",
+      "v": "N07",
+      "road_name": "Đường Bùi Đình Túy (đoạn Tây)",
+      "road_type": "Đường nội khu",
+      "length_m": 340.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E05",
+      "u": "N07",
+      "v": "N08",
+      "road_name": "Đường Bùi Đình Túy – Bạch Đằng",
+      "road_type": "Đường nội khu",
+      "length_m": 260.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E06",
+      "u": "N08",
+      "v": "N09",
+      "road_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)",
+      "road_type": "Trục chính",
+      "length_m": 350.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E07",
+      "u": "N09",
+      "v": "N10",
+      "road_name": "Đường Xô Viết Nghệ Tĩnh (Bạch Đằng – UVK)",
+      "road_type": "Trục chính",
+      "length_m": 360.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E08",
+      "u": "N11",
+      "v": "N12",
+      "road_name": "Đường Điện Biên Phủ (ĐBL – Hàng Xanh)",
+      "road_type": "Trục chính",
+      "length_m": 350.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E09",
+      "u": "N12",
+      "v": "N13",
+      "road_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH)",
+      "road_type": "Trục chính",
+      "length_m": 320.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E10",
+      "u": "N13",
+      "v": "N14",
+      "road_name": "Đường Điện Biên Phủ (Cổng UTH – D2)",
+      "road_type": "Trục chính",
+      "length_m": 310.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E11",
+      "u": "N14",
+      "v": "N15",
+      "road_name": "Đường Điện Biên Phủ (D2 – Ung Văn Khiêm)",
+      "road_type": "Trục chính",
+      "length_m": 430.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E12",
+      "u": "N16",
+      "v": "N17",
+      "road_name": "Đường Trường Sa (Cầu Bông – Cầu ĐBP)",
+      "road_type": "Đường ven kênh",
+      "length_m": 360.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E13",
+      "u": "N18",
+      "v": "N19",
+      "road_name": "Đường Nguyễn Hữu Cảnh (Võ Oanh – D2)",
+      "road_type": "Trục chính",
+      "length_m": 380.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E14",
+      "u": "N19",
+      "v": "N20",
+      "road_name": "Đường Nguyễn Hữu Cảnh (D2 – Cầu Sài Gòn)",
+      "road_type": "Trục chính",
+      "length_m": 410.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E15",
+      "u": "N01",
+      "v": "N06",
+      "road_name": "Đường Đinh Bộ Lĩnh (BXMĐ – Bùi Đình Túy)",
+      "road_type": "Trục chính",
+      "length_m": 450.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E16",
+      "u": "N11",
+      "v": "N16",
+      "road_name": "Đường Đinh Bộ Lĩnh – Trường Sa",
+      "road_type": "Đường kết nối",
+      "length_m": 430.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E17",
+      "u": "N02",
+      "v": "N07",
+      "road_name": "Đường Phan Chu Trinh (Nguyễn Xí – BĐT)",
+      "road_type": "Đường nội khu",
+      "length_m": 420.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E18",
+      "u": "N07",
+      "v": "N12",
+      "road_name": "Đường Bạch Đằng nối dài – Hàng Xanh",
+      "road_type": "Đường nội khu",
+      "length_m": 460.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E19",
+      "u": "N12",
+      "v": "N17",
+      "road_name": "Đường Xô Viết Nghệ Tĩnh (Hàng Xanh – Trường Sa)",
+      "road_type": "Trục chính",
+      "length_m": 440.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E20",
+      "u": "N03",
+      "v": "N08",
+      "road_name": "Đường Nơ Trang Long – Phan Đăng Lưu",
+      "road_type": "Trục chính",
+      "length_m": 410.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E21",
+      "u": "N08",
+      "v": "N13",
+      "road_name": "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+      "road_type": "Đường nội khu",
+      "length_m": 450.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E22",
+      "u": "N13",
+      "v": "N18",
+      "road_name": "Đường Võ Oanh (Cổng UTH – Nguyễn Hữu Cảnh)",
+      "road_type": "Đường nội khu",
+      "length_m": 430.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E23",
+      "u": "N04",
+      "v": "N09",
+      "road_name": "Đường Đinh Bộ Lĩnh nhánh Đông – XVNT",
+      "road_type": "Đường kết nối",
+      "length_m": 440.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E24",
+      "u": "N09",
+      "v": "N14",
+      "road_name": "Đường Nguyễn Gia Trí (D2 Bắc)",
+      "road_type": "Đường nội khu",
+      "length_m": 520.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E25",
+      "u": "N14",
+      "v": "N19",
+      "road_name": "Đường Nguyễn Gia Trí (D2 Nam)",
+      "road_type": "Đường nội khu",
+      "length_m": 420.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E26",
+      "u": "N05",
+      "v": "N10",
+      "road_name": "Đường Bình Quới – Ung Văn Khiêm Bắc",
+      "road_type": "Đường ven kênh",
+      "length_m": 470.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E27",
+      "u": "N10",
+      "v": "N15",
+      "road_name": "Đường Ung Văn Khiêm (XVNT – ĐBP)",
+      "road_type": "Trục chính",
+      "length_m": 450.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E28",
+      "u": "N15",
+      "v": "N20",
+      "road_name": "Đường Tân Cảng – Cầu Sài Gòn",
+      "road_type": "Đường ven kênh",
+      "length_m": 440.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E29",
+      "u": "N04",
+      "v": "N10",
+      "road_name": "Đường ven rạch Xuyên Tâm Bắc",
+      "road_type": "Đường ven kênh",
+      "length_m": 560.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E30",
+      "u": "N15",
+      "v": "N19",
+      "road_name": "Đường Tân Cảng – Nguyễn Hữu Cảnh",
+      "road_type": "Đường kết nối",
+      "length_m": 540.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    }
+  ]
+}

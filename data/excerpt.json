@@ -1,0 +1,99 @@
+{
+  "name": "Ví dụ 1 — Trích đoạn đề bài (4 ngã tư A–D)",
+  "description": "Ví dụ trích đoạn trong Ngân hàng đề tài BTL UTH (trang 9–10): bậc của A=2, B=3, C=2, D=1; có đúng 2 đỉnh bậc lẻ (B và D) nên chỉ tồn tại đường đi Euler không khép kín, bắt đầu tại B hoặc D.",
+  "unit": "đoạn",
+  "default_start": "B",
+  "num_nodes": 4,
+  "num_edges": 4,
+  "total_length": 4.0,
+  "is_connected": true,
+  "is_all_nodes_connected": true,
+  "odd_vertices": [
+    "B",
+    "D"
+  ],
+  "nodes": [
+    {
+      "id": "A",
+      "name": "Ngã tư A",
+      "zone": "Ví dụ đề bài",
+      "node_type": "Ngã tư mẫu",
+      "x": 22,
+      "y": 74,
+      "degree": 2,
+      "is_odd": false
+    },
+    {
+      "id": "B",
+      "name": "Ngã tư B",
+      "zone": "Ví dụ đề bài",
+      "node_type": "Ngã tư mẫu",
+      "x": 54,
+      "y": 52,
+      "degree": 3,
+      "is_odd": true
+    },
+    {
+      "id": "C",
+      "name": "Ngã tư C",
+      "zone": "Ví dụ đề bài",
+      "node_type": "Ngã tư mẫu",
+      "x": 22,
+      "y": 26,
+      "degree": 2,
+      "is_odd": false
+    },
+    {
+      "id": "D",
+      "name": "Ngã tư D",
+      "zone": "Ví dụ đề bài",
+      "node_type": "Ngã tư mẫu",
+      "x": 84,
+      "y": 52,
+      "degree": 1,
+      "is_odd": true
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "E1",
+      "u": "A",
+      "v": "B",
+      "road_name": "Đoạn đường A–B",
+      "road_type": "Đoạn đường mẫu",
+      "length_m": 1.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E2",
+      "u": "B",
+      "v": "C",
+      "road_name": "Đoạn đường B–C",
+      "road_type": "Đoạn đường mẫu",
+      "length_m": 1.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E3",
+      "u": "C",
+      "v": "A",
+      "road_name": "Đoạn đường C–A",
+      "road_type": "Đoạn đường mẫu",
+      "length_m": 1.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E4",
+      "u": "B",
+      "v": "D",
+      "road_name": "Đoạn đường B–D",
+      "road_type": "Đoạn đường mẫu",
+      "length_m": 1.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    }
+  ]
+}

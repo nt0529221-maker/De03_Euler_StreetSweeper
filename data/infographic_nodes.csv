@@ -1,0 +1,7 @@
+﻿id,name,zone,node_type,x,y,degree,parity
+A,Giao lộ A,Infographic đề bài,Giao lộ mẫu,18,72,3,Lẻ
+B,Giao lộ B,Infographic đề bài,Giao lộ mẫu,50,72,3,Lẻ
+C,Giao lộ C,Infographic đề bài,Giao lộ mẫu,82,72,3,Lẻ
+D,Giao lộ D,Infographic đề bài,Giao lộ mẫu,18,28,2,Chẵn
+E,Giao lộ E,Infographic đề bài,Giao lộ mẫu,50,28,5,Lẻ
+F,Giao lộ F,Infographic đề bài,Giao lộ mẫu,82,28,2,Chẵn

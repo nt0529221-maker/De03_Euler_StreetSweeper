@@ -1,0 +1,5 @@
+﻿edge_id,u,v,road_name,road_type,length_m,unit,is_duplicated
+E1,A,B,Đoạn đường A–B,Đoạn đường mẫu,1,đoạn,False
+E2,B,C,Đoạn đường B–C,Đoạn đường mẫu,1,đoạn,False
+E3,C,A,Đoạn đường C–A,Đoạn đường mẫu,1,đoạn,False
+E4,B,D,Đoạn đường B–D,Đoạn đường mẫu,1,đoạn,False

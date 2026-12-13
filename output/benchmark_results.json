@@ -1,0 +1,151 @@
+{
+  "naive_vs_hierholzer": [
+    {
+      "slug": "excerpt",
+      "graph_name": "Ví dụ 1 — Trích đoạn đề bài (4 ngã tư A–D)",
+      "total_edges": 4,
+      "naive_covered": 4,
+      "naive_missed": 0,
+      "naive_coverage_pct": 100.0,
+      "hierholzer_covered": 4,
+      "hierholzer_splices": 0,
+      "hierholzer_coverage_pct": 100.0
+    },
+    {
+      "slug": "bowtie",
+      "graph_name": "Đồ thị Bowtie (2 tam giác chung đỉnh C)",
+      "total_edges": 6,
+      "naive_covered": 3,
+      "naive_missed": 3,
+      "naive_coverage_pct": 50.0,
+      "hierholzer_covered": 6,
+      "hierholzer_splices": 1,
+      "hierholzer_coverage_pct": 100.0
+    },
+    {
+      "slug": "scenario1",
+      "graph_name": "Kịch bản 1 — Khu vực Bắc Bình Thạnh (Thỏa Euler: 0 đỉnh lẻ)",
+      "total_edges": 30,
+      "naive_covered": 4,
+      "naive_missed": 26,
+      "naive_coverage_pct": 13.33,
+      "hierholzer_covered": 30,
+      "hierholzer_splices": 3,
+      "hierholzer_coverage_pct": 100.0
+    }
+  ],
+  "hierholzer_scaling": [
+    {
+      "grid": "5x4",
+      "num_nodes": 20,
+      "num_edges": 38,
+      "num_splices": 3,
+      "avg_time_ms": 0.1311,
+      "us_per_edge": 3.4511
+    },
+    {
+      "grid": "10x10",
+      "num_nodes": 100,
+      "num_edges": 196,
+      "num_splices": 8,
+      "avg_time_ms": 0.3286,
+      "us_per_edge": 1.6763
+    },
+    {
+      "grid": "20x20",
+      "num_nodes": 400,
+      "num_edges": 796,
+      "num_splices": 18,
+      "avg_time_ms": 1.3718,
+      "us_per_edge": 1.7234
+    },
+    {
+      "grid": "30x30",
+      "num_nodes": 900,
+      "num_edges": 1796,
+      "num_splices": 28,
+      "avg_time_ms": 3.3415,
+      "us_per_edge": 1.8605
+    }
+  ],
+  "dijkstra_vs_floyd_warshall": [
+    {
+      "grid": "5x4",
+      "num_nodes": 20,
+      "num_edges": 41,
+      "num_odd": 6,
+      "dijkstra_ms": 0.1811,
+      "floyd_warshall_ms": 0.5772,
+      "speedup_ratio": 3.19
+    },
+    {
+      "grid": "8x8",
+      "num_nodes": 64,
+      "num_edges": 127,
+      "num_odd": 6,
+      "dijkstra_ms": 0.3225,
+      "floyd_warshall_ms": 12.0567,
+      "speedup_ratio": 37.39
+    },
+    {
+      "grid": "12x12",
+      "num_nodes": 144,
+      "num_edges": 287,
+      "num_odd": 6,
+      "dijkstra_ms": 0.7531,
+      "floyd_warshall_ms": 149.1875,
+      "speedup_ratio": 198.1
+    },
+    {
+      "grid": "15x15",
+      "num_nodes": 225,
+      "num_edges": 451,
+      "num_odd": 6,
+      "dijkstra_ms": 1.3134,
+      "floyd_warshall_ms": 484.3774,
+      "speedup_ratio": 368.79
+    }
+  ],
+  "matching_exhaustive_vs_dp": [
+    {
+      "num_odd": 4,
+      "total_matchings": 3,
+      "exhaustive_ms": 0.0081,
+      "bitmask_dp_ms": 0.0094,
+      "speedup_ratio": 0.86,
+      "optimal_extra_m": 656.0
+    },
+    {
+      "num_odd": 6,
+      "total_matchings": 15,
+      "exhaustive_ms": 0.0301,
+      "bitmask_dp_ms": 0.0172,
+      "speedup_ratio": 1.74,
+      "optimal_extra_m": 893.0
+    },
+    {
+      "num_odd": 8,
+      "total_matchings": 105,
+      "exhaustive_ms": 0.2863,
+      "bitmask_dp_ms": 0.0475,
+      "speedup_ratio": 6.02,
+      "optimal_extra_m": 2100.0
+    },
+    {
+      "num_odd": 10,
+      "total_matchings": 945,
+      "exhaustive_ms": 2.4988,
+      "bitmask_dp_ms": 0.1501,
+      "speedup_ratio": 16.64,
+      "optimal_extra_m": 1962.0
+    },
+    {
+      "num_odd": 12,
+      "total_matchings": 10395,
+      "exhaustive_ms": null,
+      "bitmask_dp_ms": 0.4712,
+      "speedup_ratio": null,
+      "optimal_extra_m": 1756.0
+    }
+  ]
+}

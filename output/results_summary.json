@@ -1,0 +1,6447 @@
+{
+  "excerpt": {
+    "graph_name": "Ví dụ 1 — Trích đoạn đề bài (4 ngã tư A–D)",
+    "unit": "đoạn",
+    "shortest_path_algo": "dijkstra",
+    "euler_check": {
+      "status": "EULER_PATH",
+      "is_connected": true,
+      "num_components_active": 1,
+      "isolated_nodes": [],
+      "degrees": {
+        "A": 2,
+        "B": 3,
+        "C": 2,
+        "D": 1
+      },
+      "odd_vertices": [
+        "B",
+        "D"
+      ],
+      "even_vertices": [
+        "A",
+        "C"
+      ],
+      "valid_starts": [
+        "B",
+        "D"
+      ],
+      "conclusion": "Đồ thị liên thông và có đúng 2 đỉnh bậc lẻ (B, D) -> Tồn tại ĐƯỜNG ĐI EULER không khép kín (bắt buộc xuất phát tại B hoặc D)."
+    },
+    "needed_cpp": false,
+    "matching_method": "none",
+    "total_possible_matchings": 0,
+    "odd_vertices": [
+      "B",
+      "D"
+    ],
+    "odd_distance_matrix": {},
+    "num_matchings": 0,
+    "all_matchings": [],
+    "optimal_matching": null,
+    "greedy_matching": null,
+    "worst_matching": null,
+    "duplicated_edges": [],
+    "augmented_graph": {
+      "name": "Ví dụ 1 — Trích đoạn đề bài (4 ngã tư A–D)",
+      "description": "Ví dụ trích đoạn trong Ngân hàng đề tài BTL UTH (trang 9–10): bậc của A=2, B=3, C=2, D=1; có đúng 2 đỉnh bậc lẻ (B và D) nên chỉ tồn tại đường đi Euler không khép kín, bắt đầu tại B hoặc D.",
+      "unit": "đoạn",
+      "default_start": "B",
+      "num_nodes": 4,
+      "num_edges": 4,
+      "total_length": 4.0,
+      "is_connected": true,
+      "is_all_nodes_connected": true,
+      "odd_vertices": [
+        "B",
+        "D"
+      ],
+      "nodes": [
+        {
+          "id": "A",
+          "name": "Ngã tư A",
+          "zone": "Ví dụ đề bài",
+          "node_type": "Ngã tư mẫu",
+          "x": 22,
+          "y": 74,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "B",
+          "name": "Ngã tư B",
+          "zone": "Ví dụ đề bài",
+          "node_type": "Ngã tư mẫu",
+          "x": 54,
+          "y": 52,
+          "degree": 3,
+          "is_odd": true
+        },
+        {
+          "id": "C",
+          "name": "Ngã tư C",
+          "zone": "Ví dụ đề bài",
+          "node_type": "Ngã tư mẫu",
+          "x": 22,
+          "y": 26,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "D",
+          "name": "Ngã tư D",
+          "zone": "Ví dụ đề bài",
+          "node_type": "Ngã tư mẫu",
+          "x": 84,
+          "y": 52,
+          "degree": 1,
+          "is_odd": true
+        }
+      ],
+      "edges": [
+        {
+          "edge_id": "E1",
+          "u": "A",
+          "v": "B",
+          "road_name": "Đoạn đường A–B",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E2",
+          "u": "B",
+          "v": "C",
+          "road_name": "Đoạn đường B–C",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E3",
+          "u": "C",
+          "v": "A",
+          "road_name": "Đoạn đường C–A",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E4",
+          "u": "B",
+          "v": "D",
+          "road_name": "Đoạn đường B–D",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        }
+      ]
+    },
+    "euler_route": {
+      "status": "EULER_PATH",
+      "start_node": "B",
+      "end_node": "D",
+      "is_closed": false,
+      "num_edges_traversed": 4,
+      "node_path": [
+        "B",
+        "A",
+        "C",
+        "B",
+        "D"
+      ],
+      "edge_path": [
+        {
+          "edge_id": "E1",
+          "u": "A",
+          "v": "B",
+          "road_name": "Đoạn đường A–B",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E3",
+          "u": "C",
+          "v": "A",
+          "road_name": "Đoạn đường C–A",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E2",
+          "u": "B",
+          "v": "C",
+          "road_name": "Đoạn đường B–C",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E4",
+          "u": "B",
+          "v": "D",
+          "road_name": "Đoạn đường B–D",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        }
+      ],
+      "total_length": 4.0,
+      "original_length": 4.0,
+      "duplicated_length": 0,
+      "num_splices": 0,
+      "traces": [
+        {
+          "step": 0,
+          "action": "INIT",
+          "current_node": "B",
+          "next_node": null,
+          "edge_id": null,
+          "edge_name": "",
+          "edge_length": 0.0,
+          "is_duplicated": false,
+          "used_edges_count": 0,
+          "note": "Khởi tạo Stack với đỉnh xuất phát B (Ngã tư B)."
+        },
+        {
+          "step": 1,
+          "action": "TRAVERSE",
+          "current_node": "B",
+          "next_node": "A",
+          "edge_id": "E1",
+          "edge_name": "Đoạn đường A–B",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 1,
+          "note": "Đi tiếp từ B qua cạnh E1 (B->A, 1 đoạn), đẩy A vào Stack."
+        },
+        {
+          "step": 2,
+          "action": "TRAVERSE",
+          "current_node": "A",
+          "next_node": "C",
+          "edge_id": "E3",
+          "edge_name": "Đoạn đường C–A",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 2,
+          "note": "Đi tiếp từ A qua cạnh E3 (A->C, 1 đoạn), đẩy C vào Stack."
+        },
+        {
+          "step": 3,
+          "action": "TRAVERSE",
+          "current_node": "C",
+          "next_node": "B",
+          "edge_id": "E2",
+          "edge_name": "Đoạn đường B–C",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 3,
+          "note": "Đi tiếp từ C qua cạnh E2 (C->B, 1 đoạn), đẩy B vào Stack."
+        },
+        {
+          "step": 4,
+          "action": "TRAVERSE",
+          "current_node": "B",
+          "next_node": "D",
+          "edge_id": "E4",
+          "edge_name": "Đoạn đường B–D",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 4,
+          "note": "Đi tiếp từ B qua cạnh E4 (B->D, 1 đoạn), đẩy D vào Stack."
+        },
+        {
+          "step": 5,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "D",
+          "next_node": "B",
+          "edge_id": "E4",
+          "edge_name": "Đoạn đường B–D",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 4,
+          "note": "Đỉnh D hết cạnh chưa đi -> rút D khỏi Stack, chốt vào đầu lộ trình (đã chốt 1 đỉnh)."
+        },
+        {
+          "step": 6,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "B",
+          "next_node": "C",
+          "edge_id": "E2",
+          "edge_name": "Đoạn đường B–C",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 4,
+          "note": "Đỉnh B hết cạnh chưa đi -> rút B khỏi Stack, chốt vào đầu lộ trình (đã chốt 2 đỉnh)."
+        },
+        {
+          "step": 7,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "C",
+          "next_node": "A",
+          "edge_id": "E3",
+          "edge_name": "Đoạn đường C–A",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 4,
+          "note": "Đỉnh C hết cạnh chưa đi -> rút C khỏi Stack, chốt vào đầu lộ trình (đã chốt 3 đỉnh)."
+        },
+        {
+          "step": 8,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "A",
+          "next_node": "B",
+          "edge_id": "E1",
+          "edge_name": "Đoạn đường A–B",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 4,
+          "note": "Đỉnh A hết cạnh chưa đi -> rút A khỏi Stack, chốt vào đầu lộ trình (đã chốt 4 đỉnh)."
+        },
+        {
+          "step": 9,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "B",
+          "next_node": null,
+          "edge_id": null,
+          "edge_name": "",
+          "edge_length": 0.0,
+          "is_duplicated": false,
+          "used_edges_count": 4,
+          "note": "Đỉnh B hết cạnh chưa đi -> rút B khỏi Stack, chốt vào đầu lộ trình (đã chốt 5 đỉnh)."
+        }
+      ]
+    },
+    "ideal_length": 4.0,
+    "extra_length": 0,
+    "actual_length": 4.0,
+    "repeat_percentage": 0.0
+  },
+  "infographic": {
+    "graph_name": "Ví dụ 2 — Hình minh họa đề bài (6 giao lộ A–F)",
+    "unit": "đoạn",
+    "shortest_path_algo": "dijkstra",
+    "euler_check": {
+      "status": "NONE",
+      "is_connected": true,
+      "num_components_active": 1,
+      "isolated_nodes": [],
+      "degrees": {
+        "A": 3,
+        "B": 3,
+        "C": 3,
+        "D": 2,
+        "E": 5,
+        "F": 2
+      },
+      "odd_vertices": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "even_vertices": [
+        "D",
+        "F"
+      ],
+      "valid_starts": [],
+      "conclusion": "Đồ thị liên thông nhưng có 4 đỉnh bậc lẻ (A, B, C, E) > 2 -> KHÔNG thỏa điều kiện Euler; cần mở rộng bằng bài toán Người đưa thư Trung Hoa."
+    },
+    "needed_cpp": true,
+    "matching_method": "exhaustive",
+    "total_possible_matchings": 3,
+    "odd_vertices": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "odd_distance_matrix": {
+      "A": {
+        "A": 0.0,
+        "B": 1.0,
+        "C": 2.0,
+        "E": 1.0
+      },
+      "B": {
+        "A": 1.0,
+        "B": 0.0,
+        "C": 1.0,
+        "E": 1.0
+      },
+      "C": {
+        "A": 2.0,
+        "B": 1.0,
+        "C": 0.0,
+        "E": 1.0
+      },
+      "E": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "E": 0.0
+      }
+    },
+    "num_matchings": 3,
+    "all_matchings": [
+      {
+        "rank": 1,
+        "enum_index": 1,
+        "pairs": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "E"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "A",
+            "target": "B",
+            "distance": 1.0,
+            "hop_count": 1,
+            "node_path": [
+              "A",
+              "B"
+            ],
+            "edge_ids": [
+              "E1"
+            ],
+            "road_names": [
+              "Tuyến A–B"
+            ]
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "distance": 1.0,
+            "hop_count": 1,
+            "node_path": [
+              "C",
+              "E"
+            ],
+            "edge_ids": [
+              "E6"
+            ],
+            "road_names": [
+              "Tuyến chéo C–E"
+            ]
+          }
+        ],
+        "total_extra_length": 2.0,
+        "total_duplicated_edges": 2,
+        "is_optimal": true,
+        "is_greedy": true,
+        "is_worst": false
+      },
+      {
+        "rank": 2,
+        "enum_index": 3,
+        "pairs": [
+          [
+            "A",
+            "E"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "A",
+            "target": "E",
+            "distance": 1.0,
+            "hop_count": 1,
+            "node_path": [
+              "A",
+              "E"
+            ],
+            "edge_ids": [
+              "E4"
+            ],
+            "road_names": [
+              "Tuyến chéo A–E"
+            ]
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "distance": 1.0,
+            "hop_count": 1,
+            "node_path": [
+              "B",
+              "C"
+            ],
+            "edge_ids": [
+              "E2"
+            ],
+            "road_names": [
+              "Tuyến B–C"
+            ]
+          }
+        ],
+        "total_extra_length": 2.0,
+        "total_duplicated_edges": 2,
+        "is_optimal": true,
+        "is_greedy": false,
+        "is_worst": false
+      },
+      {
+        "rank": 3,
+        "enum_index": 2,
+        "pairs": [
+          [
+            "A",
+            "C"
+          ],
+          [
+            "B",
+            "E"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "A",
+            "target": "C",
+            "distance": 2.0,
+            "hop_count": 2,
+            "node_path": [
+              "A",
+              "B",
+              "C"
+            ],
+            "edge_ids": [
+              "E1",
+              "E2"
+            ],
+            "road_names": [
+              "Tuyến A–B",
+              "Tuyến B–C"
+            ]
+          },
+          {
+            "source": "B",
+            "target": "E",
+            "distance": 1.0,
+            "hop_count": 1,
+            "node_path": [
+              "B",
+              "E"
+            ],
+            "edge_ids": [
+              "E5"
+            ],
+            "road_names": [
+              "Tuyến B–E"
+            ]
+          }
+        ],
+        "total_extra_length": 3.0,
+        "total_duplicated_edges": 3,
+        "is_optimal": false,
+        "is_greedy": false,
+        "is_worst": true
+      }
+    ],
+    "optimal_matching": {
+      "rank": 1,
+      "enum_index": 1,
+      "pairs": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "E"
+        ]
+      ],
+      "pair_paths": [
+        {
+          "source": "A",
+          "target": "B",
+          "distance": 1.0,
+          "hop_count": 1,
+          "node_path": [
+            "A",
+            "B"
+          ],
+          "edge_ids": [
+            "E1"
+          ],
+          "road_names": [
+            "Tuyến A–B"
+          ]
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "distance": 1.0,
+          "hop_count": 1,
+          "node_path": [
+            "C",
+            "E"
+          ],
+          "edge_ids": [
+            "E6"
+          ],
+          "road_names": [
+            "Tuyến chéo C–E"
+          ]
+        }
+      ],
+      "total_extra_length": 2.0,
+      "total_duplicated_edges": 2,
+      "is_optimal": true,
+      "is_greedy": true,
+      "is_worst": false
+    },
+    "greedy_matching": {
+      "rank": 1,
+      "enum_index": 1,
+      "pairs": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "E"
+        ]
+      ],
+      "pair_paths": [
+        {
+          "source": "A",
+          "target": "B",
+          "distance": 1.0,
+          "hop_count": 1,
+          "node_path": [
+            "A",
+            "B"
+          ],
+          "edge_ids": [
+            "E1"
+          ],
+          "road_names": [
+            "Tuyến A–B"
+          ]
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "distance": 1.0,
+          "hop_count": 1,
+          "node_path": [
+            "C",
+            "E"
+          ],
+          "edge_ids": [
+            "E6"
+          ],
+          "road_names": [
+            "Tuyến chéo C–E"
+          ]
+        }
+      ],
+      "total_extra_length": 2.0,
+      "total_duplicated_edges": 2,
+      "is_optimal": true,
+      "is_greedy": true,
+      "is_worst": false
+    },
+    "worst_matching": {
+      "rank": 3,
+      "enum_index": 2,
+      "pairs": [
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "E"
+        ]
+      ],
+      "pair_paths": [
+        {
+          "source": "A",
+          "target": "C",
+          "distance": 2.0,
+          "hop_count": 2,
+          "node_path": [
+            "A",
+            "B",
+            "C"
+          ],
+          "edge_ids": [
+            "E1",
+            "E2"
+          ],
+          "road_names": [
+            "Tuyến A–B",
+            "Tuyến B–C"
+          ]
+        },
+        {
+          "source": "B",
+          "target": "E",
+          "distance": 1.0,
+          "hop_count": 1,
+          "node_path": [
+            "B",
+            "E"
+          ],
+          "edge_ids": [
+            "E5"
+          ],
+          "road_names": [
+            "Tuyến B–E"
+          ]
+        }
+      ],
+      "total_extra_length": 3.0,
+      "total_duplicated_edges": 3,
+      "is_optimal": false,
+      "is_greedy": false,
+      "is_worst": true
+    },
+    "duplicated_edges": [
+      {
+        "edge_id": "DUP01_E1",
+        "u": "A",
+        "v": "B",
+        "road_name": "Tuyến A–B (chạy lặp)",
+        "road_type": "Đoạn đường mẫu",
+        "length_m": 1.0,
+        "is_duplicated": true,
+        "source_edge_id": "E1"
+      },
+      {
+        "edge_id": "DUP02_E6",
+        "u": "C",
+        "v": "E",
+        "road_name": "Tuyến chéo C–E (chạy lặp)",
+        "road_type": "Đoạn đường mẫu",
+        "length_m": 1.0,
+        "is_duplicated": true,
+        "source_edge_id": "E6"
+      }
+    ],
+    "augmented_graph": {
+      "name": "Ví dụ 2 — Hình minh họa đề bài (6 giao lộ A–F) [Đã nhân đôi cạnh CPP]",
+      "description": "Đồ thị trong hình Infographic trang 9 đề bài: 6 giao lộ A–F và 9 đoạn đường hai chiều. Bậc các đỉnh: A=3, B=3, C=3, D=2, E=5, F=2 (4 đỉnh bậc lẻ: A, B, C, E) nên không tồn tại đường đi/chu trình Euler — xử lý bằng Người đưa thư Trung Hoa (3 cách ghép).",
+      "unit": "đoạn",
+      "default_start": "A",
+      "num_nodes": 6,
+      "num_edges": 11,
+      "total_length": 11.0,
+      "is_connected": true,
+      "is_all_nodes_connected": true,
+      "odd_vertices": [],
+      "nodes": [
+        {
+          "id": "A",
+          "name": "Giao lộ A",
+          "zone": "Infographic đề bài",
+          "node_type": "Giao lộ mẫu",
+          "x": 18,
+          "y": 72,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "B",
+          "name": "Giao lộ B",
+          "zone": "Infographic đề bài",
+          "node_type": "Giao lộ mẫu",
+          "x": 50,
+          "y": 72,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "C",
+          "name": "Giao lộ C",
+          "zone": "Infographic đề bài",
+          "node_type": "Giao lộ mẫu",
+          "x": 82,
+          "y": 72,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "D",
+          "name": "Giao lộ D",
+          "zone": "Infographic đề bài",
+          "node_type": "Giao lộ mẫu",
+          "x": 18,
+          "y": 28,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "E",
+          "name": "Giao lộ E",
+          "zone": "Infographic đề bài",
+          "node_type": "Giao lộ mẫu",
+          "x": 50,
+          "y": 28,
+          "degree": 6,
+          "is_odd": false
+        },
+        {
+          "id": "F",
+          "name": "Giao lộ F",
+          "zone": "Infographic đề bài",
+          "node_type": "Giao lộ mẫu",
+          "x": 82,
+          "y": 28,
+          "degree": 2,
+          "is_odd": false
+        }
+      ],
+      "edges": [
+        {
+          "edge_id": "E1",
+          "u": "A",
+          "v": "B",
+          "road_name": "Tuyến A–B",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E2",
+          "u": "B",
+          "v": "C",
+          "road_name": "Tuyến B–C",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E3",
+          "u": "A",
+          "v": "D",
+          "road_name": "Tuyến A–D",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E4",
+          "u": "A",
+          "v": "E",
+          "road_name": "Tuyến chéo A–E",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E5",
+          "u": "B",
+          "v": "E",
+          "road_name": "Tuyến B–E",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E6",
+          "u": "C",
+          "v": "E",
+          "road_name": "Tuyến chéo C–E",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E7",
+          "u": "C",
+          "v": "F",
+          "road_name": "Tuyến C–F",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E8",
+          "u": "D",
+          "v": "E",
+          "road_name": "Tuyến D–E",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E9",
+          "u": "E",
+          "v": "F",
+          "road_name": "Tuyến E–F",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "DUP01_E1",
+          "u": "A",
+          "v": "B",
+          "road_name": "Tuyến A–B (chạy lặp)",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": true,
+          "source_edge_id": "E1"
+        },
+        {
+          "edge_id": "DUP02_E6",
+          "u": "C",
+          "v": "E",
+          "road_name": "Tuyến chéo C–E (chạy lặp)",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": true,
+          "source_edge_id": "E6"
+        }
+      ]
+    },
+    "euler_route": {
+      "status": "EULER_CIRCUIT",
+      "start_node": "A",
+      "end_node": "A",
+      "is_closed": true,
+      "num_edges_traversed": 11,
+      "node_path": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "A",
+        "D",
+        "E",
+        "F",
+        "C",
+        "E",
+        "B",
+        "A"
+      ],
+      "edge_path": [
+        {
+          "edge_id": "E1",
+          "u": "A",
+          "v": "B",
+          "road_name": "Tuyến A–B",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E2",
+          "u": "B",
+          "v": "C",
+          "road_name": "Tuyến B–C",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E6",
+          "u": "C",
+          "v": "E",
+          "road_name": "Tuyến chéo C–E",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E4",
+          "u": "A",
+          "v": "E",
+          "road_name": "Tuyến chéo A–E",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E3",
+          "u": "A",
+          "v": "D",
+          "road_name": "Tuyến A–D",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E8",
+          "u": "D",
+          "v": "E",
+          "road_name": "Tuyến D–E",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E9",
+          "u": "E",
+          "v": "F",
+          "road_name": "Tuyến E–F",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E7",
+          "u": "C",
+          "v": "F",
+          "road_name": "Tuyến C–F",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "DUP02_E6",
+          "u": "C",
+          "v": "E",
+          "road_name": "Tuyến chéo C–E (chạy lặp)",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": true,
+          "source_edge_id": "E6"
+        },
+        {
+          "edge_id": "E5",
+          "u": "B",
+          "v": "E",
+          "road_name": "Tuyến B–E",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "DUP01_E1",
+          "u": "A",
+          "v": "B",
+          "road_name": "Tuyến A–B (chạy lặp)",
+          "road_type": "Đoạn đường mẫu",
+          "length_m": 1.0,
+          "is_duplicated": true,
+          "source_edge_id": "E1"
+        }
+      ],
+      "total_length": 11.0,
+      "original_length": 9.0,
+      "duplicated_length": 2.0,
+      "num_splices": 1,
+      "traces": [
+        {
+          "step": 0,
+          "action": "INIT",
+          "current_node": "A",
+          "next_node": null,
+          "edge_id": null,
+          "edge_name": "",
+          "edge_length": 0.0,
+          "is_duplicated": false,
+          "used_edges_count": 0,
+          "note": "Khởi tạo Stack với đỉnh xuất phát A (Giao lộ A)."
+        },
+        {
+          "step": 1,
+          "action": "TRAVERSE",
+          "current_node": "A",
+          "next_node": "B",
+          "edge_id": "E1",
+          "edge_name": "Tuyến A–B",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 1,
+          "note": "Đi tiếp từ A qua cạnh E1 (A->B, 1 đoạn), đẩy B vào Stack."
+        },
+        {
+          "step": 2,
+          "action": "TRAVERSE",
+          "current_node": "B",
+          "next_node": "C",
+          "edge_id": "E2",
+          "edge_name": "Tuyến B–C",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 2,
+          "note": "Đi tiếp từ B qua cạnh E2 (B->C, 1 đoạn), đẩy C vào Stack."
+        },
+        {
+          "step": 3,
+          "action": "TRAVERSE",
+          "current_node": "C",
+          "next_node": "E",
+          "edge_id": "E6",
+          "edge_name": "Tuyến chéo C–E",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 3,
+          "note": "Đi tiếp từ C qua cạnh E6 (C->E, 1 đoạn), đẩy E vào Stack."
+        },
+        {
+          "step": 4,
+          "action": "TRAVERSE",
+          "current_node": "E",
+          "next_node": "A",
+          "edge_id": "E4",
+          "edge_name": "Tuyến chéo A–E",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 4,
+          "note": "Đi tiếp từ E qua cạnh E4 (E->A, 1 đoạn), đẩy A vào Stack."
+        },
+        {
+          "step": 5,
+          "action": "TRAVERSE",
+          "current_node": "A",
+          "next_node": "D",
+          "edge_id": "E3",
+          "edge_name": "Tuyến A–D",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 5,
+          "note": "Đi tiếp từ A qua cạnh E3 (A->D, 1 đoạn), đẩy D vào Stack."
+        },
+        {
+          "step": 6,
+          "action": "TRAVERSE",
+          "current_node": "D",
+          "next_node": "E",
+          "edge_id": "E8",
+          "edge_name": "Tuyến D–E",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 6,
+          "note": "Đi tiếp từ D qua cạnh E8 (D->E, 1 đoạn), đẩy E vào Stack."
+        },
+        {
+          "step": 7,
+          "action": "TRAVERSE",
+          "current_node": "E",
+          "next_node": "B",
+          "edge_id": "E5",
+          "edge_name": "Tuyến B–E",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 7,
+          "note": "Đi tiếp từ E qua cạnh E5 (E->B, 1 đoạn), đẩy B vào Stack."
+        },
+        {
+          "step": 8,
+          "action": "TRAVERSE",
+          "current_node": "B",
+          "next_node": "A",
+          "edge_id": "DUP01_E1",
+          "edge_name": "Tuyến A–B (chạy lặp)",
+          "edge_length": 1.0,
+          "is_duplicated": true,
+          "used_edges_count": 8,
+          "note": "Đi tiếp từ B qua cạnh DUP01_E1 (B->A, 1 đoạn) [CẠNH LẶP CPP], đẩy A vào Stack."
+        },
+        {
+          "step": 9,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "A",
+          "next_node": "B",
+          "edge_id": "DUP01_E1",
+          "edge_name": "Tuyến A–B (chạy lặp)",
+          "edge_length": 1.0,
+          "is_duplicated": true,
+          "used_edges_count": 8,
+          "note": "Đỉnh A hết cạnh chưa đi -> rút A khỏi Stack, chốt vào đầu lộ trình (đã chốt 1 đỉnh)."
+        },
+        {
+          "step": 10,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "B",
+          "next_node": "E",
+          "edge_id": "E5",
+          "edge_name": "Tuyến B–E",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 8,
+          "note": "Đỉnh B hết cạnh chưa đi -> rút B khỏi Stack, chốt vào đầu lộ trình (đã chốt 2 đỉnh)."
+        },
+        {
+          "step": 11,
+          "action": "SPLICE_BRANCH",
+          "current_node": "E",
+          "next_node": "F",
+          "edge_id": "E9",
+          "edge_name": "Tuyến E–F",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 9,
+          "note": "Rẽ nhánh ghép chu trình con từ E qua E9 (E->F, 1 đoạn)."
+        },
+        {
+          "step": 12,
+          "action": "TRAVERSE",
+          "current_node": "F",
+          "next_node": "C",
+          "edge_id": "E7",
+          "edge_name": "Tuyến C–F",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 10,
+          "note": "Đi tiếp từ F qua cạnh E7 (F->C, 1 đoạn), đẩy C vào Stack."
+        },
+        {
+          "step": 13,
+          "action": "TRAVERSE",
+          "current_node": "C",
+          "next_node": "E",
+          "edge_id": "DUP02_E6",
+          "edge_name": "Tuyến chéo C–E (chạy lặp)",
+          "edge_length": 1.0,
+          "is_duplicated": true,
+          "used_edges_count": 11,
+          "note": "Đi tiếp từ C qua cạnh DUP02_E6 (C->E, 1 đoạn) [CẠNH LẶP CPP], đẩy E vào Stack."
+        },
+        {
+          "step": 14,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "E",
+          "next_node": "C",
+          "edge_id": "DUP02_E6",
+          "edge_name": "Tuyến chéo C–E (chạy lặp)",
+          "edge_length": 1.0,
+          "is_duplicated": true,
+          "used_edges_count": 11,
+          "note": "Đỉnh E hết cạnh chưa đi -> rút E khỏi Stack, chốt vào đầu lộ trình (đã chốt 3 đỉnh)."
+        },
+        {
+          "step": 15,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "C",
+          "next_node": "F",
+          "edge_id": "E7",
+          "edge_name": "Tuyến C–F",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 11,
+          "note": "Đỉnh C hết cạnh chưa đi -> rút C khỏi Stack, chốt vào đầu lộ trình (đã chốt 4 đỉnh)."
+        },
+        {
+          "step": 16,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "F",
+          "next_node": "E",
+          "edge_id": "E9",
+          "edge_name": "Tuyến E–F",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 11,
+          "note": "Đỉnh F hết cạnh chưa đi -> rút F khỏi Stack, chốt vào đầu lộ trình (đã chốt 5 đỉnh)."
+        },
+        {
+          "step": 17,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "E",
+          "next_node": "D",
+          "edge_id": "E8",
+          "edge_name": "Tuyến D–E",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 11,
+          "note": "Đỉnh E hết cạnh chưa đi -> rút E khỏi Stack, chốt vào đầu lộ trình (đã chốt 6 đỉnh)."
+        },
+        {
+          "step": 18,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "D",
+          "next_node": "A",
+          "edge_id": "E3",
+          "edge_name": "Tuyến A–D",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 11,
+          "note": "Đỉnh D hết cạnh chưa đi -> rút D khỏi Stack, chốt vào đầu lộ trình (đã chốt 7 đỉnh)."
+        },
+        {
+          "step": 19,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "A",
+          "next_node": "E",
+          "edge_id": "E4",
+          "edge_name": "Tuyến chéo A–E",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 11,
+          "note": "Đỉnh A hết cạnh chưa đi -> rút A khỏi Stack, chốt vào đầu lộ trình (đã chốt 8 đỉnh)."
+        },
+        {
+          "step": 20,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "E",
+          "next_node": "C",
+          "edge_id": "E6",
+          "edge_name": "Tuyến chéo C–E",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 11,
+          "note": "Đỉnh E hết cạnh chưa đi -> rút E khỏi Stack, chốt vào đầu lộ trình (đã chốt 9 đỉnh)."
+        },
+        {
+          "step": 21,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "C",
+          "next_node": "B",
+          "edge_id": "E2",
+          "edge_name": "Tuyến B–C",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 11,
+          "note": "Đỉnh C hết cạnh chưa đi -> rút C khỏi Stack, chốt vào đầu lộ trình (đã chốt 10 đỉnh)."
+        },
+        {
+          "step": 22,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "B",
+          "next_node": "A",
+          "edge_id": "E1",
+          "edge_name": "Tuyến A–B",
+          "edge_length": 1.0,
+          "is_duplicated": false,
+          "used_edges_count": 11,
+          "note": "Đỉnh B hết cạnh chưa đi -> rút B khỏi Stack, chốt vào đầu lộ trình (đã chốt 11 đỉnh)."
+        },
+        {
+          "step": 23,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "A",
+          "next_node": null,
+          "edge_id": null,
+          "edge_name": "",
+          "edge_length": 0.0,
+          "is_duplicated": false,
+          "used_edges_count": 11,
+          "note": "Đỉnh A hết cạnh chưa đi -> rút A khỏi Stack, chốt vào đầu lộ trình (đã chốt 12 đỉnh)."
+        }
+      ]
+    },
+    "ideal_length": 9.0,
+    "extra_length": 2.0,
+    "actual_length": 11.0,
+    "repeat_percentage": 22.22222222222222
+  },
+  "scenario1": {
+    "graph_name": "Kịch bản 1 — Khu vực Bắc Bình Thạnh (Thỏa Euler: 0 đỉnh lẻ)",
+    "unit": "m",
+    "shortest_path_algo": "dijkstra",
+    "euler_check": {
+      "status": "EULER_CIRCUIT",
+      "is_connected": true,
+      "num_components_active": 1,
+      "isolated_nodes": [],
+      "degrees": {
+        "N01": 2,
+        "N02": 2,
+        "N03": 2,
+        "N04": 4,
+        "N05": 2,
+        "N06": 2,
+        "N07": 4,
+        "N08": 4,
+        "N09": 4,
+        "N10": 4,
+        "N11": 2,
+        "N12": 4,
+        "N13": 4,
+        "N14": 4,
+        "N15": 4,
+        "N16": 2,
+        "N17": 2,
+        "N18": 2,
+        "N19": 4,
+        "N20": 2
+      },
+      "odd_vertices": [],
+      "even_vertices": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19",
+        "N20"
+      ],
+      "valid_starts": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19",
+        "N20"
+      ],
+      "conclusion": "Đồ thị liên thông và có 0 đỉnh bậc lẻ (100% đỉnh bậc chẵn) -> Tồn tại CHU TRÌNH EULER khép kín (có thể xuất phát từ bất kỳ giao lộ nào có cạnh)."
+    },
+    "needed_cpp": false,
+    "matching_method": "none",
+    "total_possible_matchings": 0,
+    "odd_vertices": [],
+    "odd_distance_matrix": {},
+    "num_matchings": 0,
+    "all_matchings": [],
+    "optimal_matching": null,
+    "greedy_matching": null,
+    "worst_matching": null,
+    "duplicated_edges": [],
+    "augmented_graph": {
+      "name": "Kịch bản 1 — Khu vực Bắc Bình Thạnh (Thỏa Euler: 0 đỉnh lẻ)",
+      "description": "Mạng lưới đô thị mô phỏng 20 ngã tư và 30 đoạn đường quanh khu vực Trường ĐH GTVT TP.HCM (Bình Thạnh). Tất cả 20 đỉnh đều có bậc chẵn (10 đỉnh bậc 2, 10 đỉnh bậc 4), liên thông hoàn toàn -> tồn tại Chu trình Euler khép kín với 0% quãng đường đi lặp.",
+      "unit": "m",
+      "default_start": "N01",
+      "num_nodes": 20,
+      "num_edges": 30,
+      "total_length": 12360.0,
+      "is_connected": true,
+      "is_all_nodes_connected": true,
+      "odd_vertices": [],
+      "nodes": [
+        {
+          "id": "N01",
+          "name": "Trạm tập kết xe – BXMĐ cũ",
+          "zone": "Phường 26",
+          "node_type": "Trạm tập kết xe quét rác",
+          "x": 10,
+          "y": 86,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N02",
+          "name": "Ngã tư Đinh Bộ Lĩnh – Nguyễn Xí",
+          "zone": "Phường 26",
+          "node_type": "Ngã tư chính",
+          "x": 30,
+          "y": 88,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N03",
+          "name": "Ngã tư Chu Văn An – Nơ Trang Long",
+          "zone": "Phường 12",
+          "node_type": "Ngã tư chính",
+          "x": 50,
+          "y": 86,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N04",
+          "name": "Ngã tư Phan Văn Trị – Lê Quang Định",
+          "zone": "Phường 11",
+          "node_type": "Ngã tư trọng điểm",
+          "x": 70,
+          "y": 88,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N05",
+          "name": "Vòng xoay Bình Lợi – Phạm Văn Đồng",
+          "zone": "Phường 13",
+          "node_type": "Nút giao cửa ngõ",
+          "x": 90,
+          "y": 84,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N06",
+          "name": "Ngã tư Đinh Bộ Lĩnh – Bùi Đình Túy",
+          "zone": "Phường 24",
+          "node_type": "Ngã tư chính",
+          "x": 10,
+          "y": 62,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N07",
+          "name": "Ngã tư Bùi Đình Túy – Phan Chu Trinh",
+          "zone": "Phường 24",
+          "node_type": "Ngã tư nội khu",
+          "x": 30,
+          "y": 64,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N08",
+          "name": "Ngã tư Phan Đăng Lưu – Bạch Đằng",
+          "zone": "Phường 14",
+          "node_type": "Ngã tư chính",
+          "x": 50,
+          "y": 62,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N09",
+          "name": "Ngã tư Xô Viết Nghệ Tĩnh – Bạch Đằng",
+          "zone": "Phường 25",
+          "node_type": "Ngã tư trọng điểm",
+          "x": 70,
+          "y": 64,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N10",
+          "name": "Ngã tư Ung Văn Khiêm – XVNT",
+          "zone": "Phường 25",
+          "node_type": "Ngã tư chính",
+          "x": 90,
+          "y": 60,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N11",
+          "name": "Ngã tư Điện Biên Phủ – Đinh Bộ Lĩnh",
+          "zone": "Phường 15",
+          "node_type": "Ngã tư chính",
+          "x": 10,
+          "y": 38,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N12",
+          "name": "Vòng xoay Hàng Xanh",
+          "zone": "Phường 21",
+          "node_type": "Vòng xoay trọng điểm",
+          "x": 30,
+          "y": 40,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N13",
+          "name": "Ngã tư Điện Biên Phủ – Võ Oanh (Cổng UTH)",
+          "zone": "Phường 25",
+          "node_type": "Nút giao UTH",
+          "x": 50,
+          "y": 38,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N14",
+          "name": "Ngã tư Điện Biên Phủ – Nguyễn Gia Trí (D2)",
+          "zone": "Phường 25",
+          "node_type": "Ngã tư trọng điểm",
+          "x": 70,
+          "y": 40,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N15",
+          "name": "Ngã tư Điện Biên Phủ – Ung Văn Khiêm",
+          "zone": "Phường 25",
+          "node_type": "Ngã tư chính",
+          "x": 90,
+          "y": 36,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N16",
+          "name": "Ngã tư Trường Sa – Cầu Bông",
+          "zone": "Phường 17",
+          "node_type": "Giao lộ ven kênh",
+          "x": 10,
+          "y": 14,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N17",
+          "name": "Ngã tư Trường Sa – Cầu Điện Biên Phủ",
+          "zone": "Phường 17",
+          "node_type": "Giao lộ ven kênh",
+          "x": 30,
+          "y": 12,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N18",
+          "name": "Ngã tư Nguyễn Hữu Cảnh – Võ Oanh",
+          "zone": "Phường 22",
+          "node_type": "Ngã tư nội khu",
+          "x": 50,
+          "y": 14,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N19",
+          "name": "Ngã tư Nguyễn Hữu Cảnh – D2 nối dài",
+          "zone": "Phường 22",
+          "node_type": "Ngã tư chính",
+          "x": 70,
+          "y": 12,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N20",
+          "name": "Cầu Sài Gòn – Công viên Vinhomes",
+          "zone": "Phường 22",
+          "node_type": "Nút giao ven sông",
+          "x": 90,
+          "y": 16,
+          "degree": 2,
+          "is_odd": false
+        }
+      ],
+      "edges": [
+        {
+          "edge_id": "E01",
+          "u": "N01",
+          "v": "N02",
+          "road_name": "Đường Nguyễn Xí (đoạn BXMĐ – ĐBL)",
+          "road_type": "Trục chính",
+          "length_m": 360.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E02",
+          "u": "N03",
+          "v": "N04",
+          "road_name": "Đường Lê Quang Định (Chu Văn An – PVT)",
+          "road_type": "Trục chính",
+          "length_m": 380.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E03",
+          "u": "N04",
+          "v": "N05",
+          "road_name": "Đường Phạm Văn Đồng (đoạn Bình Lợi)",
+          "road_type": "Trục chính",
+          "length_m": 420.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E04",
+          "u": "N06",
+          "v": "N07",
+          "road_name": "Đường Bùi Đình Túy (đoạn Tây)",
+          "road_type": "Đường nội khu",
+          "length_m": 340.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E05",
+          "u": "N07",
+          "v": "N08",
+          "road_name": "Đường Bùi Đình Túy – Bạch Đằng",
+          "road_type": "Đường nội khu",
+          "length_m": 260.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E06",
+          "u": "N08",
+          "v": "N09",
+          "road_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)",
+          "road_type": "Trục chính",
+          "length_m": 350.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E07",
+          "u": "N09",
+          "v": "N10",
+          "road_name": "Đường Xô Viết Nghệ Tĩnh (Bạch Đằng – UVK)",
+          "road_type": "Trục chính",
+          "length_m": 360.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E08",
+          "u": "N11",
+          "v": "N12",
+          "road_name": "Đường Điện Biên Phủ (ĐBL – Hàng Xanh)",
+          "road_type": "Trục chính",
+          "length_m": 350.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E09",
+          "u": "N12",
+          "v": "N13",
+          "road_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH)",
+          "road_type": "Trục chính",
+          "length_m": 320.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E10",
+          "u": "N13",
+          "v": "N14",
+          "road_name": "Đường Điện Biên Phủ (Cổng UTH – D2)",
+          "road_type": "Trục chính",
+          "length_m": 310.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E11",
+          "u": "N14",
+          "v": "N15",
+          "road_name": "Đường Điện Biên Phủ (D2 – Ung Văn Khiêm)",
+          "road_type": "Trục chính",
+          "length_m": 430.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E12",
+          "u": "N16",
+          "v": "N17",
+          "road_name": "Đường Trường Sa (Cầu Bông – Cầu ĐBP)",
+          "road_type": "Đường ven kênh",
+          "length_m": 360.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E13",
+          "u": "N18",
+          "v": "N19",
+          "road_name": "Đường Nguyễn Hữu Cảnh (Võ Oanh – D2)",
+          "road_type": "Trục chính",
+          "length_m": 380.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E14",
+          "u": "N19",
+          "v": "N20",
+          "road_name": "Đường Nguyễn Hữu Cảnh (D2 – Cầu Sài Gòn)",
+          "road_type": "Trục chính",
+          "length_m": 410.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E15",
+          "u": "N01",
+          "v": "N06",
+          "road_name": "Đường Đinh Bộ Lĩnh (BXMĐ – Bùi Đình Túy)",
+          "road_type": "Trục chính",
+          "length_m": 450.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E16",
+          "u": "N11",
+          "v": "N16",
+          "road_name": "Đường Đinh Bộ Lĩnh – Trường Sa",
+          "road_type": "Đường kết nối",
+          "length_m": 430.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E17",
+          "u": "N02",
+          "v": "N07",
+          "road_name": "Đường Phan Chu Trinh (Nguyễn Xí – BĐT)",
+          "road_type": "Đường nội khu",
+          "length_m": 420.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E18",
+          "u": "N07",
+          "v": "N12",
+          "road_name": "Đường Bạch Đằng nối dài – Hàng Xanh",
+          "road_type": "Đường nội khu",
+          "length_m": 460.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E19",
+          "u": "N12",
+          "v": "N17",
+          "road_name": "Đường Xô Viết Nghệ Tĩnh (Hàng Xanh – Trường Sa)",
+          "road_type": "Trục chính",
+          "length_m": 440.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E20",
+          "u": "N03",
+          "v": "N08",
+          "road_name": "Đường Nơ Trang Long – Phan Đăng Lưu",
+          "road_type": "Trục chính",
+          "length_m": 410.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E21",
+          "u": "N08",
+          "v": "N13",
+          "road_name": "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+          "road_type": "Đường nội khu",
+          "length_m": 450.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E22",
+          "u": "N13",
+          "v": "N18",
+          "road_name": "Đường Võ Oanh (Cổng UTH – Nguyễn Hữu Cảnh)",
+          "road_type": "Đường nội khu",
+          "length_m": 430.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E23",
+          "u": "N04",
+          "v": "N09",
+          "road_name": "Đường Đinh Bộ Lĩnh nhánh Đông – XVNT",
+          "road_type": "Đường kết nối",
+          "length_m": 440.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E24",
+          "u": "N09",
+          "v": "N14",
+          "road_name": "Đường Nguyễn Gia Trí (D2 Bắc)",
+          "road_type": "Đường nội khu",
+          "length_m": 520.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E25",
+          "u": "N14",
+          "v": "N19",
+          "road_name": "Đường Nguyễn Gia Trí (D2 Nam)",
+          "road_type": "Đường nội khu",
+          "length_m": 420.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E26",
+          "u": "N05",
+          "v": "N10",
+          "road_name": "Đường Bình Quới – Ung Văn Khiêm Bắc",
+          "road_type": "Đường ven kênh",
+          "length_m": 470.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E27",
+          "u": "N10",
+          "v": "N15",
+          "road_name": "Đường Ung Văn Khiêm (XVNT – ĐBP)",
+          "road_type": "Trục chính",
+          "length_m": 450.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E28",
+          "u": "N15",
+          "v": "N20",
+          "road_name": "Đường Tân Cảng – Cầu Sài Gòn",
+          "road_type": "Đường ven kênh",
+          "length_m": 440.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E29",
+          "u": "N04",
+          "v": "N10",
+          "road_name": "Đường ven rạch Xuyên Tâm Bắc",
+          "road_type": "Đường ven kênh",
+          "length_m": 560.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E30",
+          "u": "N15",
+          "v": "N19",
+          "road_name": "Đường Tân Cảng – Nguyễn Hữu Cảnh",
+          "road_type": "Đường kết nối",
+          "length_m": 540.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        }
+      ]
+    },
+    "euler_route": {
+      "status": "EULER_CIRCUIT",
+      "start_node": "N01",
+      "end_node": "N01",
+      "is_closed": true,
+      "num_edges_traversed": 30,
+      "node_path": [
+        "N01",
+        "N02",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N05",
+        "N04",
+        "N03",
+        "N08",
+        "N13",
+        "N14",
+        "N15",
+        "N10",
+        "N04",
+        "N09",
+        "N14",
+        "N19",
+        "N20",
+        "N15",
+        "N19",
+        "N18",
+        "N13",
+        "N12",
+        "N11",
+        "N16",
+        "N17",
+        "N12",
+        "N07",
+        "N06",
+        "N01"
+      ],
+      "edge_path": [
+        {
+          "edge_id": "E01",
+          "u": "N01",
+          "v": "N02",
+          "road_name": "Đường Nguyễn Xí (đoạn BXMĐ – ĐBL)",
+          "road_type": "Trục chính",
+          "length_m": 360.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E17",
+          "u": "N02",
+          "v": "N07",
+          "road_name": "Đường Phan Chu Trinh (Nguyễn Xí – BĐT)",
+          "road_type": "Đường nội khu",
+          "length_m": 420.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E05",
+          "u": "N07",
+          "v": "N08",
+          "road_name": "Đường Bùi Đình Túy – Bạch Đằng",
+          "road_type": "Đường nội khu",
+          "length_m": 260.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E06",
+          "u": "N08",
+          "v": "N09",
+          "road_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)",
+          "road_type": "Trục chính",
+          "length_m": 350.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E07",
+          "u": "N09",
+          "v": "N10",
+          "road_name": "Đường Xô Viết Nghệ Tĩnh (Bạch Đằng – UVK)",
+          "road_type": "Trục chính",
+          "length_m": 360.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E26",
+          "u": "N05",
+          "v": "N10",
+          "road_name": "Đường Bình Quới – Ung Văn Khiêm Bắc",
+          "road_type": "Đường ven kênh",
+          "length_m": 470.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E03",
+          "u": "N04",
+          "v": "N05",
+          "road_name": "Đường Phạm Văn Đồng (đoạn Bình Lợi)",
+          "road_type": "Trục chính",
+          "length_m": 420.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E02",
+          "u": "N03",
+          "v": "N04",
+          "road_name": "Đường Lê Quang Định (Chu Văn An – PVT)",
+          "road_type": "Trục chính",
+          "length_m": 380.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E20",
+          "u": "N03",
+          "v": "N08",
+          "road_name": "Đường Nơ Trang Long – Phan Đăng Lưu",
+          "road_type": "Trục chính",
+          "length_m": 410.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E21",
+          "u": "N08",
+          "v": "N13",
+          "road_name": "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+          "road_type": "Đường nội khu",
+          "length_m": 450.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E10",
+          "u": "N13",
+          "v": "N14",
+          "road_name": "Đường Điện Biên Phủ (Cổng UTH – D2)",
+          "road_type": "Trục chính",
+          "length_m": 310.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E11",
+          "u": "N14",
+          "v": "N15",
+          "road_name": "Đường Điện Biên Phủ (D2 – Ung Văn Khiêm)",
+          "road_type": "Trục chính",
+          "length_m": 430.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E27",
+          "u": "N10",
+          "v": "N15",
+          "road_name": "Đường Ung Văn Khiêm (XVNT – ĐBP)",
+          "road_type": "Trục chính",
+          "length_m": 450.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E29",
+          "u": "N04",
+          "v": "N10",
+          "road_name": "Đường ven rạch Xuyên Tâm Bắc",
+          "road_type": "Đường ven kênh",
+          "length_m": 560.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E23",
+          "u": "N04",
+          "v": "N09",
+          "road_name": "Đường Đinh Bộ Lĩnh nhánh Đông – XVNT",
+          "road_type": "Đường kết nối",
+          "length_m": 440.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E24",
+          "u": "N09",
+          "v": "N14",
+          "road_name": "Đường Nguyễn Gia Trí (D2 Bắc)",
+          "road_type": "Đường nội khu",
+          "length_m": 520.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E25",
+          "u": "N14",
+          "v": "N19",
+          "road_name": "Đường Nguyễn Gia Trí (D2 Nam)",
+          "road_type": "Đường nội khu",
+          "length_m": 420.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E14",
+          "u": "N19",
+          "v": "N20",
+          "road_name": "Đường Nguyễn Hữu Cảnh (D2 – Cầu Sài Gòn)",
+          "road_type": "Trục chính",
+          "length_m": 410.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E28",
+          "u": "N15",
+          "v": "N20",
+          "road_name": "Đường Tân Cảng – Cầu Sài Gòn",
+          "road_type": "Đường ven kênh",
+          "length_m": 440.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E30",
+          "u": "N15",
+          "v": "N19",
+          "road_name": "Đường Tân Cảng – Nguyễn Hữu Cảnh",
+          "road_type": "Đường kết nối",
+          "length_m": 540.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E13",
+          "u": "N18",
+          "v": "N19",
+          "road_name": "Đường Nguyễn Hữu Cảnh (Võ Oanh – D2)",
+          "road_type": "Trục chính",
+          "length_m": 380.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E22",
+          "u": "N13",
+          "v": "N18",
+          "road_name": "Đường Võ Oanh (Cổng UTH – Nguyễn Hữu Cảnh)",
+          "road_type": "Đường nội khu",
+          "length_m": 430.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E09",
+          "u": "N12",
+          "v": "N13",
+          "road_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH)",
+          "road_type": "Trục chính",
+          "length_m": 320.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E08",
+          "u": "N11",
+          "v": "N12",
+          "road_name": "Đường Điện Biên Phủ (ĐBL – Hàng Xanh)",
+          "road_type": "Trục chính",
+          "length_m": 350.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E16",
+          "u": "N11",
+          "v": "N16",
+          "road_name": "Đường Đinh Bộ Lĩnh – Trường Sa",
+          "road_type": "Đường kết nối",
+          "length_m": 430.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E12",
+          "u": "N16",
+          "v": "N17",
+          "road_name": "Đường Trường Sa (Cầu Bông – Cầu ĐBP)",
+          "road_type": "Đường ven kênh",
+          "length_m": 360.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E19",
+          "u": "N12",
+          "v": "N17",
+          "road_name": "Đường Xô Viết Nghệ Tĩnh (Hàng Xanh – Trường Sa)",
+          "road_type": "Trục chính",
+          "length_m": 440.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E18",
+          "u": "N07",
+          "v": "N12",
+          "road_name": "Đường Bạch Đằng nối dài – Hàng Xanh",
+          "road_type": "Đường nội khu",
+          "length_m": 460.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E04",
+          "u": "N06",
+          "v": "N07",
+          "road_name": "Đường Bùi Đình Túy (đoạn Tây)",
+          "road_type": "Đường nội khu",
+          "length_m": 340.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E15",
+          "u": "N01",
+          "v": "N06",
+          "road_name": "Đường Đinh Bộ Lĩnh (BXMĐ – Bùi Đình Túy)",
+          "road_type": "Trục chính",
+          "length_m": 450.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        }
+      ],
+      "total_length": 12360.0,
+      "original_length": 12360.0,
+      "duplicated_length": 0,
+      "num_splices": 3,
+      "traces": [
+        {
+          "step": 0,
+          "action": "INIT",
+          "current_node": "N01",
+          "next_node": null,
+          "edge_id": null,
+          "edge_name": "",
+          "edge_length": 0.0,
+          "is_duplicated": false,
+          "used_edges_count": 0,
+          "note": "Khởi tạo Stack với đỉnh xuất phát N01 (Trạm tập kết xe – BXMĐ cũ)."
+        },
+        {
+          "step": 1,
+          "action": "TRAVERSE",
+          "current_node": "N01",
+          "next_node": "N02",
+          "edge_id": "E01",
+          "edge_name": "Đường Nguyễn Xí (đoạn BXMĐ – ĐBL)",
+          "edge_length": 360.0,
+          "is_duplicated": false,
+          "used_edges_count": 1,
+          "note": "Đi tiếp từ N01 qua cạnh E01 (N01->N02, 360 m), đẩy N02 vào Stack."
+        },
+        {
+          "step": 2,
+          "action": "TRAVERSE",
+          "current_node": "N02",
+          "next_node": "N07",
+          "edge_id": "E17",
+          "edge_name": "Đường Phan Chu Trinh (Nguyễn Xí – BĐT)",
+          "edge_length": 420.0,
+          "is_duplicated": false,
+          "used_edges_count": 2,
+          "note": "Đi tiếp từ N02 qua cạnh E17 (N02->N07, 420 m), đẩy N07 vào Stack."
+        },
+        {
+          "step": 3,
+          "action": "TRAVERSE",
+          "current_node": "N07",
+          "next_node": "N06",
+          "edge_id": "E04",
+          "edge_name": "Đường Bùi Đình Túy (đoạn Tây)",
+          "edge_length": 340.0,
+          "is_duplicated": false,
+          "used_edges_count": 3,
+          "note": "Đi tiếp từ N07 qua cạnh E04 (N07->N06, 340 m), đẩy N06 vào Stack."
+        },
+        {
+          "step": 4,
+          "action": "TRAVERSE",
+          "current_node": "N06",
+          "next_node": "N01",
+          "edge_id": "E15",
+          "edge_name": "Đường Đinh Bộ Lĩnh (BXMĐ – Bùi Đình Túy)",
+          "edge_length": 450.0,
+          "is_duplicated": false,
+          "used_edges_count": 4,
+          "note": "Đi tiếp từ N06 qua cạnh E15 (N06->N01, 450 m), đẩy N01 vào Stack."
+        },
+        {
+          "step": 5,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N01",
+          "next_node": "N06",
+          "edge_id": "E15",
+          "edge_name": "Đường Đinh Bộ Lĩnh (BXMĐ – Bùi Đình Túy)",
+          "edge_length": 450.0,
+          "is_duplicated": false,
+          "used_edges_count": 4,
+          "note": "Đỉnh N01 hết cạnh chưa đi -> rút N01 khỏi Stack, chốt vào đầu lộ trình (đã chốt 1 đỉnh)."
+        },
+        {
+          "step": 6,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N06",
+          "next_node": "N07",
+          "edge_id": "E04",
+          "edge_name": "Đường Bùi Đình Túy (đoạn Tây)",
+          "edge_length": 340.0,
+          "is_duplicated": false,
+          "used_edges_count": 4,
+          "note": "Đỉnh N06 hết cạnh chưa đi -> rút N06 khỏi Stack, chốt vào đầu lộ trình (đã chốt 2 đỉnh)."
+        },
+        {
+          "step": 7,
+          "action": "SPLICE_BRANCH",
+          "current_node": "N07",
+          "next_node": "N08",
+          "edge_id": "E05",
+          "edge_name": "Đường Bùi Đình Túy – Bạch Đằng",
+          "edge_length": 260.0,
+          "is_duplicated": false,
+          "used_edges_count": 5,
+          "note": "Rẽ nhánh ghép chu trình con từ N07 qua E05 (N07->N08, 260 m)."
+        },
+        {
+          "step": 8,
+          "action": "TRAVERSE",
+          "current_node": "N08",
+          "next_node": "N09",
+          "edge_id": "E06",
+          "edge_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)",
+          "edge_length": 350.0,
+          "is_duplicated": false,
+          "used_edges_count": 6,
+          "note": "Đi tiếp từ N08 qua cạnh E06 (N08->N09, 350 m), đẩy N09 vào Stack."
+        },
+        {
+          "step": 9,
+          "action": "TRAVERSE",
+          "current_node": "N09",
+          "next_node": "N10",
+          "edge_id": "E07",
+          "edge_name": "Đường Xô Viết Nghệ Tĩnh (Bạch Đằng – UVK)",
+          "edge_length": 360.0,
+          "is_duplicated": false,
+          "used_edges_count": 7,
+          "note": "Đi tiếp từ N09 qua cạnh E07 (N09->N10, 360 m), đẩy N10 vào Stack."
+        },
+        {
+          "step": 10,
+          "action": "TRAVERSE",
+          "current_node": "N10",
+          "next_node": "N05",
+          "edge_id": "E26",
+          "edge_name": "Đường Bình Quới – Ung Văn Khiêm Bắc",
+          "edge_length": 470.0,
+          "is_duplicated": false,
+          "used_edges_count": 8,
+          "note": "Đi tiếp từ N10 qua cạnh E26 (N10->N05, 470 m), đẩy N05 vào Stack."
+        },
+        {
+          "step": 11,
+          "action": "TRAVERSE",
+          "current_node": "N05",
+          "next_node": "N04",
+          "edge_id": "E03",
+          "edge_name": "Đường Phạm Văn Đồng (đoạn Bình Lợi)",
+          "edge_length": 420.0,
+          "is_duplicated": false,
+          "used_edges_count": 9,
+          "note": "Đi tiếp từ N05 qua cạnh E03 (N05->N04, 420 m), đẩy N04 vào Stack."
+        },
+        {
+          "step": 12,
+          "action": "TRAVERSE",
+          "current_node": "N04",
+          "next_node": "N03",
+          "edge_id": "E02",
+          "edge_name": "Đường Lê Quang Định (Chu Văn An – PVT)",
+          "edge_length": 380.0,
+          "is_duplicated": false,
+          "used_edges_count": 10,
+          "note": "Đi tiếp từ N04 qua cạnh E02 (N04->N03, 380 m), đẩy N03 vào Stack."
+        },
+        {
+          "step": 13,
+          "action": "TRAVERSE",
+          "current_node": "N03",
+          "next_node": "N08",
+          "edge_id": "E20",
+          "edge_name": "Đường Nơ Trang Long – Phan Đăng Lưu",
+          "edge_length": 410.0,
+          "is_duplicated": false,
+          "used_edges_count": 11,
+          "note": "Đi tiếp từ N03 qua cạnh E20 (N03->N08, 410 m), đẩy N08 vào Stack."
+        },
+        {
+          "step": 14,
+          "action": "TRAVERSE",
+          "current_node": "N08",
+          "next_node": "N13",
+          "edge_id": "E21",
+          "edge_name": "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+          "edge_length": 450.0,
+          "is_duplicated": false,
+          "used_edges_count": 12,
+          "note": "Đi tiếp từ N08 qua cạnh E21 (N08->N13, 450 m), đẩy N13 vào Stack."
+        },
+        {
+          "step": 15,
+          "action": "TRAVERSE",
+          "current_node": "N13",
+          "next_node": "N12",
+          "edge_id": "E09",
+          "edge_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH)",
+          "edge_length": 320.0,
+          "is_duplicated": false,
+          "used_edges_count": 13,
+          "note": "Đi tiếp từ N13 qua cạnh E09 (N13->N12, 320 m), đẩy N12 vào Stack."
+        },
+        {
+          "step": 16,
+          "action": "TRAVERSE",
+          "current_node": "N12",
+          "next_node": "N11",
+          "edge_id": "E08",
+          "edge_name": "Đường Điện Biên Phủ (ĐBL – Hàng Xanh)",
+          "edge_length": 350.0,
+          "is_duplicated": false,
+          "used_edges_count": 14,
+          "note": "Đi tiếp từ N12 qua cạnh E08 (N12->N11, 350 m), đẩy N11 vào Stack."
+        },
+        {
+          "step": 17,
+          "action": "TRAVERSE",
+          "current_node": "N11",
+          "next_node": "N16",
+          "edge_id": "E16",
+          "edge_name": "Đường Đinh Bộ Lĩnh – Trường Sa",
+          "edge_length": 430.0,
+          "is_duplicated": false,
+          "used_edges_count": 15,
+          "note": "Đi tiếp từ N11 qua cạnh E16 (N11->N16, 430 m), đẩy N16 vào Stack."
+        },
+        {
+          "step": 18,
+          "action": "TRAVERSE",
+          "current_node": "N16",
+          "next_node": "N17",
+          "edge_id": "E12",
+          "edge_name": "Đường Trường Sa (Cầu Bông – Cầu ĐBP)",
+          "edge_length": 360.0,
+          "is_duplicated": false,
+          "used_edges_count": 16,
+          "note": "Đi tiếp từ N16 qua cạnh E12 (N16->N17, 360 m), đẩy N17 vào Stack."
+        },
+        {
+          "step": 19,
+          "action": "TRAVERSE",
+          "current_node": "N17",
+          "next_node": "N12",
+          "edge_id": "E19",
+          "edge_name": "Đường Xô Viết Nghệ Tĩnh (Hàng Xanh – Trường Sa)",
+          "edge_length": 440.0,
+          "is_duplicated": false,
+          "used_edges_count": 17,
+          "note": "Đi tiếp từ N17 qua cạnh E19 (N17->N12, 440 m), đẩy N12 vào Stack."
+        },
+        {
+          "step": 20,
+          "action": "TRAVERSE",
+          "current_node": "N12",
+          "next_node": "N07",
+          "edge_id": "E18",
+          "edge_name": "Đường Bạch Đằng nối dài – Hàng Xanh",
+          "edge_length": 460.0,
+          "is_duplicated": false,
+          "used_edges_count": 18,
+          "note": "Đi tiếp từ N12 qua cạnh E18 (N12->N07, 460 m), đẩy N07 vào Stack."
+        },
+        {
+          "step": 21,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N07",
+          "next_node": "N12",
+          "edge_id": "E18",
+          "edge_name": "Đường Bạch Đằng nối dài – Hàng Xanh",
+          "edge_length": 460.0,
+          "is_duplicated": false,
+          "used_edges_count": 18,
+          "note": "Đỉnh N07 hết cạnh chưa đi -> rút N07 khỏi Stack, chốt vào đầu lộ trình (đã chốt 3 đỉnh)."
+        },
+        {
+          "step": 22,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N12",
+          "next_node": "N17",
+          "edge_id": "E19",
+          "edge_name": "Đường Xô Viết Nghệ Tĩnh (Hàng Xanh – Trường Sa)",
+          "edge_length": 440.0,
+          "is_duplicated": false,
+          "used_edges_count": 18,
+          "note": "Đỉnh N12 hết cạnh chưa đi -> rút N12 khỏi Stack, chốt vào đầu lộ trình (đã chốt 4 đỉnh)."
+        },
+        {
+          "step": 23,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N17",
+          "next_node": "N16",
+          "edge_id": "E12",
+          "edge_name": "Đường Trường Sa (Cầu Bông – Cầu ĐBP)",
+          "edge_length": 360.0,
+          "is_duplicated": false,
+          "used_edges_count": 18,
+          "note": "Đỉnh N17 hết cạnh chưa đi -> rút N17 khỏi Stack, chốt vào đầu lộ trình (đã chốt 5 đỉnh)."
+        },
+        {
+          "step": 24,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N16",
+          "next_node": "N11",
+          "edge_id": "E16",
+          "edge_name": "Đường Đinh Bộ Lĩnh – Trường Sa",
+          "edge_length": 430.0,
+          "is_duplicated": false,
+          "used_edges_count": 18,
+          "note": "Đỉnh N16 hết cạnh chưa đi -> rút N16 khỏi Stack, chốt vào đầu lộ trình (đã chốt 6 đỉnh)."
+        },
+        {
+          "step": 25,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N11",
+          "next_node": "N12",
+          "edge_id": "E08",
+          "edge_name": "Đường Điện Biên Phủ (ĐBL – Hàng Xanh)",
+          "edge_length": 350.0,
+          "is_duplicated": false,
+          "used_edges_count": 18,
+          "note": "Đỉnh N11 hết cạnh chưa đi -> rút N11 khỏi Stack, chốt vào đầu lộ trình (đã chốt 7 đỉnh)."
+        },
+        {
+          "step": 26,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N12",
+          "next_node": "N13",
+          "edge_id": "E09",
+          "edge_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH)",
+          "edge_length": 320.0,
+          "is_duplicated": false,
+          "used_edges_count": 18,
+          "note": "Đỉnh N12 hết cạnh chưa đi -> rút N12 khỏi Stack, chốt vào đầu lộ trình (đã chốt 8 đỉnh)."
+        },
+        {
+          "step": 27,
+          "action": "SPLICE_BRANCH",
+          "current_node": "N13",
+          "next_node": "N14",
+          "edge_id": "E10",
+          "edge_name": "Đường Điện Biên Phủ (Cổng UTH – D2)",
+          "edge_length": 310.0,
+          "is_duplicated": false,
+          "used_edges_count": 19,
+          "note": "Rẽ nhánh ghép chu trình con từ N13 qua E10 (N13->N14, 310 m)."
+        },
+        {
+          "step": 28,
+          "action": "TRAVERSE",
+          "current_node": "N14",
+          "next_node": "N15",
+          "edge_id": "E11",
+          "edge_name": "Đường Điện Biên Phủ (D2 – Ung Văn Khiêm)",
+          "edge_length": 430.0,
+          "is_duplicated": false,
+          "used_edges_count": 20,
+          "note": "Đi tiếp từ N14 qua cạnh E11 (N14->N15, 430 m), đẩy N15 vào Stack."
+        },
+        {
+          "step": 29,
+          "action": "TRAVERSE",
+          "current_node": "N15",
+          "next_node": "N10",
+          "edge_id": "E27",
+          "edge_name": "Đường Ung Văn Khiêm (XVNT – ĐBP)",
+          "edge_length": 450.0,
+          "is_duplicated": false,
+          "used_edges_count": 21,
+          "note": "Đi tiếp từ N15 qua cạnh E27 (N15->N10, 450 m), đẩy N10 vào Stack."
+        },
+        {
+          "step": 30,
+          "action": "TRAVERSE",
+          "current_node": "N10",
+          "next_node": "N04",
+          "edge_id": "E29",
+          "edge_name": "Đường ven rạch Xuyên Tâm Bắc",
+          "edge_length": 560.0,
+          "is_duplicated": false,
+          "used_edges_count": 22,
+          "note": "Đi tiếp từ N10 qua cạnh E29 (N10->N04, 560 m), đẩy N04 vào Stack."
+        },
+        {
+          "step": 31,
+          "action": "TRAVERSE",
+          "current_node": "N04",
+          "next_node": "N09",
+          "edge_id": "E23",
+          "edge_name": "Đường Đinh Bộ Lĩnh nhánh Đông – XVNT",
+          "edge_length": 440.0,
+          "is_duplicated": false,
+          "used_edges_count": 23,
+          "note": "Đi tiếp từ N04 qua cạnh E23 (N04->N09, 440 m), đẩy N09 vào Stack."
+        },
+        {
+          "step": 32,
+          "action": "TRAVERSE",
+          "current_node": "N09",
+          "next_node": "N14",
+          "edge_id": "E24",
+          "edge_name": "Đường Nguyễn Gia Trí (D2 Bắc)",
+          "edge_length": 520.0,
+          "is_duplicated": false,
+          "used_edges_count": 24,
+          "note": "Đi tiếp từ N09 qua cạnh E24 (N09->N14, 520 m), đẩy N14 vào Stack."
+        },
+        {
+          "step": 33,
+          "action": "TRAVERSE",
+          "current_node": "N14",
+          "next_node": "N19",
+          "edge_id": "E25",
+          "edge_name": "Đường Nguyễn Gia Trí (D2 Nam)",
+          "edge_length": 420.0,
+          "is_duplicated": false,
+          "used_edges_count": 25,
+          "note": "Đi tiếp từ N14 qua cạnh E25 (N14->N19, 420 m), đẩy N19 vào Stack."
+        },
+        {
+          "step": 34,
+          "action": "TRAVERSE",
+          "current_node": "N19",
+          "next_node": "N18",
+          "edge_id": "E13",
+          "edge_name": "Đường Nguyễn Hữu Cảnh (Võ Oanh – D2)",
+          "edge_length": 380.0,
+          "is_duplicated": false,
+          "used_edges_count": 26,
+          "note": "Đi tiếp từ N19 qua cạnh E13 (N19->N18, 380 m), đẩy N18 vào Stack."
+        },
+        {
+          "step": 35,
+          "action": "TRAVERSE",
+          "current_node": "N18",
+          "next_node": "N13",
+          "edge_id": "E22",
+          "edge_name": "Đường Võ Oanh (Cổng UTH – Nguyễn Hữu Cảnh)",
+          "edge_length": 430.0,
+          "is_duplicated": false,
+          "used_edges_count": 27,
+          "note": "Đi tiếp từ N18 qua cạnh E22 (N18->N13, 430 m), đẩy N13 vào Stack."
+        },
+        {
+          "step": 36,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N13",
+          "next_node": "N18",
+          "edge_id": "E22",
+          "edge_name": "Đường Võ Oanh (Cổng UTH – Nguyễn Hữu Cảnh)",
+          "edge_length": 430.0,
+          "is_duplicated": false,
+          "used_edges_count": 27,
+          "note": "Đỉnh N13 hết cạnh chưa đi -> rút N13 khỏi Stack, chốt vào đầu lộ trình (đã chốt 9 đỉnh)."
+        },
+        {
+          "step": 37,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N18",
+          "next_node": "N19",
+          "edge_id": "E13",
+          "edge_name": "Đường Nguyễn Hữu Cảnh (Võ Oanh – D2)",
+          "edge_length": 380.0,
+          "is_duplicated": false,
+          "used_edges_count": 27,
+          "note": "Đỉnh N18 hết cạnh chưa đi -> rút N18 khỏi Stack, chốt vào đầu lộ trình (đã chốt 10 đỉnh)."
+        },
+        {
+          "step": 38,
+          "action": "SPLICE_BRANCH",
+          "current_node": "N19",
+          "next_node": "N20",
+          "edge_id": "E14",
+          "edge_name": "Đường Nguyễn Hữu Cảnh (D2 – Cầu Sài Gòn)",
+          "edge_length": 410.0,
+          "is_duplicated": false,
+          "used_edges_count": 28,
+          "note": "Rẽ nhánh ghép chu trình con từ N19 qua E14 (N19->N20, 410 m)."
+        },
+        {
+          "step": 39,
+          "action": "TRAVERSE",
+          "current_node": "N20",
+          "next_node": "N15",
+          "edge_id": "E28",
+          "edge_name": "Đường Tân Cảng – Cầu Sài Gòn",
+          "edge_length": 440.0,
+          "is_duplicated": false,
+          "used_edges_count": 29,
+          "note": "Đi tiếp từ N20 qua cạnh E28 (N20->N15, 440 m), đẩy N15 vào Stack."
+        },
+        {
+          "step": 40,
+          "action": "TRAVERSE",
+          "current_node": "N15",
+          "next_node": "N19",
+          "edge_id": "E30",
+          "edge_name": "Đường Tân Cảng – Nguyễn Hữu Cảnh",
+          "edge_length": 540.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đi tiếp từ N15 qua cạnh E30 (N15->N19, 540 m), đẩy N19 vào Stack."
+        },
+        {
+          "step": 41,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N19",
+          "next_node": "N15",
+          "edge_id": "E30",
+          "edge_name": "Đường Tân Cảng – Nguyễn Hữu Cảnh",
+          "edge_length": 540.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N19 hết cạnh chưa đi -> rút N19 khỏi Stack, chốt vào đầu lộ trình (đã chốt 11 đỉnh)."
+        },
+        {
+          "step": 42,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N15",
+          "next_node": "N20",
+          "edge_id": "E28",
+          "edge_name": "Đường Tân Cảng – Cầu Sài Gòn",
+          "edge_length": 440.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N15 hết cạnh chưa đi -> rút N15 khỏi Stack, chốt vào đầu lộ trình (đã chốt 12 đỉnh)."
+        },
+        {
+          "step": 43,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N20",
+          "next_node": "N19",
+          "edge_id": "E14",
+          "edge_name": "Đường Nguyễn Hữu Cảnh (D2 – Cầu Sài Gòn)",
+          "edge_length": 410.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N20 hết cạnh chưa đi -> rút N20 khỏi Stack, chốt vào đầu lộ trình (đã chốt 13 đỉnh)."
+        },
+        {
+          "step": 44,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N19",
+          "next_node": "N14",
+          "edge_id": "E25",
+          "edge_name": "Đường Nguyễn Gia Trí (D2 Nam)",
+          "edge_length": 420.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N19 hết cạnh chưa đi -> rút N19 khỏi Stack, chốt vào đầu lộ trình (đã chốt 14 đỉnh)."
+        },
+        {
+          "step": 45,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N14",
+          "next_node": "N09",
+          "edge_id": "E24",
+          "edge_name": "Đường Nguyễn Gia Trí (D2 Bắc)",
+          "edge_length": 520.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N14 hết cạnh chưa đi -> rút N14 khỏi Stack, chốt vào đầu lộ trình (đã chốt 15 đỉnh)."
+        },
+        {
+          "step": 46,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N09",
+          "next_node": "N04",
+          "edge_id": "E23",
+          "edge_name": "Đường Đinh Bộ Lĩnh nhánh Đông – XVNT",
+          "edge_length": 440.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N09 hết cạnh chưa đi -> rút N09 khỏi Stack, chốt vào đầu lộ trình (đã chốt 16 đỉnh)."
+        },
+        {
+          "step": 47,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N04",
+          "next_node": "N10",
+          "edge_id": "E29",
+          "edge_name": "Đường ven rạch Xuyên Tâm Bắc",
+          "edge_length": 560.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N04 hết cạnh chưa đi -> rút N04 khỏi Stack, chốt vào đầu lộ trình (đã chốt 17 đỉnh)."
+        },
+        {
+          "step": 48,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N10",
+          "next_node": "N15",
+          "edge_id": "E27",
+          "edge_name": "Đường Ung Văn Khiêm (XVNT – ĐBP)",
+          "edge_length": 450.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N10 hết cạnh chưa đi -> rút N10 khỏi Stack, chốt vào đầu lộ trình (đã chốt 18 đỉnh)."
+        },
+        {
+          "step": 49,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N15",
+          "next_node": "N14",
+          "edge_id": "E11",
+          "edge_name": "Đường Điện Biên Phủ (D2 – Ung Văn Khiêm)",
+          "edge_length": 430.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N15 hết cạnh chưa đi -> rút N15 khỏi Stack, chốt vào đầu lộ trình (đã chốt 19 đỉnh)."
+        },
+        {
+          "step": 50,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N14",
+          "next_node": "N13",
+          "edge_id": "E10",
+          "edge_name": "Đường Điện Biên Phủ (Cổng UTH – D2)",
+          "edge_length": 310.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N14 hết cạnh chưa đi -> rút N14 khỏi Stack, chốt vào đầu lộ trình (đã chốt 20 đỉnh)."
+        },
+        {
+          "step": 51,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N13",
+          "next_node": "N08",
+          "edge_id": "E21",
+          "edge_name": "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+          "edge_length": 450.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N13 hết cạnh chưa đi -> rút N13 khỏi Stack, chốt vào đầu lộ trình (đã chốt 21 đỉnh)."
+        },
+        {
+          "step": 52,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N08",
+          "next_node": "N03",
+          "edge_id": "E20",
+          "edge_name": "Đường Nơ Trang Long – Phan Đăng Lưu",
+          "edge_length": 410.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N08 hết cạnh chưa đi -> rút N08 khỏi Stack, chốt vào đầu lộ trình (đã chốt 22 đỉnh)."
+        },
+        {
+          "step": 53,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N03",
+          "next_node": "N04",
+          "edge_id": "E02",
+          "edge_name": "Đường Lê Quang Định (Chu Văn An – PVT)",
+          "edge_length": 380.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N03 hết cạnh chưa đi -> rút N03 khỏi Stack, chốt vào đầu lộ trình (đã chốt 23 đỉnh)."
+        },
+        {
+          "step": 54,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N04",
+          "next_node": "N05",
+          "edge_id": "E03",
+          "edge_name": "Đường Phạm Văn Đồng (đoạn Bình Lợi)",
+          "edge_length": 420.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N04 hết cạnh chưa đi -> rút N04 khỏi Stack, chốt vào đầu lộ trình (đã chốt 24 đỉnh)."
+        },
+        {
+          "step": 55,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N05",
+          "next_node": "N10",
+          "edge_id": "E26",
+          "edge_name": "Đường Bình Quới – Ung Văn Khiêm Bắc",
+          "edge_length": 470.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N05 hết cạnh chưa đi -> rút N05 khỏi Stack, chốt vào đầu lộ trình (đã chốt 25 đỉnh)."
+        },
+        {
+          "step": 56,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N10",
+          "next_node": "N09",
+          "edge_id": "E07",
+          "edge_name": "Đường Xô Viết Nghệ Tĩnh (Bạch Đằng – UVK)",
+          "edge_length": 360.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N10 hết cạnh chưa đi -> rút N10 khỏi Stack, chốt vào đầu lộ trình (đã chốt 26 đỉnh)."
+        },
+        {
+          "step": 57,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N09",
+          "next_node": "N08",
+          "edge_id": "E06",
+          "edge_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)",
+          "edge_length": 350.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N09 hết cạnh chưa đi -> rút N09 khỏi Stack, chốt vào đầu lộ trình (đã chốt 27 đỉnh)."
+        },
+        {
+          "step": 58,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N08",
+          "next_node": "N07",
+          "edge_id": "E05",
+          "edge_name": "Đường Bùi Đình Túy – Bạch Đằng",
+          "edge_length": 260.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N08 hết cạnh chưa đi -> rút N08 khỏi Stack, chốt vào đầu lộ trình (đã chốt 28 đỉnh)."
+        },
+        {
+          "step": 59,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N07",
+          "next_node": "N02",
+          "edge_id": "E17",
+          "edge_name": "Đường Phan Chu Trinh (Nguyễn Xí – BĐT)",
+          "edge_length": 420.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N07 hết cạnh chưa đi -> rút N07 khỏi Stack, chốt vào đầu lộ trình (đã chốt 29 đỉnh)."
+        },
+        {
+          "step": 60,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N02",
+          "next_node": "N01",
+          "edge_id": "E01",
+          "edge_name": "Đường Nguyễn Xí (đoạn BXMĐ – ĐBL)",
+          "edge_length": 360.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N02 hết cạnh chưa đi -> rút N02 khỏi Stack, chốt vào đầu lộ trình (đã chốt 30 đỉnh)."
+        },
+        {
+          "step": 61,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N01",
+          "next_node": null,
+          "edge_id": null,
+          "edge_name": "",
+          "edge_length": 0.0,
+          "is_duplicated": false,
+          "used_edges_count": 30,
+          "note": "Đỉnh N01 hết cạnh chưa đi -> rút N01 khỏi Stack, chốt vào đầu lộ trình (đã chốt 31 đỉnh)."
+        }
+      ]
+    },
+    "ideal_length": 12360.0,
+    "extra_length": 0,
+    "actual_length": 12360.0,
+    "repeat_percentage": 0.0
+  },
+  "scenario2": {
+    "graph_name": "Kịch bản 2 — Khu vực Bắc Bình Thạnh (Không thỏa Euler: 6 đỉnh lẻ)",
+    "unit": "m",
+    "shortest_path_algo": "dijkstra",
+    "euler_check": {
+      "status": "NONE",
+      "is_connected": true,
+      "num_components_active": 1,
+      "isolated_nodes": [],
+      "degrees": {
+        "N01": 2,
+        "N02": 2,
+        "N03": 2,
+        "N04": 4,
+        "N05": 2,
+        "N06": 3,
+        "N07": 3,
+        "N08": 3,
+        "N09": 5,
+        "N10": 4,
+        "N11": 2,
+        "N12": 3,
+        "N13": 4,
+        "N14": 3,
+        "N15": 4,
+        "N16": 2,
+        "N17": 2,
+        "N18": 2,
+        "N19": 4,
+        "N20": 2
+      },
+      "odd_vertices": [
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N12",
+        "N14"
+      ],
+      "even_vertices": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N10",
+        "N11",
+        "N13",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19",
+        "N20"
+      ],
+      "valid_starts": [],
+      "conclusion": "Đồ thị liên thông nhưng có 6 đỉnh bậc lẻ (N06, N07, N08, N09, N12, N14) > 2 -> KHÔNG thỏa điều kiện Euler; cần mở rộng bằng bài toán Người đưa thư Trung Hoa."
+    },
+    "needed_cpp": true,
+    "matching_method": "exhaustive",
+    "total_possible_matchings": 15,
+    "odd_vertices": [
+      "N06",
+      "N07",
+      "N08",
+      "N09",
+      "N12",
+      "N14"
+    ],
+    "odd_distance_matrix": {
+      "N06": {
+        "N06": 0.0,
+        "N07": 340.0,
+        "N08": 600.0,
+        "N09": 950.0,
+        "N12": 800.0,
+        "N14": 1360.0
+      },
+      "N07": {
+        "N06": 340.0,
+        "N07": 0.0,
+        "N08": 260.0,
+        "N09": 610.0,
+        "N12": 460.0,
+        "N14": 1020.0
+      },
+      "N08": {
+        "N06": 600.0,
+        "N07": 260.0,
+        "N08": 0.0,
+        "N09": 350.0,
+        "N12": 720.0,
+        "N14": 760.0
+      },
+      "N09": {
+        "N06": 950.0,
+        "N07": 610.0,
+        "N08": 350.0,
+        "N09": 0.0,
+        "N12": 1070.0,
+        "N14": 520.0
+      },
+      "N12": {
+        "N06": 800.0,
+        "N07": 460.0,
+        "N08": 720.0,
+        "N09": 1070.0,
+        "N12": 0.0,
+        "N14": 630.0
+      },
+      "N14": {
+        "N06": 1360.0,
+        "N07": 1020.0,
+        "N08": 760.0,
+        "N09": 520.0,
+        "N12": 630.0,
+        "N14": 0.0
+      }
+    },
+    "num_matchings": 15,
+    "all_matchings": [
+      {
+        "rank": 1,
+        "enum_index": 1,
+        "pairs": [
+          [
+            "N06",
+            "N07"
+          ],
+          [
+            "N08",
+            "N09"
+          ],
+          [
+            "N12",
+            "N14"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "N06",
+            "target": "N07",
+            "distance": 340.0,
+            "hop_count": 1,
+            "node_path": [
+              "N06",
+              "N07"
+            ],
+            "edge_ids": [
+              "E05"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy (đoạn Tây)"
+            ]
+          },
+          {
+            "source": "N08",
+            "target": "N09",
+            "distance": 350.0,
+            "hop_count": 1,
+            "node_path": [
+              "N08",
+              "N09"
+            ],
+            "edge_ids": [
+              "E07"
+            ],
+            "road_names": [
+              "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)"
+            ]
+          },
+          {
+            "source": "N12",
+            "target": "N14",
+            "distance": 630.0,
+            "hop_count": 2,
+            "node_path": [
+              "N12",
+              "N13",
+              "N14"
+            ],
+            "edge_ids": [
+              "E09",
+              "E10"
+            ],
+            "road_names": [
+              "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH)",
+              "Đường Điện Biên Phủ (Cổng UTH – D2)"
+            ]
+          }
+        ],
+        "total_extra_length": 1320.0,
+        "total_duplicated_edges": 4,
+        "is_optimal": true,
+        "is_greedy": false,
+        "is_worst": false
+      },
+      {
+        "rank": 2,
+        "enum_index": 2,
+        "pairs": [
+          [
+            "N06",
+            "N07"
+          ],
+          [
+            "N08",
+            "N12"
+          ],
+          [
+            "N09",
+            "N14"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "N06",
+            "target": "N07",
+            "distance": 340.0,
+            "hop_count": 1,
+            "node_path": [
+              "N06",
+              "N07"
+            ],
+            "edge_ids": [
+              "E05"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy (đoạn Tây)"
+            ]
+          },
+          {
+            "source": "N08",
+            "target": "N12",
+            "distance": 720.0,
+            "hop_count": 2,
+            "node_path": [
+              "N08",
+              "N07",
+              "N12"
+            ],
+            "edge_ids": [
+              "E06",
+              "E17"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Bạch Đằng nối dài – Hàng Xanh"
+            ]
+          },
+          {
+            "source": "N09",
+            "target": "N14",
+            "distance": 520.0,
+            "hop_count": 1,
+            "node_path": [
+              "N09",
+              "N14"
+            ],
+            "edge_ids": [
+              "E22"
+            ],
+            "road_names": [
+              "Đường Nguyễn Gia Trí (D2 Bắc)"
+            ]
+          }
+        ],
+        "total_extra_length": 1580.0,
+        "total_duplicated_edges": 4,
+        "is_optimal": false,
+        "is_greedy": false,
+        "is_worst": false
+      },
+      {
+        "rank": 3,
+        "enum_index": 5,
+        "pairs": [
+          [
+            "N06",
+            "N08"
+          ],
+          [
+            "N07",
+            "N12"
+          ],
+          [
+            "N09",
+            "N14"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "N06",
+            "target": "N08",
+            "distance": 600.0,
+            "hop_count": 2,
+            "node_path": [
+              "N06",
+              "N07",
+              "N08"
+            ],
+            "edge_ids": [
+              "E05",
+              "E06"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy (đoạn Tây)",
+              "Đường Bùi Đình Túy – Bạch Đằng"
+            ]
+          },
+          {
+            "source": "N07",
+            "target": "N12",
+            "distance": 460.0,
+            "hop_count": 1,
+            "node_path": [
+              "N07",
+              "N12"
+            ],
+            "edge_ids": [
+              "E17"
+            ],
+            "road_names": [
+              "Đường Bạch Đằng nối dài – Hàng Xanh"
+            ]
+          },
+          {
+            "source": "N09",
+            "target": "N14",
+            "distance": 520.0,
+            "hop_count": 1,
+            "node_path": [
+              "N09",
+              "N14"
+            ],
+            "edge_ids": [
+              "E22"
+            ],
+            "road_names": [
+              "Đường Nguyễn Gia Trí (D2 Bắc)"
+            ]
+          }
+        ],
+        "total_extra_length": 1580.0,
+        "total_duplicated_edges": 4,
+        "is_optimal": false,
+        "is_greedy": false,
+        "is_worst": false
+      },
+      {
+        "rank": 4,
+        "enum_index": 10,
+        "pairs": [
+          [
+            "N06",
+            "N12"
+          ],
+          [
+            "N07",
+            "N08"
+          ],
+          [
+            "N09",
+            "N14"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "N06",
+            "target": "N12",
+            "distance": 800.0,
+            "hop_count": 2,
+            "node_path": [
+              "N06",
+              "N07",
+              "N12"
+            ],
+            "edge_ids": [
+              "E05",
+              "E17"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy (đoạn Tây)",
+              "Đường Bạch Đằng nối dài – Hàng Xanh"
+            ]
+          },
+          {
+            "source": "N07",
+            "target": "N08",
+            "distance": 260.0,
+            "hop_count": 1,
+            "node_path": [
+              "N07",
+              "N08"
+            ],
+            "edge_ids": [
+              "E06"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy – Bạch Đằng"
+            ]
+          },
+          {
+            "source": "N09",
+            "target": "N14",
+            "distance": 520.0,
+            "hop_count": 1,
+            "node_path": [
+              "N09",
+              "N14"
+            ],
+            "edge_ids": [
+              "E22"
+            ],
+            "road_names": [
+              "Đường Nguyễn Gia Trí (D2 Bắc)"
+            ]
+          }
+        ],
+        "total_extra_length": 1580.0,
+        "total_duplicated_edges": 4,
+        "is_optimal": false,
+        "is_greedy": true,
+        "is_worst": false
+      },
+      {
+        "rank": 5,
+        "enum_index": 4,
+        "pairs": [
+          [
+            "N06",
+            "N08"
+          ],
+          [
+            "N07",
+            "N09"
+          ],
+          [
+            "N12",
+            "N14"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "N06",
+            "target": "N08",
+            "distance": 600.0,
+            "hop_count": 2,
+            "node_path": [
+              "N06",
+              "N07",
+              "N08"
+            ],
+            "edge_ids": [
+              "E05",
+              "E06"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy (đoạn Tây)",
+              "Đường Bùi Đình Túy – Bạch Đằng"
+            ]
+          },
+          {
+            "source": "N07",
+            "target": "N09",
+            "distance": 610.0,
+            "hop_count": 2,
+            "node_path": [
+              "N07",
+              "N08",
+              "N09"
+            ],
+            "edge_ids": [
+              "E06",
+              "E07"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)"
+            ]
+          },
+          {
+            "source": "N12",
+            "target": "N14",
+            "distance": 630.0,
+            "hop_count": 2,
+            "node_path": [
+              "N12",
+              "N13",
+              "N14"
+            ],
+            "edge_ids": [
+              "E09",
+              "E10"
+            ],
+            "road_names": [
+              "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH)",
+              "Đường Điện Biên Phủ (Cổng UTH – D2)"
+            ]
+          }
+        ],
+        "total_extra_length": 1840.0,
+        "total_duplicated_edges": 6,
+        "is_optimal": false,
+        "is_greedy": false,
+        "is_worst": false
+      },
+      {
+        "rank": 6,
+        "enum_index": 7,
+        "pairs": [
+          [
+            "N06",
+            "N09"
+          ],
+          [
+            "N07",
+            "N08"
+          ],
+          [
+            "N12",
+            "N14"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "N06",
+            "target": "N09",
+            "distance": 950.0,
+            "hop_count": 3,
+            "node_path": [
+              "N06",
+              "N07",
+              "N08",
+              "N09"
+            ],
+            "edge_ids": [
+              "E05",
+              "E06",
+              "E07"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy (đoạn Tây)",
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)"
+            ]
+          },
+          {
+            "source": "N07",
+            "target": "N08",
+            "distance": 260.0,
+            "hop_count": 1,
+            "node_path": [
+              "N07",
+              "N08"
+            ],
+            "edge_ids": [
+              "E06"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy – Bạch Đằng"
+            ]
+          },
+          {
+            "source": "N12",
+            "target": "N14",
+            "distance": 630.0,
+            "hop_count": 2,
+            "node_path": [
+              "N12",
+              "N13",
+              "N14"
+            ],
+            "edge_ids": [
+              "E09",
+              "E10"
+            ],
+            "road_names": [
+              "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH)",
+              "Đường Điện Biên Phủ (Cổng UTH – D2)"
+            ]
+          }
+        ],
+        "total_extra_length": 1840.0,
+        "total_duplicated_edges": 6,
+        "is_optimal": false,
+        "is_greedy": false,
+        "is_worst": false
+      },
+      {
+        "rank": 7,
+        "enum_index": 3,
+        "pairs": [
+          [
+            "N06",
+            "N07"
+          ],
+          [
+            "N08",
+            "N14"
+          ],
+          [
+            "N09",
+            "N12"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "N06",
+            "target": "N07",
+            "distance": 340.0,
+            "hop_count": 1,
+            "node_path": [
+              "N06",
+              "N07"
+            ],
+            "edge_ids": [
+              "E05"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy (đoạn Tây)"
+            ]
+          },
+          {
+            "source": "N08",
+            "target": "N14",
+            "distance": 760.0,
+            "hop_count": 2,
+            "node_path": [
+              "N08",
+              "N13",
+              "N14"
+            ],
+            "edge_ids": [
+              "E19",
+              "E10"
+            ],
+            "road_names": [
+              "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+              "Đường Điện Biên Phủ (Cổng UTH – D2)"
+            ]
+          },
+          {
+            "source": "N09",
+            "target": "N12",
+            "distance": 1070.0,
+            "hop_count": 3,
+            "node_path": [
+              "N09",
+              "N08",
+              "N07",
+              "N12"
+            ],
+            "edge_ids": [
+              "E07",
+              "E06",
+              "E17"
+            ],
+            "road_names": [
+              "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)",
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Bạch Đằng nối dài – Hàng Xanh"
+            ]
+          }
+        ],
+        "total_extra_length": 2170.0,
+        "total_duplicated_edges": 6,
+        "is_optimal": false,
+        "is_greedy": false,
+        "is_worst": false
+      },
+      {
+        "rank": 8,
+        "enum_index": 8,
+        "pairs": [
+          [
+            "N06",
+            "N09"
+          ],
+          [
+            "N07",
+            "N12"
+          ],
+          [
+            "N08",
+            "N14"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "N06",
+            "target": "N09",
+            "distance": 950.0,
+            "hop_count": 3,
+            "node_path": [
+              "N06",
+              "N07",
+              "N08",
+              "N09"
+            ],
+            "edge_ids": [
+              "E05",
+              "E06",
+              "E07"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy (đoạn Tây)",
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)"
+            ]
+          },
+          {
+            "source": "N07",
+            "target": "N12",
+            "distance": 460.0,
+            "hop_count": 1,
+            "node_path": [
+              "N07",
+              "N12"
+            ],
+            "edge_ids": [
+              "E17"
+            ],
+            "road_names": [
+              "Đường Bạch Đằng nối dài – Hàng Xanh"
+            ]
+          },
+          {
+            "source": "N08",
+            "target": "N14",
+            "distance": 760.0,
+            "hop_count": 2,
+            "node_path": [
+              "N08",
+              "N13",
+              "N14"
+            ],
+            "edge_ids": [
+              "E19",
+              "E10"
+            ],
+            "road_names": [
+              "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+              "Đường Điện Biên Phủ (Cổng UTH – D2)"
+            ]
+          }
+        ],
+        "total_extra_length": 2170.0,
+        "total_duplicated_edges": 6,
+        "is_optimal": false,
+        "is_greedy": false,
+        "is_worst": false
+      },
+      {
+        "rank": 9,
+        "enum_index": 11,
+        "pairs": [
+          [
+            "N06",
+            "N12"
+          ],
+          [
+            "N07",
+            "N09"
+          ],
+          [
+            "N08",
+            "N14"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "N06",
+            "target": "N12",
+            "distance": 800.0,
+            "hop_count": 2,
+            "node_path": [
+              "N06",
+              "N07",
+              "N12"
+            ],
+            "edge_ids": [
+              "E05",
+              "E17"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy (đoạn Tây)",
+              "Đường Bạch Đằng nối dài – Hàng Xanh"
+            ]
+          },
+          {
+            "source": "N07",
+            "target": "N09",
+            "distance": 610.0,
+            "hop_count": 2,
+            "node_path": [
+              "N07",
+              "N08",
+              "N09"
+            ],
+            "edge_ids": [
+              "E06",
+              "E07"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)"
+            ]
+          },
+          {
+            "source": "N08",
+            "target": "N14",
+            "distance": 760.0,
+            "hop_count": 2,
+            "node_path": [
+              "N08",
+              "N13",
+              "N14"
+            ],
+            "edge_ids": [
+              "E19",
+              "E10"
+            ],
+            "road_names": [
+              "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+              "Đường Điện Biên Phủ (Cổng UTH – D2)"
+            ]
+          }
+        ],
+        "total_extra_length": 2170.0,
+        "total_duplicated_edges": 6,
+        "is_optimal": false,
+        "is_greedy": false,
+        "is_worst": false
+      },
+      {
+        "rank": 10,
+        "enum_index": 12,
+        "pairs": [
+          [
+            "N06",
+            "N12"
+          ],
+          [
+            "N07",
+            "N14"
+          ],
+          [
+            "N08",
+            "N09"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "N06",
+            "target": "N12",
+            "distance": 800.0,
+            "hop_count": 2,
+            "node_path": [
+              "N06",
+              "N07",
+              "N12"
+            ],
+            "edge_ids": [
+              "E05",
+              "E17"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy (đoạn Tây)",
+              "Đường Bạch Đằng nối dài – Hàng Xanh"
+            ]
+          },
+          {
+            "source": "N07",
+            "target": "N14",
+            "distance": 1020.0,
+            "hop_count": 3,
+            "node_path": [
+              "N07",
+              "N08",
+              "N13",
+              "N14"
+            ],
+            "edge_ids": [
+              "E06",
+              "E19",
+              "E10"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+              "Đường Điện Biên Phủ (Cổng UTH – D2)"
+            ]
+          },
+          {
+            "source": "N08",
+            "target": "N09",
+            "distance": 350.0,
+            "hop_count": 1,
+            "node_path": [
+              "N08",
+              "N09"
+            ],
+            "edge_ids": [
+              "E07"
+            ],
+            "road_names": [
+              "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)"
+            ]
+          }
+        ],
+        "total_extra_length": 2170.0,
+        "total_duplicated_edges": 6,
+        "is_optimal": false,
+        "is_greedy": false,
+        "is_worst": false
+      },
+      {
+        "rank": 11,
+        "enum_index": 15,
+        "pairs": [
+          [
+            "N06",
+            "N14"
+          ],
+          [
+            "N07",
+            "N12"
+          ],
+          [
+            "N08",
+            "N09"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "N06",
+            "target": "N14",
+            "distance": 1360.0,
+            "hop_count": 4,
+            "node_path": [
+              "N06",
+              "N07",
+              "N08",
+              "N13",
+              "N14"
+            ],
+            "edge_ids": [
+              "E05",
+              "E06",
+              "E19",
+              "E10"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy (đoạn Tây)",
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+              "Đường Điện Biên Phủ (Cổng UTH – D2)"
+            ]
+          },
+          {
+            "source": "N07",
+            "target": "N12",
+            "distance": 460.0,
+            "hop_count": 1,
+            "node_path": [
+              "N07",
+              "N12"
+            ],
+            "edge_ids": [
+              "E17"
+            ],
+            "road_names": [
+              "Đường Bạch Đằng nối dài – Hàng Xanh"
+            ]
+          },
+          {
+            "source": "N08",
+            "target": "N09",
+            "distance": 350.0,
+            "hop_count": 1,
+            "node_path": [
+              "N08",
+              "N09"
+            ],
+            "edge_ids": [
+              "E07"
+            ],
+            "road_names": [
+              "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)"
+            ]
+          }
+        ],
+        "total_extra_length": 2170.0,
+        "total_duplicated_edges": 6,
+        "is_optimal": false,
+        "is_greedy": false,
+        "is_worst": false
+      },
+      {
+        "rank": 12,
+        "enum_index": 6,
+        "pairs": [
+          [
+            "N06",
+            "N08"
+          ],
+          [
+            "N07",
+            "N14"
+          ],
+          [
+            "N09",
+            "N12"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "N06",
+            "target": "N08",
+            "distance": 600.0,
+            "hop_count": 2,
+            "node_path": [
+              "N06",
+              "N07",
+              "N08"
+            ],
+            "edge_ids": [
+              "E05",
+              "E06"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy (đoạn Tây)",
+              "Đường Bùi Đình Túy – Bạch Đằng"
+            ]
+          },
+          {
+            "source": "N07",
+            "target": "N14",
+            "distance": 1020.0,
+            "hop_count": 3,
+            "node_path": [
+              "N07",
+              "N08",
+              "N13",
+              "N14"
+            ],
+            "edge_ids": [
+              "E06",
+              "E19",
+              "E10"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+              "Đường Điện Biên Phủ (Cổng UTH – D2)"
+            ]
+          },
+          {
+            "source": "N09",
+            "target": "N12",
+            "distance": 1070.0,
+            "hop_count": 3,
+            "node_path": [
+              "N09",
+              "N08",
+              "N07",
+              "N12"
+            ],
+            "edge_ids": [
+              "E07",
+              "E06",
+              "E17"
+            ],
+            "road_names": [
+              "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)",
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Bạch Đằng nối dài – Hàng Xanh"
+            ]
+          }
+        ],
+        "total_extra_length": 2690.0,
+        "total_duplicated_edges": 8,
+        "is_optimal": false,
+        "is_greedy": false,
+        "is_worst": true
+      },
+      {
+        "rank": 13,
+        "enum_index": 9,
+        "pairs": [
+          [
+            "N06",
+            "N09"
+          ],
+          [
+            "N07",
+            "N14"
+          ],
+          [
+            "N08",
+            "N12"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "N06",
+            "target": "N09",
+            "distance": 950.0,
+            "hop_count": 3,
+            "node_path": [
+              "N06",
+              "N07",
+              "N08",
+              "N09"
+            ],
+            "edge_ids": [
+              "E05",
+              "E06",
+              "E07"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy (đoạn Tây)",
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)"
+            ]
+          },
+          {
+            "source": "N07",
+            "target": "N14",
+            "distance": 1020.0,
+            "hop_count": 3,
+            "node_path": [
+              "N07",
+              "N08",
+              "N13",
+              "N14"
+            ],
+            "edge_ids": [
+              "E06",
+              "E19",
+              "E10"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+              "Đường Điện Biên Phủ (Cổng UTH – D2)"
+            ]
+          },
+          {
+            "source": "N08",
+            "target": "N12",
+            "distance": 720.0,
+            "hop_count": 2,
+            "node_path": [
+              "N08",
+              "N07",
+              "N12"
+            ],
+            "edge_ids": [
+              "E06",
+              "E17"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Bạch Đằng nối dài – Hàng Xanh"
+            ]
+          }
+        ],
+        "total_extra_length": 2690.0,
+        "total_duplicated_edges": 8,
+        "is_optimal": false,
+        "is_greedy": false,
+        "is_worst": true
+      },
+      {
+        "rank": 14,
+        "enum_index": 13,
+        "pairs": [
+          [
+            "N06",
+            "N14"
+          ],
+          [
+            "N07",
+            "N08"
+          ],
+          [
+            "N09",
+            "N12"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "N06",
+            "target": "N14",
+            "distance": 1360.0,
+            "hop_count": 4,
+            "node_path": [
+              "N06",
+              "N07",
+              "N08",
+              "N13",
+              "N14"
+            ],
+            "edge_ids": [
+              "E05",
+              "E06",
+              "E19",
+              "E10"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy (đoạn Tây)",
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+              "Đường Điện Biên Phủ (Cổng UTH – D2)"
+            ]
+          },
+          {
+            "source": "N07",
+            "target": "N08",
+            "distance": 260.0,
+            "hop_count": 1,
+            "node_path": [
+              "N07",
+              "N08"
+            ],
+            "edge_ids": [
+              "E06"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy – Bạch Đằng"
+            ]
+          },
+          {
+            "source": "N09",
+            "target": "N12",
+            "distance": 1070.0,
+            "hop_count": 3,
+            "node_path": [
+              "N09",
+              "N08",
+              "N07",
+              "N12"
+            ],
+            "edge_ids": [
+              "E07",
+              "E06",
+              "E17"
+            ],
+            "road_names": [
+              "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)",
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Bạch Đằng nối dài – Hàng Xanh"
+            ]
+          }
+        ],
+        "total_extra_length": 2690.0,
+        "total_duplicated_edges": 8,
+        "is_optimal": false,
+        "is_greedy": false,
+        "is_worst": true
+      },
+      {
+        "rank": 15,
+        "enum_index": 14,
+        "pairs": [
+          [
+            "N06",
+            "N14"
+          ],
+          [
+            "N07",
+            "N09"
+          ],
+          [
+            "N08",
+            "N12"
+          ]
+        ],
+        "pair_paths": [
+          {
+            "source": "N06",
+            "target": "N14",
+            "distance": 1360.0,
+            "hop_count": 4,
+            "node_path": [
+              "N06",
+              "N07",
+              "N08",
+              "N13",
+              "N14"
+            ],
+            "edge_ids": [
+              "E05",
+              "E06",
+              "E19",
+              "E10"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy (đoạn Tây)",
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+              "Đường Điện Biên Phủ (Cổng UTH – D2)"
+            ]
+          },
+          {
+            "source": "N07",
+            "target": "N09",
+            "distance": 610.0,
+            "hop_count": 2,
+            "node_path": [
+              "N07",
+              "N08",
+              "N09"
+            ],
+            "edge_ids": [
+              "E06",
+              "E07"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)"
+            ]
+          },
+          {
+            "source": "N08",
+            "target": "N12",
+            "distance": 720.0,
+            "hop_count": 2,
+            "node_path": [
+              "N08",
+              "N07",
+              "N12"
+            ],
+            "edge_ids": [
+              "E06",
+              "E17"
+            ],
+            "road_names": [
+              "Đường Bùi Đình Túy – Bạch Đằng",
+              "Đường Bạch Đằng nối dài – Hàng Xanh"
+            ]
+          }
+        ],
+        "total_extra_length": 2690.0,
+        "total_duplicated_edges": 8,
+        "is_optimal": false,
+        "is_greedy": false,
+        "is_worst": true
+      }
+    ],
+    "optimal_matching": {
+      "rank": 1,
+      "enum_index": 1,
+      "pairs": [
+        [
+          "N06",
+          "N07"
+        ],
+        [
+          "N08",
+          "N09"
+        ],
+        [
+          "N12",
+          "N14"
+        ]
+      ],
+      "pair_paths": [
+        {
+          "source": "N06",
+          "target": "N07",
+          "distance": 340.0,
+          "hop_count": 1,
+          "node_path": [
+            "N06",
+            "N07"
+          ],
+          "edge_ids": [
+            "E05"
+          ],
+          "road_names": [
+            "Đường Bùi Đình Túy (đoạn Tây)"
+          ]
+        },
+        {
+          "source": "N08",
+          "target": "N09",
+          "distance": 350.0,
+          "hop_count": 1,
+          "node_path": [
+            "N08",
+            "N09"
+          ],
+          "edge_ids": [
+            "E07"
+          ],
+          "road_names": [
+            "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)"
+          ]
+        },
+        {
+          "source": "N12",
+          "target": "N14",
+          "distance": 630.0,
+          "hop_count": 2,
+          "node_path": [
+            "N12",
+            "N13",
+            "N14"
+          ],
+          "edge_ids": [
+            "E09",
+            "E10"
+          ],
+          "road_names": [
+            "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH)",
+            "Đường Điện Biên Phủ (Cổng UTH – D2)"
+          ]
+        }
+      ],
+      "total_extra_length": 1320.0,
+      "total_duplicated_edges": 4,
+      "is_optimal": true,
+      "is_greedy": false,
+      "is_worst": false
+    },
+    "greedy_matching": {
+      "rank": 4,
+      "enum_index": 10,
+      "pairs": [
+        [
+          "N06",
+          "N12"
+        ],
+        [
+          "N07",
+          "N08"
+        ],
+        [
+          "N09",
+          "N14"
+        ]
+      ],
+      "pair_paths": [
+        {
+          "source": "N06",
+          "target": "N12",
+          "distance": 800.0,
+          "hop_count": 2,
+          "node_path": [
+            "N06",
+            "N07",
+            "N12"
+          ],
+          "edge_ids": [
+            "E05",
+            "E17"
+          ],
+          "road_names": [
+            "Đường Bùi Đình Túy (đoạn Tây)",
+            "Đường Bạch Đằng nối dài – Hàng Xanh"
+          ]
+        },
+        {
+          "source": "N07",
+          "target": "N08",
+          "distance": 260.0,
+          "hop_count": 1,
+          "node_path": [
+            "N07",
+            "N08"
+          ],
+          "edge_ids": [
+            "E06"
+          ],
+          "road_names": [
+            "Đường Bùi Đình Túy – Bạch Đằng"
+          ]
+        },
+        {
+          "source": "N09",
+          "target": "N14",
+          "distance": 520.0,
+          "hop_count": 1,
+          "node_path": [
+            "N09",
+            "N14"
+          ],
+          "edge_ids": [
+            "E22"
+          ],
+          "road_names": [
+            "Đường Nguyễn Gia Trí (D2 Bắc)"
+          ]
+        }
+      ],
+      "total_extra_length": 1580.0,
+      "total_duplicated_edges": 4,
+      "is_optimal": false,
+      "is_greedy": true,
+      "is_worst": false
+    },
+    "worst_matching": {
+      "rank": 15,
+      "enum_index": 14,
+      "pairs": [
+        [
+          "N06",
+          "N14"
+        ],
+        [
+          "N07",
+          "N09"
+        ],
+        [
+          "N08",
+          "N12"
+        ]
+      ],
+      "pair_paths": [
+        {
+          "source": "N06",
+          "target": "N14",
+          "distance": 1360.0,
+          "hop_count": 4,
+          "node_path": [
+            "N06",
+            "N07",
+            "N08",
+            "N13",
+            "N14"
+          ],
+          "edge_ids": [
+            "E05",
+            "E06",
+            "E19",
+            "E10"
+          ],
+          "road_names": [
+            "Đường Bùi Đình Túy (đoạn Tây)",
+            "Đường Bùi Đình Túy – Bạch Đằng",
+            "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+            "Đường Điện Biên Phủ (Cổng UTH – D2)"
+          ]
+        },
+        {
+          "source": "N07",
+          "target": "N09",
+          "distance": 610.0,
+          "hop_count": 2,
+          "node_path": [
+            "N07",
+            "N08",
+            "N09"
+          ],
+          "edge_ids": [
+            "E06",
+            "E07"
+          ],
+          "road_names": [
+            "Đường Bùi Đình Túy – Bạch Đằng",
+            "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)"
+          ]
+        },
+        {
+          "source": "N08",
+          "target": "N12",
+          "distance": 720.0,
+          "hop_count": 2,
+          "node_path": [
+            "N08",
+            "N07",
+            "N12"
+          ],
+          "edge_ids": [
+            "E06",
+            "E17"
+          ],
+          "road_names": [
+            "Đường Bùi Đình Túy – Bạch Đằng",
+            "Đường Bạch Đằng nối dài – Hàng Xanh"
+          ]
+        }
+      ],
+      "total_extra_length": 2690.0,
+      "total_duplicated_edges": 8,
+      "is_optimal": false,
+      "is_greedy": false,
+      "is_worst": true
+    },
+    "duplicated_edges": [
+      {
+        "edge_id": "DUP01_E05",
+        "u": "N06",
+        "v": "N07",
+        "road_name": "Đường Bùi Đình Túy (đoạn Tây) (chạy lặp)",
+        "road_type": "Đường nội khu",
+        "length_m": 340.0,
+        "is_duplicated": true,
+        "source_edge_id": "E05"
+      },
+      {
+        "edge_id": "DUP02_E07",
+        "u": "N08",
+        "v": "N09",
+        "road_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT) (chạy lặp)",
+        "road_type": "Trục chính",
+        "length_m": 350.0,
+        "is_duplicated": true,
+        "source_edge_id": "E07"
+      },
+      {
+        "edge_id": "DUP03_E09",
+        "u": "N12",
+        "v": "N13",
+        "road_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH) (chạy lặp)",
+        "road_type": "Trục chính",
+        "length_m": 320.0,
+        "is_duplicated": true,
+        "source_edge_id": "E09"
+      },
+      {
+        "edge_id": "DUP04_E10",
+        "u": "N13",
+        "v": "N14",
+        "road_name": "Đường Điện Biên Phủ (Cổng UTH – D2) (chạy lặp)",
+        "road_type": "Trục chính",
+        "length_m": 310.0,
+        "is_duplicated": true,
+        "source_edge_id": "E10"
+      }
+    ],
+    "augmented_graph": {
+      "name": "Kịch bản 2 — Khu vực Bắc Bình Thạnh (Không thỏa Euler: 6 đỉnh lẻ) [Đã nhân đôi cạnh CPP]",
+      "description": "Mạng lưới đô thị thực tế gồm 20 ngã tư và 29 đoạn đường (đã điều chỉnh phân luồng so với Kịch bản 1). Có đúng 6 đỉnh bậc lẻ: N06(3), N07(3), N08(3), N09(5), N12(3), N14(3) -> áp dụng bài toán Người đưa thư Trung Hoa, liệt kê toàn bộ 15 cách ghép cặp tối ưu.",
+      "unit": "m",
+      "default_start": "N01",
+      "num_nodes": 20,
+      "num_edges": 33,
+      "total_length": 13360.0,
+      "is_connected": true,
+      "is_all_nodes_connected": true,
+      "odd_vertices": [],
+      "nodes": [
+        {
+          "id": "N01",
+          "name": "Trạm tập kết xe – BXMĐ cũ",
+          "zone": "Phường 26",
+          "node_type": "Trạm tập kết xe quét rác",
+          "x": 10,
+          "y": 86,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N02",
+          "name": "Ngã tư Đinh Bộ Lĩnh – Nguyễn Xí",
+          "zone": "Phường 26",
+          "node_type": "Ngã tư chính",
+          "x": 30,
+          "y": 88,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N03",
+          "name": "Ngã tư Chu Văn An – Nơ Trang Long",
+          "zone": "Phường 12",
+          "node_type": "Ngã tư chính",
+          "x": 50,
+          "y": 86,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N04",
+          "name": "Ngã tư Phan Văn Trị – Lê Quang Định",
+          "zone": "Phường 11",
+          "node_type": "Ngã tư trọng điểm",
+          "x": 70,
+          "y": 88,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N05",
+          "name": "Vòng xoay Bình Lợi – Phạm Văn Đồng",
+          "zone": "Phường 13",
+          "node_type": "Nút giao cửa ngõ",
+          "x": 90,
+          "y": 84,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N06",
+          "name": "Ngã tư Đinh Bộ Lĩnh – Bùi Đình Túy",
+          "zone": "Phường 24",
+          "node_type": "Ngã tư chính",
+          "x": 10,
+          "y": 62,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N07",
+          "name": "Ngã tư Bùi Đình Túy – Phan Chu Trinh",
+          "zone": "Phường 24",
+          "node_type": "Ngã tư nội khu",
+          "x": 30,
+          "y": 64,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N08",
+          "name": "Ngã tư Phan Đăng Lưu – Bạch Đằng",
+          "zone": "Phường 14",
+          "node_type": "Ngã tư chính",
+          "x": 50,
+          "y": 62,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N09",
+          "name": "Ngã tư Xô Viết Nghệ Tĩnh – Bạch Đằng",
+          "zone": "Phường 25",
+          "node_type": "Ngã tư trọng điểm",
+          "x": 70,
+          "y": 64,
+          "degree": 6,
+          "is_odd": false
+        },
+        {
+          "id": "N10",
+          "name": "Ngã tư Ung Văn Khiêm – XVNT",
+          "zone": "Phường 25",
+          "node_type": "Ngã tư chính",
+          "x": 90,
+          "y": 60,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N11",
+          "name": "Ngã tư Điện Biên Phủ – Đinh Bộ Lĩnh",
+          "zone": "Phường 15",
+          "node_type": "Ngã tư chính",
+          "x": 10,
+          "y": 38,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N12",
+          "name": "Vòng xoay Hàng Xanh",
+          "zone": "Phường 21",
+          "node_type": "Vòng xoay trọng điểm",
+          "x": 30,
+          "y": 40,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N13",
+          "name": "Ngã tư Điện Biên Phủ – Võ Oanh (Cổng UTH)",
+          "zone": "Phường 25",
+          "node_type": "Nút giao UTH",
+          "x": 50,
+          "y": 38,
+          "degree": 6,
+          "is_odd": false
+        },
+        {
+          "id": "N14",
+          "name": "Ngã tư Điện Biên Phủ – Nguyễn Gia Trí (D2)",
+          "zone": "Phường 25",
+          "node_type": "Ngã tư trọng điểm",
+          "x": 70,
+          "y": 40,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N15",
+          "name": "Ngã tư Điện Biên Phủ – Ung Văn Khiêm",
+          "zone": "Phường 25",
+          "node_type": "Ngã tư chính",
+          "x": 90,
+          "y": 36,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N16",
+          "name": "Ngã tư Trường Sa – Cầu Bông",
+          "zone": "Phường 17",
+          "node_type": "Giao lộ ven kênh",
+          "x": 10,
+          "y": 14,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N17",
+          "name": "Ngã tư Trường Sa – Cầu Điện Biên Phủ",
+          "zone": "Phường 17",
+          "node_type": "Giao lộ ven kênh",
+          "x": 30,
+          "y": 12,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N18",
+          "name": "Ngã tư Nguyễn Hữu Cảnh – Võ Oanh",
+          "zone": "Phường 22",
+          "node_type": "Ngã tư nội khu",
+          "x": 50,
+          "y": 14,
+          "degree": 2,
+          "is_odd": false
+        },
+        {
+          "id": "N19",
+          "name": "Ngã tư Nguyễn Hữu Cảnh – D2 nối dài",
+          "zone": "Phường 22",
+          "node_type": "Ngã tư chính",
+          "x": 70,
+          "y": 12,
+          "degree": 4,
+          "is_odd": false
+        },
+        {
+          "id": "N20",
+          "name": "Cầu Sài Gòn – Công viên Vinhomes",
+          "zone": "Phường 22",
+          "node_type": "Nút giao ven sông",
+          "x": 90,
+          "y": 16,
+          "degree": 2,
+          "is_odd": false
+        }
+      ],
+      "edges": [
+        {
+          "edge_id": "E01",
+          "u": "N01",
+          "v": "N02",
+          "road_name": "Đường Nguyễn Xí (đoạn BXMĐ – ĐBL)",
+          "road_type": "Trục chính",
+          "length_m": 360.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E02",
+          "u": "N02",
+          "v": "N03",
+          "road_name": "Đường Chu Văn An (Nguyễn Xí – Nơ Trang Long)",
+          "road_type": "Đường kết nối",
+          "length_m": 350.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E03",
+          "u": "N03",
+          "v": "N04",
+          "road_name": "Đường Lê Quang Định (Chu Văn An – PVT)",
+          "road_type": "Trục chính",
+          "length_m": 380.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E04",
+          "u": "N04",
+          "v": "N05",
+          "road_name": "Đường Phạm Văn Đồng (đoạn Bình Lợi)",
+          "road_type": "Trục chính",
+          "length_m": 420.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E05",
+          "u": "N06",
+          "v": "N07",
+          "road_name": "Đường Bùi Đình Túy (đoạn Tây)",
+          "road_type": "Đường nội khu",
+          "length_m": 340.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E06",
+          "u": "N07",
+          "v": "N08",
+          "road_name": "Đường Bùi Đình Túy – Bạch Đằng",
+          "road_type": "Đường nội khu",
+          "length_m": 260.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E07",
+          "u": "N08",
+          "v": "N09",
+          "road_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)",
+          "road_type": "Trục chính",
+          "length_m": 350.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E08",
+          "u": "N09",
+          "v": "N10",
+          "road_name": "Đường Xô Viết Nghệ Tĩnh (Bạch Đằng – UVK)",
+          "road_type": "Trục chính",
+          "length_m": 360.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E09",
+          "u": "N12",
+          "v": "N13",
+          "road_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH)",
+          "road_type": "Trục chính",
+          "length_m": 320.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E10",
+          "u": "N13",
+          "v": "N14",
+          "road_name": "Đường Điện Biên Phủ (Cổng UTH – D2)",
+          "road_type": "Trục chính",
+          "length_m": 310.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E11",
+          "u": "N16",
+          "v": "N17",
+          "road_name": "Đường Trường Sa (Cầu Bông – Cầu ĐBP)",
+          "road_type": "Đường ven kênh",
+          "length_m": 360.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E12",
+          "u": "N18",
+          "v": "N19",
+          "road_name": "Đường Nguyễn Hữu Cảnh (Võ Oanh – D2)",
+          "road_type": "Trục chính",
+          "length_m": 380.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E13",
+          "u": "N19",
+          "v": "N20",
+          "road_name": "Đường Nguyễn Hữu Cảnh (D2 – Cầu Sài Gòn)",
+          "road_type": "Trục chính",
+          "length_m": 410.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E14",
+          "u": "N01",
+          "v": "N06",
+          "road_name": "Đường Đinh Bộ Lĩnh (BXMĐ – Bùi Đình Túy)",
+          "road_type": "Trục chính",
+          "length_m": 450.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E15",
+          "u": "N06",
+          "v": "N11",
+          "road_name": "Đường Đinh Bộ Lĩnh (Bùi Đình Túy – ĐBP)",
+          "road_type": "Trục chính",
+          "length_m": 410.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E16",
+          "u": "N11",
+          "v": "N16",
+          "road_name": "Đường Đinh Bộ Lĩnh – Trường Sa",
+          "road_type": "Đường kết nối",
+          "length_m": 430.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E17",
+          "u": "N07",
+          "v": "N12",
+          "road_name": "Đường Bạch Đằng nối dài – Hàng Xanh",
+          "road_type": "Đường nội khu",
+          "length_m": 460.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E18",
+          "u": "N12",
+          "v": "N17",
+          "road_name": "Đường Xô Viết Nghệ Tĩnh (Hàng Xanh – Trường Sa)",
+          "road_type": "Trục chính",
+          "length_m": 440.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E19",
+          "u": "N08",
+          "v": "N13",
+          "road_name": "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+          "road_type": "Đường nội khu",
+          "length_m": 450.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E20",
+          "u": "N13",
+          "v": "N18",
+          "road_name": "Đường Võ Oanh (Cổng UTH – Nguyễn Hữu Cảnh)",
+          "road_type": "Đường nội khu",
+          "length_m": 430.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E21",
+          "u": "N04",
+          "v": "N09",
+          "road_name": "Đường Đinh Bộ Lĩnh nhánh Đông – XVNT",
+          "road_type": "Đường kết nối",
+          "length_m": 440.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E22",
+          "u": "N09",
+          "v": "N14",
+          "road_name": "Đường Nguyễn Gia Trí (D2 Bắc)",
+          "road_type": "Đường nội khu",
+          "length_m": 520.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E23",
+          "u": "N14",
+          "v": "N19",
+          "road_name": "Đường Nguyễn Gia Trí (D2 Nam)",
+          "road_type": "Đường nội khu",
+          "length_m": 420.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E24",
+          "u": "N05",
+          "v": "N10",
+          "road_name": "Đường Bình Quới – Ung Văn Khiêm Bắc",
+          "road_type": "Đường ven kênh",
+          "length_m": 470.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E25",
+          "u": "N10",
+          "v": "N15",
+          "road_name": "Đường Ung Văn Khiêm (XVNT – ĐBP)",
+          "road_type": "Trục chính",
+          "length_m": 450.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E26",
+          "u": "N15",
+          "v": "N20",
+          "road_name": "Đường Tân Cảng – Cầu Sài Gòn",
+          "road_type": "Đường ven kênh",
+          "length_m": 440.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E27",
+          "u": "N04",
+          "v": "N10",
+          "road_name": "Đường ven rạch Xuyên Tâm Bắc",
+          "road_type": "Đường ven kênh",
+          "length_m": 560.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E28",
+          "u": "N09",
+          "v": "N15",
+          "road_name": "Đường D5 – Ung Văn Khiêm (tuyến chéo)",
+          "road_type": "Đường kết nối",
+          "length_m": 530.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E29",
+          "u": "N15",
+          "v": "N19",
+          "road_name": "Đường Tân Cảng – Nguyễn Hữu Cảnh",
+          "road_type": "Đường kết nối",
+          "length_m": 540.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "DUP01_E05",
+          "u": "N06",
+          "v": "N07",
+          "road_name": "Đường Bùi Đình Túy (đoạn Tây) (chạy lặp)",
+          "road_type": "Đường nội khu",
+          "length_m": 340.0,
+          "is_duplicated": true,
+          "source_edge_id": "E05"
+        },
+        {
+          "edge_id": "DUP02_E07",
+          "u": "N08",
+          "v": "N09",
+          "road_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT) (chạy lặp)",
+          "road_type": "Trục chính",
+          "length_m": 350.0,
+          "is_duplicated": true,
+          "source_edge_id": "E07"
+        },
+        {
+          "edge_id": "DUP03_E09",
+          "u": "N12",
+          "v": "N13",
+          "road_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH) (chạy lặp)",
+          "road_type": "Trục chính",
+          "length_m": 320.0,
+          "is_duplicated": true,
+          "source_edge_id": "E09"
+        },
+        {
+          "edge_id": "DUP04_E10",
+          "u": "N13",
+          "v": "N14",
+          "road_name": "Đường Điện Biên Phủ (Cổng UTH – D2) (chạy lặp)",
+          "road_type": "Trục chính",
+          "length_m": 310.0,
+          "is_duplicated": true,
+          "source_edge_id": "E10"
+        }
+      ]
+    },
+    "euler_route": {
+      "status": "EULER_CIRCUIT",
+      "start_node": "N01",
+      "end_node": "N01",
+      "is_closed": true,
+      "num_edges_traversed": 33,
+      "node_path": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N10",
+        "N09",
+        "N08",
+        "N07",
+        "N06",
+        "N11",
+        "N16",
+        "N17",
+        "N12",
+        "N13",
+        "N14",
+        "N09",
+        "N04",
+        "N10",
+        "N15",
+        "N20",
+        "N19",
+        "N18",
+        "N13",
+        "N08",
+        "N09",
+        "N15",
+        "N19",
+        "N14",
+        "N13",
+        "N12",
+        "N07",
+        "N06",
+        "N01"
+      ],
+      "edge_path": [
+        {
+          "edge_id": "E01",
+          "u": "N01",
+          "v": "N02",
+          "road_name": "Đường Nguyễn Xí (đoạn BXMĐ – ĐBL)",
+          "road_type": "Trục chính",
+          "length_m": 360.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E02",
+          "u": "N02",
+          "v": "N03",
+          "road_name": "Đường Chu Văn An (Nguyễn Xí – Nơ Trang Long)",
+          "road_type": "Đường kết nối",
+          "length_m": 350.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E03",
+          "u": "N03",
+          "v": "N04",
+          "road_name": "Đường Lê Quang Định (Chu Văn An – PVT)",
+          "road_type": "Trục chính",
+          "length_m": 380.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E04",
+          "u": "N04",
+          "v": "N05",
+          "road_name": "Đường Phạm Văn Đồng (đoạn Bình Lợi)",
+          "road_type": "Trục chính",
+          "length_m": 420.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E24",
+          "u": "N05",
+          "v": "N10",
+          "road_name": "Đường Bình Quới – Ung Văn Khiêm Bắc",
+          "road_type": "Đường ven kênh",
+          "length_m": 470.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E08",
+          "u": "N09",
+          "v": "N10",
+          "road_name": "Đường Xô Viết Nghệ Tĩnh (Bạch Đằng – UVK)",
+          "road_type": "Trục chính",
+          "length_m": 360.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E07",
+          "u": "N08",
+          "v": "N09",
+          "road_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)",
+          "road_type": "Trục chính",
+          "length_m": 350.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E06",
+          "u": "N07",
+          "v": "N08",
+          "road_name": "Đường Bùi Đình Túy – Bạch Đằng",
+          "road_type": "Đường nội khu",
+          "length_m": 260.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E05",
+          "u": "N06",
+          "v": "N07",
+          "road_name": "Đường Bùi Đình Túy (đoạn Tây)",
+          "road_type": "Đường nội khu",
+          "length_m": 340.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E15",
+          "u": "N06",
+          "v": "N11",
+          "road_name": "Đường Đinh Bộ Lĩnh (Bùi Đình Túy – ĐBP)",
+          "road_type": "Trục chính",
+          "length_m": 410.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E16",
+          "u": "N11",
+          "v": "N16",
+          "road_name": "Đường Đinh Bộ Lĩnh – Trường Sa",
+          "road_type": "Đường kết nối",
+          "length_m": 430.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E11",
+          "u": "N16",
+          "v": "N17",
+          "road_name": "Đường Trường Sa (Cầu Bông – Cầu ĐBP)",
+          "road_type": "Đường ven kênh",
+          "length_m": 360.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E18",
+          "u": "N12",
+          "v": "N17",
+          "road_name": "Đường Xô Viết Nghệ Tĩnh (Hàng Xanh – Trường Sa)",
+          "road_type": "Trục chính",
+          "length_m": 440.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E09",
+          "u": "N12",
+          "v": "N13",
+          "road_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH)",
+          "road_type": "Trục chính",
+          "length_m": 320.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E10",
+          "u": "N13",
+          "v": "N14",
+          "road_name": "Đường Điện Biên Phủ (Cổng UTH – D2)",
+          "road_type": "Trục chính",
+          "length_m": 310.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E22",
+          "u": "N09",
+          "v": "N14",
+          "road_name": "Đường Nguyễn Gia Trí (D2 Bắc)",
+          "road_type": "Đường nội khu",
+          "length_m": 520.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E21",
+          "u": "N04",
+          "v": "N09",
+          "road_name": "Đường Đinh Bộ Lĩnh nhánh Đông – XVNT",
+          "road_type": "Đường kết nối",
+          "length_m": 440.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E27",
+          "u": "N04",
+          "v": "N10",
+          "road_name": "Đường ven rạch Xuyên Tâm Bắc",
+          "road_type": "Đường ven kênh",
+          "length_m": 560.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E25",
+          "u": "N10",
+          "v": "N15",
+          "road_name": "Đường Ung Văn Khiêm (XVNT – ĐBP)",
+          "road_type": "Trục chính",
+          "length_m": 450.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E26",
+          "u": "N15",
+          "v": "N20",
+          "road_name": "Đường Tân Cảng – Cầu Sài Gòn",
+          "road_type": "Đường ven kênh",
+          "length_m": 440.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E13",
+          "u": "N19",
+          "v": "N20",
+          "road_name": "Đường Nguyễn Hữu Cảnh (D2 – Cầu Sài Gòn)",
+          "road_type": "Trục chính",
+          "length_m": 410.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E12",
+          "u": "N18",
+          "v": "N19",
+          "road_name": "Đường Nguyễn Hữu Cảnh (Võ Oanh – D2)",
+          "road_type": "Trục chính",
+          "length_m": 380.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E20",
+          "u": "N13",
+          "v": "N18",
+          "road_name": "Đường Võ Oanh (Cổng UTH – Nguyễn Hữu Cảnh)",
+          "road_type": "Đường nội khu",
+          "length_m": 430.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E19",
+          "u": "N08",
+          "v": "N13",
+          "road_name": "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+          "road_type": "Đường nội khu",
+          "length_m": 450.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "DUP02_E07",
+          "u": "N08",
+          "v": "N09",
+          "road_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT) (chạy lặp)",
+          "road_type": "Trục chính",
+          "length_m": 350.0,
+          "is_duplicated": true,
+          "source_edge_id": "E07"
+        },
+        {
+          "edge_id": "E28",
+          "u": "N09",
+          "v": "N15",
+          "road_name": "Đường D5 – Ung Văn Khiêm (tuyến chéo)",
+          "road_type": "Đường kết nối",
+          "length_m": 530.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E29",
+          "u": "N15",
+          "v": "N19",
+          "road_name": "Đường Tân Cảng – Nguyễn Hữu Cảnh",
+          "road_type": "Đường kết nối",
+          "length_m": 540.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "E23",
+          "u": "N14",
+          "v": "N19",
+          "road_name": "Đường Nguyễn Gia Trí (D2 Nam)",
+          "road_type": "Đường nội khu",
+          "length_m": 420.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "DUP04_E10",
+          "u": "N13",
+          "v": "N14",
+          "road_name": "Đường Điện Biên Phủ (Cổng UTH – D2) (chạy lặp)",
+          "road_type": "Trục chính",
+          "length_m": 310.0,
+          "is_duplicated": true,
+          "source_edge_id": "E10"
+        },
+        {
+          "edge_id": "DUP03_E09",
+          "u": "N12",
+          "v": "N13",
+          "road_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH) (chạy lặp)",
+          "road_type": "Trục chính",
+          "length_m": 320.0,
+          "is_duplicated": true,
+          "source_edge_id": "E09"
+        },
+        {
+          "edge_id": "E17",
+          "u": "N07",
+          "v": "N12",
+          "road_name": "Đường Bạch Đằng nối dài – Hàng Xanh",
+          "road_type": "Đường nội khu",
+          "length_m": 460.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        },
+        {
+          "edge_id": "DUP01_E05",
+          "u": "N06",
+          "v": "N07",
+          "road_name": "Đường Bùi Đình Túy (đoạn Tây) (chạy lặp)",
+          "road_type": "Đường nội khu",
+          "length_m": 340.0,
+          "is_duplicated": true,
+          "source_edge_id": "E05"
+        },
+        {
+          "edge_id": "E14",
+          "u": "N01",
+          "v": "N06",
+          "road_name": "Đường Đinh Bộ Lĩnh (BXMĐ – Bùi Đình Túy)",
+          "road_type": "Trục chính",
+          "length_m": 450.0,
+          "is_duplicated": false,
+          "source_edge_id": null
+        }
+      ],
+      "total_length": 13360.0,
+      "original_length": 12040.0,
+      "duplicated_length": 1320.0,
+      "num_splices": 1,
+      "traces": [
+        {
+          "step": 0,
+          "action": "INIT",
+          "current_node": "N01",
+          "next_node": null,
+          "edge_id": null,
+          "edge_name": "",
+          "edge_length": 0.0,
+          "is_duplicated": false,
+          "used_edges_count": 0,
+          "note": "Khởi tạo Stack với đỉnh xuất phát N01 (Trạm tập kết xe – BXMĐ cũ)."
+        },
+        {
+          "step": 1,
+          "action": "TRAVERSE",
+          "current_node": "N01",
+          "next_node": "N02",
+          "edge_id": "E01",
+          "edge_name": "Đường Nguyễn Xí (đoạn BXMĐ – ĐBL)",
+          "edge_length": 360.0,
+          "is_duplicated": false,
+          "used_edges_count": 1,
+          "note": "Đi tiếp từ N01 qua cạnh E01 (N01->N02, 360 m), đẩy N02 vào Stack."
+        },
+        {
+          "step": 2,
+          "action": "TRAVERSE",
+          "current_node": "N02",
+          "next_node": "N03",
+          "edge_id": "E02",
+          "edge_name": "Đường Chu Văn An (Nguyễn Xí – Nơ Trang Long)",
+          "edge_length": 350.0,
+          "is_duplicated": false,
+          "used_edges_count": 2,
+          "note": "Đi tiếp từ N02 qua cạnh E02 (N02->N03, 350 m), đẩy N03 vào Stack."
+        },
+        {
+          "step": 3,
+          "action": "TRAVERSE",
+          "current_node": "N03",
+          "next_node": "N04",
+          "edge_id": "E03",
+          "edge_name": "Đường Lê Quang Định (Chu Văn An – PVT)",
+          "edge_length": 380.0,
+          "is_duplicated": false,
+          "used_edges_count": 3,
+          "note": "Đi tiếp từ N03 qua cạnh E03 (N03->N04, 380 m), đẩy N04 vào Stack."
+        },
+        {
+          "step": 4,
+          "action": "TRAVERSE",
+          "current_node": "N04",
+          "next_node": "N05",
+          "edge_id": "E04",
+          "edge_name": "Đường Phạm Văn Đồng (đoạn Bình Lợi)",
+          "edge_length": 420.0,
+          "is_duplicated": false,
+          "used_edges_count": 4,
+          "note": "Đi tiếp từ N04 qua cạnh E04 (N04->N05, 420 m), đẩy N05 vào Stack."
+        },
+        {
+          "step": 5,
+          "action": "TRAVERSE",
+          "current_node": "N05",
+          "next_node": "N10",
+          "edge_id": "E24",
+          "edge_name": "Đường Bình Quới – Ung Văn Khiêm Bắc",
+          "edge_length": 470.0,
+          "is_duplicated": false,
+          "used_edges_count": 5,
+          "note": "Đi tiếp từ N05 qua cạnh E24 (N05->N10, 470 m), đẩy N10 vào Stack."
+        },
+        {
+          "step": 6,
+          "action": "TRAVERSE",
+          "current_node": "N10",
+          "next_node": "N09",
+          "edge_id": "E08",
+          "edge_name": "Đường Xô Viết Nghệ Tĩnh (Bạch Đằng – UVK)",
+          "edge_length": 360.0,
+          "is_duplicated": false,
+          "used_edges_count": 6,
+          "note": "Đi tiếp từ N10 qua cạnh E08 (N10->N09, 360 m), đẩy N09 vào Stack."
+        },
+        {
+          "step": 7,
+          "action": "TRAVERSE",
+          "current_node": "N09",
+          "next_node": "N08",
+          "edge_id": "E07",
+          "edge_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)",
+          "edge_length": 350.0,
+          "is_duplicated": false,
+          "used_edges_count": 7,
+          "note": "Đi tiếp từ N09 qua cạnh E07 (N09->N08, 350 m), đẩy N08 vào Stack."
+        },
+        {
+          "step": 8,
+          "action": "TRAVERSE",
+          "current_node": "N08",
+          "next_node": "N07",
+          "edge_id": "E06",
+          "edge_name": "Đường Bùi Đình Túy – Bạch Đằng",
+          "edge_length": 260.0,
+          "is_duplicated": false,
+          "used_edges_count": 8,
+          "note": "Đi tiếp từ N08 qua cạnh E06 (N08->N07, 260 m), đẩy N07 vào Stack."
+        },
+        {
+          "step": 9,
+          "action": "TRAVERSE",
+          "current_node": "N07",
+          "next_node": "N06",
+          "edge_id": "E05",
+          "edge_name": "Đường Bùi Đình Túy (đoạn Tây)",
+          "edge_length": 340.0,
+          "is_duplicated": false,
+          "used_edges_count": 9,
+          "note": "Đi tiếp từ N07 qua cạnh E05 (N07->N06, 340 m), đẩy N06 vào Stack."
+        },
+        {
+          "step": 10,
+          "action": "TRAVERSE",
+          "current_node": "N06",
+          "next_node": "N01",
+          "edge_id": "E14",
+          "edge_name": "Đường Đinh Bộ Lĩnh (BXMĐ – Bùi Đình Túy)",
+          "edge_length": 450.0,
+          "is_duplicated": false,
+          "used_edges_count": 10,
+          "note": "Đi tiếp từ N06 qua cạnh E14 (N06->N01, 450 m), đẩy N01 vào Stack."
+        },
+        {
+          "step": 11,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N01",
+          "next_node": "N06",
+          "edge_id": "E14",
+          "edge_name": "Đường Đinh Bộ Lĩnh (BXMĐ – Bùi Đình Túy)",
+          "edge_length": 450.0,
+          "is_duplicated": false,
+          "used_edges_count": 10,
+          "note": "Đỉnh N01 hết cạnh chưa đi -> rút N01 khỏi Stack, chốt vào đầu lộ trình (đã chốt 1 đỉnh)."
+        },
+        {
+          "step": 12,
+          "action": "SPLICE_BRANCH",
+          "current_node": "N06",
+          "next_node": "N11",
+          "edge_id": "E15",
+          "edge_name": "Đường Đinh Bộ Lĩnh (Bùi Đình Túy – ĐBP)",
+          "edge_length": 410.0,
+          "is_duplicated": false,
+          "used_edges_count": 11,
+          "note": "Rẽ nhánh ghép chu trình con từ N06 qua E15 (N06->N11, 410 m)."
+        },
+        {
+          "step": 13,
+          "action": "TRAVERSE",
+          "current_node": "N11",
+          "next_node": "N16",
+          "edge_id": "E16",
+          "edge_name": "Đường Đinh Bộ Lĩnh – Trường Sa",
+          "edge_length": 430.0,
+          "is_duplicated": false,
+          "used_edges_count": 12,
+          "note": "Đi tiếp từ N11 qua cạnh E16 (N11->N16, 430 m), đẩy N16 vào Stack."
+        },
+        {
+          "step": 14,
+          "action": "TRAVERSE",
+          "current_node": "N16",
+          "next_node": "N17",
+          "edge_id": "E11",
+          "edge_name": "Đường Trường Sa (Cầu Bông – Cầu ĐBP)",
+          "edge_length": 360.0,
+          "is_duplicated": false,
+          "used_edges_count": 13,
+          "note": "Đi tiếp từ N16 qua cạnh E11 (N16->N17, 360 m), đẩy N17 vào Stack."
+        },
+        {
+          "step": 15,
+          "action": "TRAVERSE",
+          "current_node": "N17",
+          "next_node": "N12",
+          "edge_id": "E18",
+          "edge_name": "Đường Xô Viết Nghệ Tĩnh (Hàng Xanh – Trường Sa)",
+          "edge_length": 440.0,
+          "is_duplicated": false,
+          "used_edges_count": 14,
+          "note": "Đi tiếp từ N17 qua cạnh E18 (N17->N12, 440 m), đẩy N12 vào Stack."
+        },
+        {
+          "step": 16,
+          "action": "TRAVERSE",
+          "current_node": "N12",
+          "next_node": "N13",
+          "edge_id": "E09",
+          "edge_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH)",
+          "edge_length": 320.0,
+          "is_duplicated": false,
+          "used_edges_count": 15,
+          "note": "Đi tiếp từ N12 qua cạnh E09 (N12->N13, 320 m), đẩy N13 vào Stack."
+        },
+        {
+          "step": 17,
+          "action": "TRAVERSE",
+          "current_node": "N13",
+          "next_node": "N14",
+          "edge_id": "E10",
+          "edge_name": "Đường Điện Biên Phủ (Cổng UTH – D2)",
+          "edge_length": 310.0,
+          "is_duplicated": false,
+          "used_edges_count": 16,
+          "note": "Đi tiếp từ N13 qua cạnh E10 (N13->N14, 310 m), đẩy N14 vào Stack."
+        },
+        {
+          "step": 18,
+          "action": "TRAVERSE",
+          "current_node": "N14",
+          "next_node": "N09",
+          "edge_id": "E22",
+          "edge_name": "Đường Nguyễn Gia Trí (D2 Bắc)",
+          "edge_length": 520.0,
+          "is_duplicated": false,
+          "used_edges_count": 17,
+          "note": "Đi tiếp từ N14 qua cạnh E22 (N14->N09, 520 m), đẩy N09 vào Stack."
+        },
+        {
+          "step": 19,
+          "action": "TRAVERSE",
+          "current_node": "N09",
+          "next_node": "N04",
+          "edge_id": "E21",
+          "edge_name": "Đường Đinh Bộ Lĩnh nhánh Đông – XVNT",
+          "edge_length": 440.0,
+          "is_duplicated": false,
+          "used_edges_count": 18,
+          "note": "Đi tiếp từ N09 qua cạnh E21 (N09->N04, 440 m), đẩy N04 vào Stack."
+        },
+        {
+          "step": 20,
+          "action": "TRAVERSE",
+          "current_node": "N04",
+          "next_node": "N10",
+          "edge_id": "E27",
+          "edge_name": "Đường ven rạch Xuyên Tâm Bắc",
+          "edge_length": 560.0,
+          "is_duplicated": false,
+          "used_edges_count": 19,
+          "note": "Đi tiếp từ N04 qua cạnh E27 (N04->N10, 560 m), đẩy N10 vào Stack."
+        },
+        {
+          "step": 21,
+          "action": "TRAVERSE",
+          "current_node": "N10",
+          "next_node": "N15",
+          "edge_id": "E25",
+          "edge_name": "Đường Ung Văn Khiêm (XVNT – ĐBP)",
+          "edge_length": 450.0,
+          "is_duplicated": false,
+          "used_edges_count": 20,
+          "note": "Đi tiếp từ N10 qua cạnh E25 (N10->N15, 450 m), đẩy N15 vào Stack."
+        },
+        {
+          "step": 22,
+          "action": "TRAVERSE",
+          "current_node": "N15",
+          "next_node": "N20",
+          "edge_id": "E26",
+          "edge_name": "Đường Tân Cảng – Cầu Sài Gòn",
+          "edge_length": 440.0,
+          "is_duplicated": false,
+          "used_edges_count": 21,
+          "note": "Đi tiếp từ N15 qua cạnh E26 (N15->N20, 440 m), đẩy N20 vào Stack."
+        },
+        {
+          "step": 23,
+          "action": "TRAVERSE",
+          "current_node": "N20",
+          "next_node": "N19",
+          "edge_id": "E13",
+          "edge_name": "Đường Nguyễn Hữu Cảnh (D2 – Cầu Sài Gòn)",
+          "edge_length": 410.0,
+          "is_duplicated": false,
+          "used_edges_count": 22,
+          "note": "Đi tiếp từ N20 qua cạnh E13 (N20->N19, 410 m), đẩy N19 vào Stack."
+        },
+        {
+          "step": 24,
+          "action": "TRAVERSE",
+          "current_node": "N19",
+          "next_node": "N18",
+          "edge_id": "E12",
+          "edge_name": "Đường Nguyễn Hữu Cảnh (Võ Oanh – D2)",
+          "edge_length": 380.0,
+          "is_duplicated": false,
+          "used_edges_count": 23,
+          "note": "Đi tiếp từ N19 qua cạnh E12 (N19->N18, 380 m), đẩy N18 vào Stack."
+        },
+        {
+          "step": 25,
+          "action": "TRAVERSE",
+          "current_node": "N18",
+          "next_node": "N13",
+          "edge_id": "E20",
+          "edge_name": "Đường Võ Oanh (Cổng UTH – Nguyễn Hữu Cảnh)",
+          "edge_length": 430.0,
+          "is_duplicated": false,
+          "used_edges_count": 24,
+          "note": "Đi tiếp từ N18 qua cạnh E20 (N18->N13, 430 m), đẩy N13 vào Stack."
+        },
+        {
+          "step": 26,
+          "action": "TRAVERSE",
+          "current_node": "N13",
+          "next_node": "N08",
+          "edge_id": "E19",
+          "edge_name": "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+          "edge_length": 450.0,
+          "is_duplicated": false,
+          "used_edges_count": 25,
+          "note": "Đi tiếp từ N13 qua cạnh E19 (N13->N08, 450 m), đẩy N08 vào Stack."
+        },
+        {
+          "step": 27,
+          "action": "TRAVERSE",
+          "current_node": "N08",
+          "next_node": "N09",
+          "edge_id": "DUP02_E07",
+          "edge_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT) (chạy lặp)",
+          "edge_length": 350.0,
+          "is_duplicated": true,
+          "used_edges_count": 26,
+          "note": "Đi tiếp từ N08 qua cạnh DUP02_E07 (N08->N09, 350 m) [CẠNH LẶP CPP], đẩy N09 vào Stack."
+        },
+        {
+          "step": 28,
+          "action": "TRAVERSE",
+          "current_node": "N09",
+          "next_node": "N15",
+          "edge_id": "E28",
+          "edge_name": "Đường D5 – Ung Văn Khiêm (tuyến chéo)",
+          "edge_length": 530.0,
+          "is_duplicated": false,
+          "used_edges_count": 27,
+          "note": "Đi tiếp từ N09 qua cạnh E28 (N09->N15, 530 m), đẩy N15 vào Stack."
+        },
+        {
+          "step": 29,
+          "action": "TRAVERSE",
+          "current_node": "N15",
+          "next_node": "N19",
+          "edge_id": "E29",
+          "edge_name": "Đường Tân Cảng – Nguyễn Hữu Cảnh",
+          "edge_length": 540.0,
+          "is_duplicated": false,
+          "used_edges_count": 28,
+          "note": "Đi tiếp từ N15 qua cạnh E29 (N15->N19, 540 m), đẩy N19 vào Stack."
+        },
+        {
+          "step": 30,
+          "action": "TRAVERSE",
+          "current_node": "N19",
+          "next_node": "N14",
+          "edge_id": "E23",
+          "edge_name": "Đường Nguyễn Gia Trí (D2 Nam)",
+          "edge_length": 420.0,
+          "is_duplicated": false,
+          "used_edges_count": 29,
+          "note": "Đi tiếp từ N19 qua cạnh E23 (N19->N14, 420 m), đẩy N14 vào Stack."
+        },
+        {
+          "step": 31,
+          "action": "TRAVERSE",
+          "current_node": "N14",
+          "next_node": "N13",
+          "edge_id": "DUP04_E10",
+          "edge_name": "Đường Điện Biên Phủ (Cổng UTH – D2) (chạy lặp)",
+          "edge_length": 310.0,
+          "is_duplicated": true,
+          "used_edges_count": 30,
+          "note": "Đi tiếp từ N14 qua cạnh DUP04_E10 (N14->N13, 310 m) [CẠNH LẶP CPP], đẩy N13 vào Stack."
+        },
+        {
+          "step": 32,
+          "action": "TRAVERSE",
+          "current_node": "N13",
+          "next_node": "N12",
+          "edge_id": "DUP03_E09",
+          "edge_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH) (chạy lặp)",
+          "edge_length": 320.0,
+          "is_duplicated": true,
+          "used_edges_count": 31,
+          "note": "Đi tiếp từ N13 qua cạnh DUP03_E09 (N13->N12, 320 m) [CẠNH LẶP CPP], đẩy N12 vào Stack."
+        },
+        {
+          "step": 33,
+          "action": "TRAVERSE",
+          "current_node": "N12",
+          "next_node": "N07",
+          "edge_id": "E17",
+          "edge_name": "Đường Bạch Đằng nối dài – Hàng Xanh",
+          "edge_length": 460.0,
+          "is_duplicated": false,
+          "used_edges_count": 32,
+          "note": "Đi tiếp từ N12 qua cạnh E17 (N12->N07, 460 m), đẩy N07 vào Stack."
+        },
+        {
+          "step": 34,
+          "action": "TRAVERSE",
+          "current_node": "N07",
+          "next_node": "N06",
+          "edge_id": "DUP01_E05",
+          "edge_name": "Đường Bùi Đình Túy (đoạn Tây) (chạy lặp)",
+          "edge_length": 340.0,
+          "is_duplicated": true,
+          "used_edges_count": 33,
+          "note": "Đi tiếp từ N07 qua cạnh DUP01_E05 (N07->N06, 340 m) [CẠNH LẶP CPP], đẩy N06 vào Stack."
+        },
+        {
+          "step": 35,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N06",
+          "next_node": "N07",
+          "edge_id": "DUP01_E05",
+          "edge_name": "Đường Bùi Đình Túy (đoạn Tây) (chạy lặp)",
+          "edge_length": 340.0,
+          "is_duplicated": true,
+          "used_edges_count": 33,
+          "note": "Đỉnh N06 hết cạnh chưa đi -> rút N06 khỏi Stack, chốt vào đầu lộ trình (đã chốt 2 đỉnh)."
+        },
+        {
+          "step": 36,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N07",
+          "next_node": "N12",
+          "edge_id": "E17",
+          "edge_name": "Đường Bạch Đằng nối dài – Hàng Xanh",
+          "edge_length": 460.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N07 hết cạnh chưa đi -> rút N07 khỏi Stack, chốt vào đầu lộ trình (đã chốt 3 đỉnh)."
+        },
+        {
+          "step": 37,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N12",
+          "next_node": "N13",
+          "edge_id": "DUP03_E09",
+          "edge_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH) (chạy lặp)",
+          "edge_length": 320.0,
+          "is_duplicated": true,
+          "used_edges_count": 33,
+          "note": "Đỉnh N12 hết cạnh chưa đi -> rút N12 khỏi Stack, chốt vào đầu lộ trình (đã chốt 4 đỉnh)."
+        },
+        {
+          "step": 38,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N13",
+          "next_node": "N14",
+          "edge_id": "DUP04_E10",
+          "edge_name": "Đường Điện Biên Phủ (Cổng UTH – D2) (chạy lặp)",
+          "edge_length": 310.0,
+          "is_duplicated": true,
+          "used_edges_count": 33,
+          "note": "Đỉnh N13 hết cạnh chưa đi -> rút N13 khỏi Stack, chốt vào đầu lộ trình (đã chốt 5 đỉnh)."
+        },
+        {
+          "step": 39,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N14",
+          "next_node": "N19",
+          "edge_id": "E23",
+          "edge_name": "Đường Nguyễn Gia Trí (D2 Nam)",
+          "edge_length": 420.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N14 hết cạnh chưa đi -> rút N14 khỏi Stack, chốt vào đầu lộ trình (đã chốt 6 đỉnh)."
+        },
+        {
+          "step": 40,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N19",
+          "next_node": "N15",
+          "edge_id": "E29",
+          "edge_name": "Đường Tân Cảng – Nguyễn Hữu Cảnh",
+          "edge_length": 540.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N19 hết cạnh chưa đi -> rút N19 khỏi Stack, chốt vào đầu lộ trình (đã chốt 7 đỉnh)."
+        },
+        {
+          "step": 41,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N15",
+          "next_node": "N09",
+          "edge_id": "E28",
+          "edge_name": "Đường D5 – Ung Văn Khiêm (tuyến chéo)",
+          "edge_length": 530.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N15 hết cạnh chưa đi -> rút N15 khỏi Stack, chốt vào đầu lộ trình (đã chốt 8 đỉnh)."
+        },
+        {
+          "step": 42,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N09",
+          "next_node": "N08",
+          "edge_id": "DUP02_E07",
+          "edge_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT) (chạy lặp)",
+          "edge_length": 350.0,
+          "is_duplicated": true,
+          "used_edges_count": 33,
+          "note": "Đỉnh N09 hết cạnh chưa đi -> rút N09 khỏi Stack, chốt vào đầu lộ trình (đã chốt 9 đỉnh)."
+        },
+        {
+          "step": 43,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N08",
+          "next_node": "N13",
+          "edge_id": "E19",
+          "edge_name": "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+          "edge_length": 450.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N08 hết cạnh chưa đi -> rút N08 khỏi Stack, chốt vào đầu lộ trình (đã chốt 10 đỉnh)."
+        },
+        {
+          "step": 44,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N13",
+          "next_node": "N18",
+          "edge_id": "E20",
+          "edge_name": "Đường Võ Oanh (Cổng UTH – Nguyễn Hữu Cảnh)",
+          "edge_length": 430.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N13 hết cạnh chưa đi -> rút N13 khỏi Stack, chốt vào đầu lộ trình (đã chốt 11 đỉnh)."
+        },
+        {
+          "step": 45,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N18",
+          "next_node": "N19",
+          "edge_id": "E12",
+          "edge_name": "Đường Nguyễn Hữu Cảnh (Võ Oanh – D2)",
+          "edge_length": 380.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N18 hết cạnh chưa đi -> rút N18 khỏi Stack, chốt vào đầu lộ trình (đã chốt 12 đỉnh)."
+        },
+        {
+          "step": 46,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N19",
+          "next_node": "N20",
+          "edge_id": "E13",
+          "edge_name": "Đường Nguyễn Hữu Cảnh (D2 – Cầu Sài Gòn)",
+          "edge_length": 410.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N19 hết cạnh chưa đi -> rút N19 khỏi Stack, chốt vào đầu lộ trình (đã chốt 13 đỉnh)."
+        },
+        {
+          "step": 47,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N20",
+          "next_node": "N15",
+          "edge_id": "E26",
+          "edge_name": "Đường Tân Cảng – Cầu Sài Gòn",
+          "edge_length": 440.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N20 hết cạnh chưa đi -> rút N20 khỏi Stack, chốt vào đầu lộ trình (đã chốt 14 đỉnh)."
+        },
+        {
+          "step": 48,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N15",
+          "next_node": "N10",
+          "edge_id": "E25",
+          "edge_name": "Đường Ung Văn Khiêm (XVNT – ĐBP)",
+          "edge_length": 450.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N15 hết cạnh chưa đi -> rút N15 khỏi Stack, chốt vào đầu lộ trình (đã chốt 15 đỉnh)."
+        },
+        {
+          "step": 49,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N10",
+          "next_node": "N04",
+          "edge_id": "E27",
+          "edge_name": "Đường ven rạch Xuyên Tâm Bắc",
+          "edge_length": 560.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N10 hết cạnh chưa đi -> rút N10 khỏi Stack, chốt vào đầu lộ trình (đã chốt 16 đỉnh)."
+        },
+        {
+          "step": 50,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N04",
+          "next_node": "N09",
+          "edge_id": "E21",
+          "edge_name": "Đường Đinh Bộ Lĩnh nhánh Đông – XVNT",
+          "edge_length": 440.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N04 hết cạnh chưa đi -> rút N04 khỏi Stack, chốt vào đầu lộ trình (đã chốt 17 đỉnh)."
+        },
+        {
+          "step": 51,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N09",
+          "next_node": "N14",
+          "edge_id": "E22",
+          "edge_name": "Đường Nguyễn Gia Trí (D2 Bắc)",
+          "edge_length": 520.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N09 hết cạnh chưa đi -> rút N09 khỏi Stack, chốt vào đầu lộ trình (đã chốt 18 đỉnh)."
+        },
+        {
+          "step": 52,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N14",
+          "next_node": "N13",
+          "edge_id": "E10",
+          "edge_name": "Đường Điện Biên Phủ (Cổng UTH – D2)",
+          "edge_length": 310.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N14 hết cạnh chưa đi -> rút N14 khỏi Stack, chốt vào đầu lộ trình (đã chốt 19 đỉnh)."
+        },
+        {
+          "step": 53,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N13",
+          "next_node": "N12",
+          "edge_id": "E09",
+          "edge_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH)",
+          "edge_length": 320.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N13 hết cạnh chưa đi -> rút N13 khỏi Stack, chốt vào đầu lộ trình (đã chốt 20 đỉnh)."
+        },
+        {
+          "step": 54,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N12",
+          "next_node": "N17",
+          "edge_id": "E18",
+          "edge_name": "Đường Xô Viết Nghệ Tĩnh (Hàng Xanh – Trường Sa)",
+          "edge_length": 440.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N12 hết cạnh chưa đi -> rút N12 khỏi Stack, chốt vào đầu lộ trình (đã chốt 21 đỉnh)."
+        },
+        {
+          "step": 55,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N17",
+          "next_node": "N16",
+          "edge_id": "E11",
+          "edge_name": "Đường Trường Sa (Cầu Bông – Cầu ĐBP)",
+          "edge_length": 360.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N17 hết cạnh chưa đi -> rút N17 khỏi Stack, chốt vào đầu lộ trình (đã chốt 22 đỉnh)."
+        },
+        {
+          "step": 56,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N16",
+          "next_node": "N11",
+          "edge_id": "E16",
+          "edge_name": "Đường Đinh Bộ Lĩnh – Trường Sa",
+          "edge_length": 430.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N16 hết cạnh chưa đi -> rút N16 khỏi Stack, chốt vào đầu lộ trình (đã chốt 23 đỉnh)."
+        },
+        {
+          "step": 57,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N11",
+          "next_node": "N06",
+          "edge_id": "E15",
+          "edge_name": "Đường Đinh Bộ Lĩnh (Bùi Đình Túy – ĐBP)",
+          "edge_length": 410.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N11 hết cạnh chưa đi -> rút N11 khỏi Stack, chốt vào đầu lộ trình (đã chốt 24 đỉnh)."
+        },
+        {
+          "step": 58,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N06",
+          "next_node": "N07",
+          "edge_id": "E05",
+          "edge_name": "Đường Bùi Đình Túy (đoạn Tây)",
+          "edge_length": 340.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N06 hết cạnh chưa đi -> rút N06 khỏi Stack, chốt vào đầu lộ trình (đã chốt 25 đỉnh)."
+        },
+        {
+          "step": 59,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N07",
+          "next_node": "N08",
+          "edge_id": "E06",
+          "edge_name": "Đường Bùi Đình Túy – Bạch Đằng",
+          "edge_length": 260.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N07 hết cạnh chưa đi -> rút N07 khỏi Stack, chốt vào đầu lộ trình (đã chốt 26 đỉnh)."
+        },
+        {
+          "step": 60,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N08",
+          "next_node": "N09",
+          "edge_id": "E07",
+          "edge_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)",
+          "edge_length": 350.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N08 hết cạnh chưa đi -> rút N08 khỏi Stack, chốt vào đầu lộ trình (đã chốt 27 đỉnh)."
+        },
+        {
+          "step": 61,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N09",
+          "next_node": "N10",
+          "edge_id": "E08",
+          "edge_name": "Đường Xô Viết Nghệ Tĩnh (Bạch Đằng – UVK)",
+          "edge_length": 360.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N09 hết cạnh chưa đi -> rút N09 khỏi Stack, chốt vào đầu lộ trình (đã chốt 28 đỉnh)."
+        },
+        {
+          "step": 62,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N10",
+          "next_node": "N05",
+          "edge_id": "E24",
+          "edge_name": "Đường Bình Quới – Ung Văn Khiêm Bắc",
+          "edge_length": 470.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N10 hết cạnh chưa đi -> rút N10 khỏi Stack, chốt vào đầu lộ trình (đã chốt 29 đỉnh)."
+        },
+        {
+          "step": 63,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N05",
+          "next_node": "N04",
+          "edge_id": "E04",
+          "edge_name": "Đường Phạm Văn Đồng (đoạn Bình Lợi)",
+          "edge_length": 420.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N05 hết cạnh chưa đi -> rút N05 khỏi Stack, chốt vào đầu lộ trình (đã chốt 30 đỉnh)."
+        },
+        {
+          "step": 64,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N04",
+          "next_node": "N03",
+          "edge_id": "E03",
+          "edge_name": "Đường Lê Quang Định (Chu Văn An – PVT)",
+          "edge_length": 380.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N04 hết cạnh chưa đi -> rút N04 khỏi Stack, chốt vào đầu lộ trình (đã chốt 31 đỉnh)."
+        },
+        {
+          "step": 65,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N03",
+          "next_node": "N02",
+          "edge_id": "E02",
+          "edge_name": "Đường Chu Văn An (Nguyễn Xí – Nơ Trang Long)",
+          "edge_length": 350.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N03 hết cạnh chưa đi -> rút N03 khỏi Stack, chốt vào đầu lộ trình (đã chốt 32 đỉnh)."
+        },
+        {
+          "step": 66,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N02",
+          "next_node": "N01",
+          "edge_id": "E01",
+          "edge_name": "Đường Nguyễn Xí (đoạn BXMĐ – ĐBL)",
+          "edge_length": 360.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N02 hết cạnh chưa đi -> rút N02 khỏi Stack, chốt vào đầu lộ trình (đã chốt 33 đỉnh)."
+        },
+        {
+          "step": 67,
+          "action": "BACKTRACK_COMMIT",
+          "current_node": "N01",
+          "next_node": null,
+          "edge_id": null,
+          "edge_name": "",
+          "edge_length": 0.0,
+          "is_duplicated": false,
+          "used_edges_count": 33,
+          "note": "Đỉnh N01 hết cạnh chưa đi -> rút N01 khỏi Stack, chốt vào đầu lộ trình (đã chốt 34 đỉnh)."
+        }
+      ]
+    },
+    "ideal_length": 12040.0,
+    "extra_length": 1320.0,
+    "actual_length": 13360.0,
+    "repeat_percentage": 10.96345514950166
+  }
+}

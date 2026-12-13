@@ -1,0 +1,4 @@
+﻿Hang,STT_Liet_Ke,Cac_Cap_Ghep,Duong_Di_Ngan_Nhat,Tong_Di_Lap,Don_Vi,So_Doan_Nhan_Doi,Phan_Tram_Di_Lap,Ghi_Chu
+1,1,"(A, B) ; (C, E)",A->B (1) | C->E (1),2,đoạn,2,22.22%,"TỐI ƯU, THAM LAM"
+2,3,"(A, E) ; (B, C)",A->E (1) | B->C (1),2,đoạn,2,22.22%,TỐI ƯU
+3,2,"(A, C) ; (B, E)",A->B->C (2) | B->E (1),3,đoạn,3,33.33%,TỆ NHẤT

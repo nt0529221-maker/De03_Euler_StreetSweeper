@@ -1,0 +1,4877 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề tài 3 — Lập lộ trình xe quét rác (Euler &amp; Chinese Postman) | UTH</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #475569;
+      --brand: #006b6b;
+      --brand-dark: #004e4e;
+      --brand-soft: #e6f4f4;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      max-inline-size: 1480px;
+      margin-inline: auto;
+      padding: 16px 20px 32px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .app-main {
+      display: grid;
+      gap: 16px;
+    }
+
+    :where(button, select, input, .btn-action, .bar-row, .rank-btn):focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .error-banner {
+      padding: 11px 14px;
+      border-radius: 9px;
+      background: var(--danger-soft);
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .rank-btn {
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .rank-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+    }
+
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .uth-badge {
+      background: var(--brand);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      padding: 7px 12px;
+      border-radius: 7px;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand-title p {
+      margin: 2px 0 0;
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action,
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-block-size: 35px;
+      padding: 6px 13px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn-action svg {
+      width: 15px;
+      height: 15px;
+      flex: none;
+    }
+
+    .btn-action:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-action.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .btn-action.primary:hover:not(:disabled) {
+      background: var(--brand-dark);
+      border-color: var(--brand-dark);
+    }
+
+    .btn-action.secondary {
+      background: #fff;
+      color: var(--text);
+    }
+
+    .btn-action.secondary:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 12px;
+    }
+
+    .dataset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .label-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-inline-end: 4px;
+    }
+
+    .pill-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .params-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .field label {
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .field select {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .field select:disabled {
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: not-allowed;
+      opacity: 0.78;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .toggle-label[hidden],
+    .error-banner[hidden] {
+      display: none;
+    }
+
+    .active-matching-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .active-matching-banner.show {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .active-matching-banner button {
+      padding: 5px 12px;
+      border-radius: 7px;
+      border: 1px solid #d97706;
+      background: #fff;
+      color: #92400e;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .active-matching-banner button:hover {
+      background: #fef3c7;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      box-shadow: var(--shadow);
+      border-top: 3px solid var(--brand);
+    }
+
+    .kpi-card.emerald {
+      border-top-color: var(--emerald);
+    }
+
+    .kpi-card.accent {
+      border-top-color: var(--accent);
+    }
+
+    .kpi-card.danger {
+      border-top-color: var(--danger);
+    }
+
+    .kpi-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      margin-top: 5px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.9fr) minmax(330px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1120px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 11px 16px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .map-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f8fafc 100%);
+      user-select: none;
+    }
+
+    #networkSvg {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1040 / 600;
+      max-height: 610px;
+      display: block;
+      touch-action: none;
+    }
+
+    .node-name-label {
+      font-size: 10.2px;
+      font-weight: 600;
+      fill: #1e293b;
+      paint-order: stroke;
+      stroke: #f8fafc;
+      stroke-width: 5px;
+      stroke-linejoin: round;
+    }
+
+    .map-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.95);
+      color: #f8fafc;
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 0.79rem;
+      max-width: 270px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 20;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      row-gap: 8px;
+      column-gap: 16px;
+      padding: 11px 16px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .swatch-line {
+      width: 22px;
+      height: 0;
+      border-top: 3px solid;
+      display: inline-block;
+    }
+
+    .sim-body {
+      padding: 14px 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      padding: 7px 8px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: #fff;
+      color: var(--brand-dark);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.09);
+    }
+
+    .playback-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: var(--brand);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .ctrl-btn.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .ctrl-btn.primary:hover:not(:disabled) {
+      background: var(--brand-dark);
+    }
+
+    .step-progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .step-progress input[type="range"] {
+      flex: 1;
+      accent-color: var(--brand);
+    }
+
+    .step-callout {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.83rem;
+    }
+
+    .step-callout.splice {
+      background: var(--amber-soft);
+      border-color: #f59e0b;
+    }
+
+    .step-callout.duplicated {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+    }
+
+    .step-callout .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      margin-inline-end: 6px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+    }
+
+    .stack-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fff;
+    }
+
+    .stack-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .pill-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      max-height: 96px;
+      overflow-y: auto;
+    }
+
+    .node-chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+    }
+
+    .node-chip.top {
+      background: var(--amber);
+      color: #fff;
+      border-color: var(--amber);
+    }
+
+    .node-chip.committed {
+      background: var(--emerald-soft);
+      color: #065f46;
+      border-color: #6ee7b7;
+    }
+
+    .tabs-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: thin;
+    }
+
+    .tablist [role="tab"] {
+      flex: none;
+      scroll-snap-align: start;
+      position: relative;
+      border: none;
+      background: transparent;
+      padding: 13px 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .tablist [role="tab"]:hover {
+      color: var(--text);
+    }
+
+    .tablist [role="tab"][aria-selected="true"] {
+      color: var(--brand-dark);
+    }
+
+    .tablist [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--brand);
+    }
+
+    .tablist [role="tab"]:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: -3px;
+    }
+
+    .tabpanel-inner {
+      padding: 18px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .sub-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      padding: 14px 16px;
+    }
+
+    .sub-card-title {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bar-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(225px, 245px) minmax(120px, 1fr) minmax(175px, 200px);
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.82rem;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    @media (max-width: 780px) {
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .bar-row:hover {
+      background: #f1f5f9;
+      border-color: var(--border);
+    }
+
+    .bar-row.selected {
+      background: #eff6ff;
+      border-color: #60a5fa;
+    }
+
+    .bar-label {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-track {
+      height: 15px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .bar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(460px, 72vh);
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+    }
+
+    table.data-table caption {
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.data-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    table.data-table thead th {
+      background: #edf2f7;
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.data-table.matrix-table thead th,
+    table.data-table.matrix-table tbody td {
+      text-align: center;
+    }
+
+    table.data-table tbody th,
+    table.data-table tbody td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #edf2f7;
+      vertical-align: top;
+    }
+
+    table.data-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: #fff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    table.data-table tbody tr:hover td,
+    table.data-table tbody tr:hover th {
+      background: #f1f5f9;
+    }
+
+    table.data-table tbody tr.clickable {
+      cursor: pointer;
+    }
+
+    table.data-table tbody tr.row-optimal td,
+    table.data-table tbody tr.row-optimal th {
+      background: #ecfdf5;
+    }
+
+    table.data-table tbody tr.row-greedy td,
+    table.data-table tbody tr.row-greedy th {
+      background: #fffbeb;
+    }
+
+    table.data-table tbody tr.row-selected td,
+    table.data-table tbody tr.row-selected th {
+      background: #dbeafe;
+      font-weight: 600;
+    }
+
+    .cell-min-pair {
+      font-weight: 800;
+      color: #b45309;
+      background: #fffbeb;
+    }
+
+    @container (width < 580px) {
+
+      table.data-table.responsive-stack,
+      table.data-table.responsive-stack thead,
+      table.data-table.responsive-stack tbody,
+      table.data-table.responsive-stack tr,
+      table.data-table.responsive-stack th,
+      table.data-table.responsive-stack td {
+        display: block;
+      }
+
+      table.data-table.responsive-stack thead {
+        display: none;
+      }
+
+      table.data-table.responsive-stack tr {
+        margin-block-end: 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      table.data-table.responsive-stack tbody th {
+        position: static;
+        background: #edf2f7;
+      }
+
+      table.data-table.responsive-stack td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--muted);
+      }
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag-opt {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .tag-greedy {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .tag-worst {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .tag-orig {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .tag-dup {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 12px;
+    }
+
+    .stage-card {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: 11px;
+      padding: 13px 15px;
+      background: var(--surface-alt);
+      display: grid;
+      gap: 6px;
+      align-content: start;
+    }
+
+    .stage-card.skipped {
+      border-top-color: #cbd5e1;
+      opacity: 0.78;
+    }
+
+    .stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stage-step {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-dark);
+    }
+
+    .stage-card.skipped .stage-step {
+      color: var(--muted);
+    }
+
+    .stage-card h3 {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--text);
+    }
+
+    .stage-card p {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    .stage-metric {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .mono-route {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.8rem;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      word-break: break-word;
+      color: #0f172a;
+      line-height: 1.55;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="uth-badge" aria-label="UTH Đề 03">ĐỀ 03</div>
+        <div class="brand-title">
+          <h1>Lập lộ trình xe quét rác đường phố</h1>
+          <p>Bài tập lớn Cấu trúc rời rạc (UTH) - Chu trình Euler &amp; Chinese Postman</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-action primary" id="btnExportCsv"
+          title="Tải bảng chi tiết từng chặng lộ trình dưới dạng tệp CSV mở bằng Excel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span class="btn-label">Tải lộ trình (.csv)</span>
+        </button>
+        <button type="button" class="btn-action secondary" id="btnResetZoom"
+          title="Đưa bản đồ về tỷ lệ 100% và căn giữa khung hình">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+          <span class="btn-label">Căn giữa bản đồ</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="controls-card" aria-label="Cấu hình bộ dữ liệu và thuật toán">
+        <div class="dataset-bar" role="group" aria-label="Chọn bộ dữ liệu">
+          <span class="label-tag">Bộ dữ liệu:</span>
+          <button type="button" class="pill-btn" data-dataset="excerpt" aria-pressed="false">Ví dụ 1: Bảng đề (4 đỉnh, 2
+            lẻ)</button>
+          <button type="button" class="pill-btn" data-dataset="infographic" aria-pressed="false">Ví dụ 2: Infographic (6
+            đỉnh, 4 lẻ)</button>
+          <button type="button" class="pill-btn" data-dataset="scenario1" aria-pressed="false">Kịch bản 1: Bắc Bình
+            Thạnh (20 đỉnh, Euler)</button>
+          <button type="button" class="pill-btn" data-dataset="scenario2" aria-pressed="true">Kịch bản 2: Bắc Bình Thạnh
+            (20 đỉnh, 6 lẻ)</button>
+        </div>
+
+        <div class="params-row">
+          <div class="field">
+            <label for="selectStart">Điểm xuất phát:</label>
+            <select id="selectStart"></select>
+          </div>
+          <div class="field">
+            <label for="selectAlgo">Đường đi ngắn nhất (CPP):</label>
+            <select id="selectAlgo">
+              <option value="dijkstra" selected>Dijkstra (Binary Min-Heap)</option>
+              <option value="floyd_warshall">Floyd-Warshall</option>
+            </select>
+          </div>
+          <label class="toggle-label">
+            <input type="checkbox" id="chkShowLengths" checked /> Hiện chiều dài đoạn đường
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="chkShowStepNums" checked /> Hiện số thứ tự quét
+          </label>
+          <label class="toggle-label" id="wrapForceClosed" hidden>
+            <input type="checkbox" id="chkForceClosed" /> Bắt buộc quay về điểm xuất phát (CPP khép kín)
+          </label>
+        </div>
+
+        <div id="matchingPreviewBanner" class="active-matching-banner" role="status" aria-live="polite">
+          <span id="matchingPreviewText"></span>
+          <button type="button" id="btnRestoreOptimal">Quay về phương án Tối ưu (#1)</button>
+        </div>
+
+        <div id="graphErrorBanner" class="error-banner" role="alert" hidden></div>
+      </section>
+
+      <section class="kpi-grid" aria-label="Chỉ số tổng hợp">
+        <article class="kpi-card" id="kpiStatusCard">
+          <div class="kpi-label">Phân loại Euler &amp; Bậc đỉnh</div>
+          <div class="kpi-value" id="kpiStatusVal">—</div>
+          <div class="kpi-sub" id="kpiStatusSub">—</div>
+        </article>
+        <article class="kpi-card accent">
+          <div class="kpi-label">Tổng chiều dài mạng gốc (Lý tưởng)</div>
+          <div class="kpi-value" id="kpiIdealVal">—</div>
+          <div class="kpi-sub" id="kpiIdealSub">—</div>
+        </article>
+        <article class="kpi-card emerald">
+          <div class="kpi-label">Tổng quãng đường xe chạy thực tế</div>
+          <div class="kpi-value" id="kpiActualVal">—</div>
+          <div class="kpi-sub" id="kpiActualSub">—</div>
+        </article>
+        <article class="kpi-card danger">
+          <div class="kpi-label">Quãng đường đi lặp &amp; Tỷ lệ %</div>
+          <div class="kpi-value" id="kpiRepeatVal">—</div>
+          <div class="kpi-sub" id="kpiRepeatSub">—</div>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 id="mapTitle">Bản đồ mạng lưới đường phố &amp; Lộ trình xe quét rác</h2>
+            <div style="font-size: 0.78rem; color: var(--muted);">Nhấn giao lộ để đổi điểm xuất phát, lăn chuột để zoom,
+              kéo để di chuyển (Space / ← →)</div>
+          </div>
+          <div class="map-stage" id="mapStage">
+            <svg id="networkSvg" viewBox="0 0 1040 600" role="img"
+              aria-label="Bản đồ đồ thị đường phố và lộ trình quét rác"></svg>
+            <div id="mapTooltip" class="map-tooltip" role="tooltip"></div>
+          </div>
+          <div class="map-legend">
+            <span class="legend-item"><span class="swatch-dot" style="background:#1d4ed8"></span>Điểm xuất phát / Trạm
+              tập kết</span>
+            <span class="legend-item"><span class="swatch-dot" style="background:#0d9488"></span>Đỉnh bậc chẵn</span>
+            <span class="legend-item"><span class="swatch-dot" style="background:#dc2626"></span>Đỉnh bậc lẻ</span>
+            <span class="legend-item"><span class="swatch-line" style="border-color:#0f766e"></span>Đoạn đường gốc (quét
+              mới)</span>
+            <span class="legend-item"><span class="swatch-line"
+                style="border-color:#ef4444;border-top-style:dashed"></span>Đoạn nhân đôi CPP (chạy lặp)</span>
+            <span class="legend-item"><span class="swatch-line" style="border-color:#f59e0b"></span>Đoạn xe đang
+              đi</span>
+          </div>
+        </div>
+
+        <aside class="panel" aria-label="Mô phỏng từng bước thuật toán">
+          <div class="panel-header">
+            <h2>Mô phỏng Hộp trắng (White-box)</h2>
+            <span id="simCountBadge" class="tag-pill tag-orig">Bước 0 / 0</span>
+          </div>
+          <div class="sim-body">
+            <div class="mode-switch" role="group" aria-label="Chế độ mô phỏng">
+              <button type="button" class="mode-btn" id="modeRouteBtn" aria-pressed="true">Xe chạy lộ trình
+                cuối</button>
+              <button type="button" class="mode-btn" id="modeHierholzerBtn" aria-pressed="false">Stack
+                Hierholzer</button>
+            </div>
+
+            <div class="playback-bar">
+              <button type="button" class="ctrl-btn" id="btnPrev" title="Bước trước">◀ Trước</button>
+              <button type="button" class="ctrl-btn primary" id="btnPlay">▶ Chạy</button>
+              <button type="button" class="ctrl-btn" id="btnNext" title="Bước kế tiếp">Sau ▶</button>
+              <button type="button" class="ctrl-btn" id="btnResetStep" title="Về đầu">↺ Đầu</button>
+              <select id="selectSpeed" aria-label="Tốc độ mô phỏng"
+                style="margin-left:auto; padding:6px 8px; border-radius:8px; border:1px solid var(--border); font-size:0.8rem; font-weight:700;">
+                <option value="1100">0.5x</option>
+                <option value="650" selected>1x</option>
+                <option value="320">2x</option>
+              </select>
+            </div>
+
+            <div class="step-progress">
+              <span>Tiến độ</span>
+              <input type="range" id="stepSlider" min="0" max="1" value="0" aria-label="Thanh kéo bước mô phỏng" />
+              <span id="stepPctLabel">0%</span>
+            </div>
+
+            <div id="stepCallout" class="step-callout"></div>
+
+            <div id="routeModeDetails">
+              <div class="stack-box">
+                <h3>Tiến độ quãng đường tích lũy</h3>
+                <div id="routeCumStats" style="font-size:0.83rem; font-weight:600; color:var(--text);">—</div>
+              </div>
+              <div class="stack-box" style="margin-top:10px;">
+                <h3>Toàn bộ chuỗi đỉnh lộ trình</h3>
+                <div id="fullRouteText" class="mono-route">—</div>
+              </div>
+            </div>
+
+            <div id="hierholzerModeDetails" hidden>
+              <div class="stack-box">
+                <h3>Ngăn xếp hiện tại (Stack — Đỉnh trên cùng màu cam)</h3>
+                <div id="stackPills" class="pill-flow"></div>
+              </div>
+              <div class="stack-box" style="margin-top:10px;">
+                <h3>Chu trình đang rút ngược (Circuit_rev)</h3>
+                <div id="circuitPills" class="pill-flow"></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="tabs-panel" aria-label="Phân tích chi tiết thuật toán">
+        <div class="tablist" role="tablist" aria-label="Các bảng phân tích kết quả">
+          <button type="button" role="tab" id="tab-cpp" aria-selected="true" tabindex="0">1. So sánh ghép cặp CPP &amp; Ma trận khoảng cách</button>
+          <button type="button" role="tab" id="tab-route" aria-selected="false" tabindex="-1">2. Chi tiết từng chặng
+            &amp; Bảng chạy tay Hierholzer</button>
+          <button type="button" role="tab" id="tab-overview" aria-selected="false" tabindex="-1">3. Tổng quan thuật toán
+            &amp; Đối chứng hiệu năng</button>
+        </div>
+
+        <div role="tabpanel" id="panel-cpp" aria-labelledby="tab-cpp" tabindex="0">
+          <div class="tabpanel-inner" id="cppTabContent"></div>
+        </div>
+
+        <div role="tabpanel" id="panel-route" aria-labelledby="tab-route" hidden="until-found">
+          <div class="tabpanel-inner" id="routeTabContent"></div>
+        </div>
+
+        <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" hidden="until-found">
+          <div class="tabpanel-inner" id="overviewTabContent"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      Bài tập lớn môn Cấu trúc rời rạc - Đề tài 03 (UTH)
+    </footer>
+  </div>
+
+  <script>
+    const DATASETS = {
+  "excerpt": {
+    "name": "Ví dụ 1 — Trích đoạn đề bài (4 ngã tư A–D)",
+    "description": "Ví dụ trích đoạn trong Ngân hàng đề tài BTL UTH (trang 9–10): bậc của A=2, B=3, C=2, D=1; có đúng 2 đỉnh bậc lẻ (B và D) nên chỉ tồn tại đường đi Euler không khép kín, bắt đầu tại B hoặc D.",
+    "unit": "đoạn",
+    "default_start": "B",
+    "num_nodes": 4,
+    "num_edges": 4,
+    "total_length": 4.0,
+    "is_connected": true,
+    "is_all_nodes_connected": true,
+    "odd_vertices": [
+      "B",
+      "D"
+    ],
+    "nodes": [
+      {
+        "id": "A",
+        "name": "Ngã tư A",
+        "zone": "Ví dụ đề bài",
+        "node_type": "Ngã tư mẫu",
+        "x": 22,
+        "y": 74,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "B",
+        "name": "Ngã tư B",
+        "zone": "Ví dụ đề bài",
+        "node_type": "Ngã tư mẫu",
+        "x": 54,
+        "y": 52,
+        "degree": 3,
+        "is_odd": true
+      },
+      {
+        "id": "C",
+        "name": "Ngã tư C",
+        "zone": "Ví dụ đề bài",
+        "node_type": "Ngã tư mẫu",
+        "x": 22,
+        "y": 26,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "D",
+        "name": "Ngã tư D",
+        "zone": "Ví dụ đề bài",
+        "node_type": "Ngã tư mẫu",
+        "x": 84,
+        "y": 52,
+        "degree": 1,
+        "is_odd": true
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "E1",
+        "u": "A",
+        "v": "B",
+        "road_name": "Đoạn đường A–B",
+        "road_type": "Đoạn đường mẫu",
+        "length_m": 1.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E2",
+        "u": "B",
+        "v": "C",
+        "road_name": "Đoạn đường B–C",
+        "road_type": "Đoạn đường mẫu",
+        "length_m": 1.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E3",
+        "u": "C",
+        "v": "A",
+        "road_name": "Đoạn đường C–A",
+        "road_type": "Đoạn đường mẫu",
+        "length_m": 1.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E4",
+        "u": "B",
+        "v": "D",
+        "road_name": "Đoạn đường B–D",
+        "road_type": "Đoạn đường mẫu",
+        "length_m": 1.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      }
+    ]
+  },
+  "infographic": {
+    "name": "Ví dụ 2 — Hình minh họa đề bài (6 giao lộ A–F)",
+    "description": "Đồ thị trong hình Infographic trang 9 đề bài: 6 giao lộ A–F và 9 đoạn đường hai chiều. Bậc các đỉnh: A=3, B=3, C=3, D=2, E=5, F=2 (4 đỉnh bậc lẻ: A, B, C, E) nên không tồn tại đường đi/chu trình Euler — xử lý bằng Người đưa thư Trung Hoa (3 cách ghép).",
+    "unit": "đoạn",
+    "default_start": "A",
+    "num_nodes": 6,
+    "num_edges": 9,
+    "total_length": 9.0,
+    "is_connected": true,
+    "is_all_nodes_connected": true,
+    "odd_vertices": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "nodes": [
+      {
+        "id": "A",
+        "name": "Giao lộ A",
+        "zone": "Infographic đề bài",
+        "node_type": "Giao lộ mẫu",
+        "x": 18,
+        "y": 72,
+        "degree": 3,
+        "is_odd": true
+      },
+      {
+        "id": "B",
+        "name": "Giao lộ B",
+        "zone": "Infographic đề bài",
+        "node_type": "Giao lộ mẫu",
+        "x": 50,
+        "y": 72,
+        "degree": 3,
+        "is_odd": true
+      },
+      {
+        "id": "C",
+        "name": "Giao lộ C",
+        "zone": "Infographic đề bài",
+        "node_type": "Giao lộ mẫu",
+        "x": 82,
+        "y": 72,
+        "degree": 3,
+        "is_odd": true
+      },
+      {
+        "id": "D",
+        "name": "Giao lộ D",
+        "zone": "Infographic đề bài",
+        "node_type": "Giao lộ mẫu",
+        "x": 18,
+        "y": 28,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "E",
+        "name": "Giao lộ E",
+        "zone": "Infographic đề bài",
+        "node_type": "Giao lộ mẫu",
+        "x": 50,
+        "y": 28,
+        "degree": 5,
+        "is_odd": true
+      },
+      {
+        "id": "F",
+        "name": "Giao lộ F",
+        "zone": "Infographic đề bài",
+        "node_type": "Giao lộ mẫu",
+        "x": 82,
+        "y": 28,
+        "degree": 2,
+        "is_odd": false
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "E1",
+        "u": "A",
+        "v": "B",
+        "road_name": "Tuyến A–B",
+        "road_type": "Đoạn đường mẫu",
+        "length_m": 1.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E2",
+        "u": "B",
+        "v": "C",
+        "road_name": "Tuyến B–C",
+        "road_type": "Đoạn đường mẫu",
+        "length_m": 1.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E3",
+        "u": "A",
+        "v": "D",
+        "road_name": "Tuyến A–D",
+        "road_type": "Đoạn đường mẫu",
+        "length_m": 1.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E4",
+        "u": "A",
+        "v": "E",
+        "road_name": "Tuyến chéo A–E",
+        "road_type": "Đoạn đường mẫu",
+        "length_m": 1.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E5",
+        "u": "B",
+        "v": "E",
+        "road_name": "Tuyến B–E",
+        "road_type": "Đoạn đường mẫu",
+        "length_m": 1.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E6",
+        "u": "C",
+        "v": "E",
+        "road_name": "Tuyến chéo C–E",
+        "road_type": "Đoạn đường mẫu",
+        "length_m": 1.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E7",
+        "u": "C",
+        "v": "F",
+        "road_name": "Tuyến C–F",
+        "road_type": "Đoạn đường mẫu",
+        "length_m": 1.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E8",
+        "u": "D",
+        "v": "E",
+        "road_name": "Tuyến D–E",
+        "road_type": "Đoạn đường mẫu",
+        "length_m": 1.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E9",
+        "u": "E",
+        "v": "F",
+        "road_name": "Tuyến E–F",
+        "road_type": "Đoạn đường mẫu",
+        "length_m": 1.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      }
+    ]
+  },
+  "scenario1": {
+    "name": "Kịch bản 1 — Khu vực Bắc Bình Thạnh (Thỏa Euler: 0 đỉnh lẻ)",
+    "description": "Mạng lưới đô thị mô phỏng 20 ngã tư và 30 đoạn đường quanh khu vực Trường ĐH GTVT TP.HCM (Bình Thạnh). Tất cả 20 đỉnh đều có bậc chẵn (10 đỉnh bậc 2, 10 đỉnh bậc 4), liên thông hoàn toàn -> tồn tại Chu trình Euler khép kín với 0% quãng đường đi lặp.",
+    "unit": "m",
+    "default_start": "N01",
+    "num_nodes": 20,
+    "num_edges": 30,
+    "total_length": 12360.0,
+    "is_connected": true,
+    "is_all_nodes_connected": true,
+    "odd_vertices": [],
+    "nodes": [
+      {
+        "id": "N01",
+        "name": "Trạm tập kết xe – BXMĐ cũ",
+        "zone": "Phường 26",
+        "node_type": "Trạm tập kết xe quét rác",
+        "x": 10,
+        "y": 86,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N02",
+        "name": "Ngã tư Đinh Bộ Lĩnh – Nguyễn Xí",
+        "zone": "Phường 26",
+        "node_type": "Ngã tư chính",
+        "x": 30,
+        "y": 88,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N03",
+        "name": "Ngã tư Chu Văn An – Nơ Trang Long",
+        "zone": "Phường 12",
+        "node_type": "Ngã tư chính",
+        "x": 50,
+        "y": 86,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N04",
+        "name": "Ngã tư Phan Văn Trị – Lê Quang Định",
+        "zone": "Phường 11",
+        "node_type": "Ngã tư trọng điểm",
+        "x": 70,
+        "y": 88,
+        "degree": 4,
+        "is_odd": false
+      },
+      {
+        "id": "N05",
+        "name": "Vòng xoay Bình Lợi – Phạm Văn Đồng",
+        "zone": "Phường 13",
+        "node_type": "Nút giao cửa ngõ",
+        "x": 90,
+        "y": 84,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N06",
+        "name": "Ngã tư Đinh Bộ Lĩnh – Bùi Đình Túy",
+        "zone": "Phường 24",
+        "node_type": "Ngã tư chính",
+        "x": 10,
+        "y": 62,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N07",
+        "name": "Ngã tư Bùi Đình Túy – Phan Chu Trinh",
+        "zone": "Phường 24",
+        "node_type": "Ngã tư nội khu",
+        "x": 30,
+        "y": 64,
+        "degree": 4,
+        "is_odd": false
+      },
+      {
+        "id": "N08",
+        "name": "Ngã tư Phan Đăng Lưu – Bạch Đằng",
+        "zone": "Phường 14",
+        "node_type": "Ngã tư chính",
+        "x": 50,
+        "y": 62,
+        "degree": 4,
+        "is_odd": false
+      },
+      {
+        "id": "N09",
+        "name": "Ngã tư Xô Viết Nghệ Tĩnh – Bạch Đằng",
+        "zone": "Phường 25",
+        "node_type": "Ngã tư trọng điểm",
+        "x": 70,
+        "y": 64,
+        "degree": 4,
+        "is_odd": false
+      },
+      {
+        "id": "N10",
+        "name": "Ngã tư Ung Văn Khiêm – XVNT",
+        "zone": "Phường 25",
+        "node_type": "Ngã tư chính",
+        "x": 90,
+        "y": 60,
+        "degree": 4,
+        "is_odd": false
+      },
+      {
+        "id": "N11",
+        "name": "Ngã tư Điện Biên Phủ – Đinh Bộ Lĩnh",
+        "zone": "Phường 15",
+        "node_type": "Ngã tư chính",
+        "x": 10,
+        "y": 38,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N12",
+        "name": "Vòng xoay Hàng Xanh",
+        "zone": "Phường 21",
+        "node_type": "Vòng xoay trọng điểm",
+        "x": 30,
+        "y": 40,
+        "degree": 4,
+        "is_odd": false
+      },
+      {
+        "id": "N13",
+        "name": "Ngã tư Điện Biên Phủ – Võ Oanh (Cổng UTH)",
+        "zone": "Phường 25",
+        "node_type": "Nút giao UTH",
+        "x": 50,
+        "y": 38,
+        "degree": 4,
+        "is_odd": false
+      },
+      {
+        "id": "N14",
+        "name": "Ngã tư Điện Biên Phủ – Nguyễn Gia Trí (D2)",
+        "zone": "Phường 25",
+        "node_type": "Ngã tư trọng điểm",
+        "x": 70,
+        "y": 40,
+        "degree": 4,
+        "is_odd": false
+      },
+      {
+        "id": "N15",
+        "name": "Ngã tư Điện Biên Phủ – Ung Văn Khiêm",
+        "zone": "Phường 25",
+        "node_type": "Ngã tư chính",
+        "x": 90,
+        "y": 36,
+        "degree": 4,
+        "is_odd": false
+      },
+      {
+        "id": "N16",
+        "name": "Ngã tư Trường Sa – Cầu Bông",
+        "zone": "Phường 17",
+        "node_type": "Giao lộ ven kênh",
+        "x": 10,
+        "y": 14,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N17",
+        "name": "Ngã tư Trường Sa – Cầu Điện Biên Phủ",
+        "zone": "Phường 17",
+        "node_type": "Giao lộ ven kênh",
+        "x": 30,
+        "y": 12,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N18",
+        "name": "Ngã tư Nguyễn Hữu Cảnh – Võ Oanh",
+        "zone": "Phường 22",
+        "node_type": "Ngã tư nội khu",
+        "x": 50,
+        "y": 14,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N19",
+        "name": "Ngã tư Nguyễn Hữu Cảnh – D2 nối dài",
+        "zone": "Phường 22",
+        "node_type": "Ngã tư chính",
+        "x": 70,
+        "y": 12,
+        "degree": 4,
+        "is_odd": false
+      },
+      {
+        "id": "N20",
+        "name": "Cầu Sài Gòn – Công viên Vinhomes",
+        "zone": "Phường 22",
+        "node_type": "Nút giao ven sông",
+        "x": 90,
+        "y": 16,
+        "degree": 2,
+        "is_odd": false
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "E01",
+        "u": "N01",
+        "v": "N02",
+        "road_name": "Đường Nguyễn Xí (đoạn BXMĐ – ĐBL)",
+        "road_type": "Trục chính",
+        "length_m": 360.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E02",
+        "u": "N03",
+        "v": "N04",
+        "road_name": "Đường Lê Quang Định (Chu Văn An – PVT)",
+        "road_type": "Trục chính",
+        "length_m": 380.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E03",
+        "u": "N04",
+        "v": "N05",
+        "road_name": "Đường Phạm Văn Đồng (đoạn Bình Lợi)",
+        "road_type": "Trục chính",
+        "length_m": 420.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E04",
+        "u": "N06",
+        "v": "N07",
+        "road_name": "Đường Bùi Đình Túy (đoạn Tây)",
+        "road_type": "Đường nội khu",
+        "length_m": 340.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E05",
+        "u": "N07",
+        "v": "N08",
+        "road_name": "Đường Bùi Đình Túy – Bạch Đằng",
+        "road_type": "Đường nội khu",
+        "length_m": 260.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E06",
+        "u": "N08",
+        "v": "N09",
+        "road_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)",
+        "road_type": "Trục chính",
+        "length_m": 350.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E07",
+        "u": "N09",
+        "v": "N10",
+        "road_name": "Đường Xô Viết Nghệ Tĩnh (Bạch Đằng – UVK)",
+        "road_type": "Trục chính",
+        "length_m": 360.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E08",
+        "u": "N11",
+        "v": "N12",
+        "road_name": "Đường Điện Biên Phủ (ĐBL – Hàng Xanh)",
+        "road_type": "Trục chính",
+        "length_m": 350.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E09",
+        "u": "N12",
+        "v": "N13",
+        "road_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH)",
+        "road_type": "Trục chính",
+        "length_m": 320.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E10",
+        "u": "N13",
+        "v": "N14",
+        "road_name": "Đường Điện Biên Phủ (Cổng UTH – D2)",
+        "road_type": "Trục chính",
+        "length_m": 310.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E11",
+        "u": "N14",
+        "v": "N15",
+        "road_name": "Đường Điện Biên Phủ (D2 – Ung Văn Khiêm)",
+        "road_type": "Trục chính",
+        "length_m": 430.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E12",
+        "u": "N16",
+        "v": "N17",
+        "road_name": "Đường Trường Sa (Cầu Bông – Cầu ĐBP)",
+        "road_type": "Đường ven kênh",
+        "length_m": 360.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E13",
+        "u": "N18",
+        "v": "N19",
+        "road_name": "Đường Nguyễn Hữu Cảnh (Võ Oanh – D2)",
+        "road_type": "Trục chính",
+        "length_m": 380.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E14",
+        "u": "N19",
+        "v": "N20",
+        "road_name": "Đường Nguyễn Hữu Cảnh (D2 – Cầu Sài Gòn)",
+        "road_type": "Trục chính",
+        "length_m": 410.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E15",
+        "u": "N01",
+        "v": "N06",
+        "road_name": "Đường Đinh Bộ Lĩnh (BXMĐ – Bùi Đình Túy)",
+        "road_type": "Trục chính",
+        "length_m": 450.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E16",
+        "u": "N11",
+        "v": "N16",
+        "road_name": "Đường Đinh Bộ Lĩnh – Trường Sa",
+        "road_type": "Đường kết nối",
+        "length_m": 430.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E17",
+        "u": "N02",
+        "v": "N07",
+        "road_name": "Đường Phan Chu Trinh (Nguyễn Xí – BĐT)",
+        "road_type": "Đường nội khu",
+        "length_m": 420.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E18",
+        "u": "N07",
+        "v": "N12",
+        "road_name": "Đường Bạch Đằng nối dài – Hàng Xanh",
+        "road_type": "Đường nội khu",
+        "length_m": 460.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E19",
+        "u": "N12",
+        "v": "N17",
+        "road_name": "Đường Xô Viết Nghệ Tĩnh (Hàng Xanh – Trường Sa)",
+        "road_type": "Trục chính",
+        "length_m": 440.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E20",
+        "u": "N03",
+        "v": "N08",
+        "road_name": "Đường Nơ Trang Long – Phan Đăng Lưu",
+        "road_type": "Trục chính",
+        "length_m": 410.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E21",
+        "u": "N08",
+        "v": "N13",
+        "road_name": "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+        "road_type": "Đường nội khu",
+        "length_m": 450.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E22",
+        "u": "N13",
+        "v": "N18",
+        "road_name": "Đường Võ Oanh (Cổng UTH – Nguyễn Hữu Cảnh)",
+        "road_type": "Đường nội khu",
+        "length_m": 430.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E23",
+        "u": "N04",
+        "v": "N09",
+        "road_name": "Đường Đinh Bộ Lĩnh nhánh Đông – XVNT",
+        "road_type": "Đường kết nối",
+        "length_m": 440.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E24",
+        "u": "N09",
+        "v": "N14",
+        "road_name": "Đường Nguyễn Gia Trí (D2 Bắc)",
+        "road_type": "Đường nội khu",
+        "length_m": 520.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E25",
+        "u": "N14",
+        "v": "N19",
+        "road_name": "Đường Nguyễn Gia Trí (D2 Nam)",
+        "road_type": "Đường nội khu",
+        "length_m": 420.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E26",
+        "u": "N05",
+        "v": "N10",
+        "road_name": "Đường Bình Quới – Ung Văn Khiêm Bắc",
+        "road_type": "Đường ven kênh",
+        "length_m": 470.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E27",
+        "u": "N10",
+        "v": "N15",
+        "road_name": "Đường Ung Văn Khiêm (XVNT – ĐBP)",
+        "road_type": "Trục chính",
+        "length_m": 450.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E28",
+        "u": "N15",
+        "v": "N20",
+        "road_name": "Đường Tân Cảng – Cầu Sài Gòn",
+        "road_type": "Đường ven kênh",
+        "length_m": 440.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E29",
+        "u": "N04",
+        "v": "N10",
+        "road_name": "Đường ven rạch Xuyên Tâm Bắc",
+        "road_type": "Đường ven kênh",
+        "length_m": 560.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E30",
+        "u": "N15",
+        "v": "N19",
+        "road_name": "Đường Tân Cảng – Nguyễn Hữu Cảnh",
+        "road_type": "Đường kết nối",
+        "length_m": 540.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      }
+    ]
+  },
+  "scenario2": {
+    "name": "Kịch bản 2 — Khu vực Bắc Bình Thạnh (Không thỏa Euler: 6 đỉnh lẻ)",
+    "description": "Mạng lưới đô thị thực tế gồm 20 ngã tư và 29 đoạn đường (đã điều chỉnh phân luồng so với Kịch bản 1). Có đúng 6 đỉnh bậc lẻ: N06(3), N07(3), N08(3), N09(5), N12(3), N14(3) -> áp dụng bài toán Người đưa thư Trung Hoa, liệt kê toàn bộ 15 cách ghép cặp tối ưu.",
+    "unit": "m",
+    "default_start": "N01",
+    "num_nodes": 20,
+    "num_edges": 29,
+    "total_length": 12040.0,
+    "is_connected": true,
+    "is_all_nodes_connected": true,
+    "odd_vertices": [
+      "N06",
+      "N07",
+      "N08",
+      "N09",
+      "N12",
+      "N14"
+    ],
+    "nodes": [
+      {
+        "id": "N01",
+        "name": "Trạm tập kết xe – BXMĐ cũ",
+        "zone": "Phường 26",
+        "node_type": "Trạm tập kết xe quét rác",
+        "x": 10,
+        "y": 86,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N02",
+        "name": "Ngã tư Đinh Bộ Lĩnh – Nguyễn Xí",
+        "zone": "Phường 26",
+        "node_type": "Ngã tư chính",
+        "x": 30,
+        "y": 88,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N03",
+        "name": "Ngã tư Chu Văn An – Nơ Trang Long",
+        "zone": "Phường 12",
+        "node_type": "Ngã tư chính",
+        "x": 50,
+        "y": 86,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N04",
+        "name": "Ngã tư Phan Văn Trị – Lê Quang Định",
+        "zone": "Phường 11",
+        "node_type": "Ngã tư trọng điểm",
+        "x": 70,
+        "y": 88,
+        "degree": 4,
+        "is_odd": false
+      },
+      {
+        "id": "N05",
+        "name": "Vòng xoay Bình Lợi – Phạm Văn Đồng",
+        "zone": "Phường 13",
+        "node_type": "Nút giao cửa ngõ",
+        "x": 90,
+        "y": 84,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N06",
+        "name": "Ngã tư Đinh Bộ Lĩnh – Bùi Đình Túy",
+        "zone": "Phường 24",
+        "node_type": "Ngã tư chính",
+        "x": 10,
+        "y": 62,
+        "degree": 3,
+        "is_odd": true
+      },
+      {
+        "id": "N07",
+        "name": "Ngã tư Bùi Đình Túy – Phan Chu Trinh",
+        "zone": "Phường 24",
+        "node_type": "Ngã tư nội khu",
+        "x": 30,
+        "y": 64,
+        "degree": 3,
+        "is_odd": true
+      },
+      {
+        "id": "N08",
+        "name": "Ngã tư Phan Đăng Lưu – Bạch Đằng",
+        "zone": "Phường 14",
+        "node_type": "Ngã tư chính",
+        "x": 50,
+        "y": 62,
+        "degree": 3,
+        "is_odd": true
+      },
+      {
+        "id": "N09",
+        "name": "Ngã tư Xô Viết Nghệ Tĩnh – Bạch Đằng",
+        "zone": "Phường 25",
+        "node_type": "Ngã tư trọng điểm",
+        "x": 70,
+        "y": 64,
+        "degree": 5,
+        "is_odd": true
+      },
+      {
+        "id": "N10",
+        "name": "Ngã tư Ung Văn Khiêm – XVNT",
+        "zone": "Phường 25",
+        "node_type": "Ngã tư chính",
+        "x": 90,
+        "y": 60,
+        "degree": 4,
+        "is_odd": false
+      },
+      {
+        "id": "N11",
+        "name": "Ngã tư Điện Biên Phủ – Đinh Bộ Lĩnh",
+        "zone": "Phường 15",
+        "node_type": "Ngã tư chính",
+        "x": 10,
+        "y": 38,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N12",
+        "name": "Vòng xoay Hàng Xanh",
+        "zone": "Phường 21",
+        "node_type": "Vòng xoay trọng điểm",
+        "x": 30,
+        "y": 40,
+        "degree": 3,
+        "is_odd": true
+      },
+      {
+        "id": "N13",
+        "name": "Ngã tư Điện Biên Phủ – Võ Oanh (Cổng UTH)",
+        "zone": "Phường 25",
+        "node_type": "Nút giao UTH",
+        "x": 50,
+        "y": 38,
+        "degree": 4,
+        "is_odd": false
+      },
+      {
+        "id": "N14",
+        "name": "Ngã tư Điện Biên Phủ – Nguyễn Gia Trí (D2)",
+        "zone": "Phường 25",
+        "node_type": "Ngã tư trọng điểm",
+        "x": 70,
+        "y": 40,
+        "degree": 3,
+        "is_odd": true
+      },
+      {
+        "id": "N15",
+        "name": "Ngã tư Điện Biên Phủ – Ung Văn Khiêm",
+        "zone": "Phường 25",
+        "node_type": "Ngã tư chính",
+        "x": 90,
+        "y": 36,
+        "degree": 4,
+        "is_odd": false
+      },
+      {
+        "id": "N16",
+        "name": "Ngã tư Trường Sa – Cầu Bông",
+        "zone": "Phường 17",
+        "node_type": "Giao lộ ven kênh",
+        "x": 10,
+        "y": 14,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N17",
+        "name": "Ngã tư Trường Sa – Cầu Điện Biên Phủ",
+        "zone": "Phường 17",
+        "node_type": "Giao lộ ven kênh",
+        "x": 30,
+        "y": 12,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N18",
+        "name": "Ngã tư Nguyễn Hữu Cảnh – Võ Oanh",
+        "zone": "Phường 22",
+        "node_type": "Ngã tư nội khu",
+        "x": 50,
+        "y": 14,
+        "degree": 2,
+        "is_odd": false
+      },
+      {
+        "id": "N19",
+        "name": "Ngã tư Nguyễn Hữu Cảnh – D2 nối dài",
+        "zone": "Phường 22",
+        "node_type": "Ngã tư chính",
+        "x": 70,
+        "y": 12,
+        "degree": 4,
+        "is_odd": false
+      },
+      {
+        "id": "N20",
+        "name": "Cầu Sài Gòn – Công viên Vinhomes",
+        "zone": "Phường 22",
+        "node_type": "Nút giao ven sông",
+        "x": 90,
+        "y": 16,
+        "degree": 2,
+        "is_odd": false
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "E01",
+        "u": "N01",
+        "v": "N02",
+        "road_name": "Đường Nguyễn Xí (đoạn BXMĐ – ĐBL)",
+        "road_type": "Trục chính",
+        "length_m": 360.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E02",
+        "u": "N02",
+        "v": "N03",
+        "road_name": "Đường Chu Văn An (Nguyễn Xí – Nơ Trang Long)",
+        "road_type": "Đường kết nối",
+        "length_m": 350.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E03",
+        "u": "N03",
+        "v": "N04",
+        "road_name": "Đường Lê Quang Định (Chu Văn An – PVT)",
+        "road_type": "Trục chính",
+        "length_m": 380.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E04",
+        "u": "N04",
+        "v": "N05",
+        "road_name": "Đường Phạm Văn Đồng (đoạn Bình Lợi)",
+        "road_type": "Trục chính",
+        "length_m": 420.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E05",
+        "u": "N06",
+        "v": "N07",
+        "road_name": "Đường Bùi Đình Túy (đoạn Tây)",
+        "road_type": "Đường nội khu",
+        "length_m": 340.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E06",
+        "u": "N07",
+        "v": "N08",
+        "road_name": "Đường Bùi Đình Túy – Bạch Đằng",
+        "road_type": "Đường nội khu",
+        "length_m": 260.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E07",
+        "u": "N08",
+        "v": "N09",
+        "road_name": "Đường Bạch Đằng (Phan Đăng Lưu – XVNT)",
+        "road_type": "Trục chính",
+        "length_m": 350.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E08",
+        "u": "N09",
+        "v": "N10",
+        "road_name": "Đường Xô Viết Nghệ Tĩnh (Bạch Đằng – UVK)",
+        "road_type": "Trục chính",
+        "length_m": 360.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E09",
+        "u": "N12",
+        "v": "N13",
+        "road_name": "Đường Điện Biên Phủ (Hàng Xanh – Cổng UTH)",
+        "road_type": "Trục chính",
+        "length_m": 320.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E10",
+        "u": "N13",
+        "v": "N14",
+        "road_name": "Đường Điện Biên Phủ (Cổng UTH – D2)",
+        "road_type": "Trục chính",
+        "length_m": 310.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E11",
+        "u": "N16",
+        "v": "N17",
+        "road_name": "Đường Trường Sa (Cầu Bông – Cầu ĐBP)",
+        "road_type": "Đường ven kênh",
+        "length_m": 360.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E12",
+        "u": "N18",
+        "v": "N19",
+        "road_name": "Đường Nguyễn Hữu Cảnh (Võ Oanh – D2)",
+        "road_type": "Trục chính",
+        "length_m": 380.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E13",
+        "u": "N19",
+        "v": "N20",
+        "road_name": "Đường Nguyễn Hữu Cảnh (D2 – Cầu Sài Gòn)",
+        "road_type": "Trục chính",
+        "length_m": 410.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E14",
+        "u": "N01",
+        "v": "N06",
+        "road_name": "Đường Đinh Bộ Lĩnh (BXMĐ – Bùi Đình Túy)",
+        "road_type": "Trục chính",
+        "length_m": 450.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E15",
+        "u": "N06",
+        "v": "N11",
+        "road_name": "Đường Đinh Bộ Lĩnh (Bùi Đình Túy – ĐBP)",
+        "road_type": "Trục chính",
+        "length_m": 410.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E16",
+        "u": "N11",
+        "v": "N16",
+        "road_name": "Đường Đinh Bộ Lĩnh – Trường Sa",
+        "road_type": "Đường kết nối",
+        "length_m": 430.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E17",
+        "u": "N07",
+        "v": "N12",
+        "road_name": "Đường Bạch Đằng nối dài – Hàng Xanh",
+        "road_type": "Đường nội khu",
+        "length_m": 460.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E18",
+        "u": "N12",
+        "v": "N17",
+        "road_name": "Đường Xô Viết Nghệ Tĩnh (Hàng Xanh – Trường Sa)",
+        "road_type": "Trục chính",
+        "length_m": 440.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E19",
+        "u": "N08",
+        "v": "N13",
+        "road_name": "Đường Võ Oanh (Bạch Đằng – Cổng UTH)",
+        "road_type": "Đường nội khu",
+        "length_m": 450.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E20",
+        "u": "N13",
+        "v": "N18",
+        "road_name": "Đường Võ Oanh (Cổng UTH – Nguyễn Hữu Cảnh)",
+        "road_type": "Đường nội khu",
+        "length_m": 430.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E21",
+        "u": "N04",
+        "v": "N09",
+        "road_name": "Đường Đinh Bộ Lĩnh nhánh Đông – XVNT",
+        "road_type": "Đường kết nối",
+        "length_m": 440.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E22",
+        "u": "N09",
+        "v": "N14",
+        "road_name": "Đường Nguyễn Gia Trí (D2 Bắc)",
+        "road_type": "Đường nội khu",
+        "length_m": 520.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E23",
+        "u": "N14",
+        "v": "N19",
+        "road_name": "Đường Nguyễn Gia Trí (D2 Nam)",
+        "road_type": "Đường nội khu",
+        "length_m": 420.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E24",
+        "u": "N05",
+        "v": "N10",
+        "road_name": "Đường Bình Quới – Ung Văn Khiêm Bắc",
+        "road_type": "Đường ven kênh",
+        "length_m": 470.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E25",
+        "u": "N10",
+        "v": "N15",
+        "road_name": "Đường Ung Văn Khiêm (XVNT – ĐBP)",
+        "road_type": "Trục chính",
+        "length_m": 450.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E26",
+        "u": "N15",
+        "v": "N20",
+        "road_name": "Đường Tân Cảng – Cầu Sài Gòn",
+        "road_type": "Đường ven kênh",
+        "length_m": 440.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E27",
+        "u": "N04",
+        "v": "N10",
+        "road_name": "Đường ven rạch Xuyên Tâm Bắc",
+        "road_type": "Đường ven kênh",
+        "length_m": 560.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E28",
+        "u": "N09",
+        "v": "N15",
+        "road_name": "Đường D5 – Ung Văn Khiêm (tuyến chéo)",
+        "road_type": "Đường kết nối",
+        "length_m": 530.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      },
+      {
+        "edge_id": "E29",
+        "u": "N15",
+        "v": "N19",
+        "road_name": "Đường Tân Cảng – Nguyễn Hữu Cảnh",
+        "road_type": "Đường kết nối",
+        "length_m": 540.0,
+        "is_duplicated": false,
+        "source_edge_id": null
+      }
+    ]
+  }
+};
+    const EPS = 1e-12;
+    const COST_ROUND_SCALE = 1e9;
+    const EXACT_ENUM_MAX_ODD = 8;
+    const BITMASK_DP_MAX_ODD = 20;
+
+    const SVG_WIDTH = 1040;
+    const SVG_HEIGHT = 600;
+    const MAP_PAD = Object.freeze({ left: 105, right: 105, top: 82, bottom: 74 });
+    const EDGE_CURVE_CFG = Object.freeze({
+      axisThreshold: 35,
+      vertCtrlOffset: 48,
+      vertLabelOffset: 62,
+      horizLift: 44,
+      diagLift: 38,
+    });
+    const TRUCK_INTERP_T = 0.6;
+    const HTML_ESCAPE_MAP = Object.freeze({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    });
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => HTML_ESCAPE_MAP[ch]);
+    }
+
+    function roundCost(value) {
+      return Math.round(value * COST_ROUND_SCALE) / COST_ROUND_SCALE;
+    }
+
+    function countPerfectMatchings(numOdd) {
+      if (numOdd <= 0 || numOdd % 2 !== 0) return 0;
+      let total = 1;
+      for (let f = 1; f < numOdd; f += 2) total *= f;
+      return total;
+    }
+
+    class MinHeap {
+      constructor() {
+        this.items = [];
+      }
+
+      get size() {
+        return this.items.length;
+      }
+
+      push(entry) {
+        this.items.push(entry);
+        let idx = this.items.length - 1;
+        while (idx > 0) {
+          const parent = (idx - 1) >> 1;
+          if (this.items[parent].d <= this.items[idx].d) break;
+          [this.items[parent], this.items[idx]] = [this.items[idx], this.items[parent]];
+          idx = parent;
+        }
+      }
+
+      pop() {
+        if (this.items.length === 0) return undefined;
+        if (this.items.length === 1) return this.items.pop();
+        const root = this.items[0];
+        this.items[0] = this.items.pop();
+        let idx = 0;
+        const len = this.items.length;
+        while (true) {
+          let smallest = idx;
+          const left = (idx << 1) + 1;
+          const right = left + 1;
+          if (left < len && this.items[left].d < this.items[smallest].d) smallest = left;
+          if (right < len && this.items[right].d < this.items[smallest].d) smallest = right;
+          if (smallest === idx) break;
+          [this.items[idx], this.items[smallest]] = [this.items[smallest], this.items[idx]];
+          idx = smallest;
+        }
+        return root;
+      }
+    }
+
+    function buildAdj(nodes, edges) {
+      const adj = {};
+      nodes.forEach(n => { adj[n.id] = []; });
+      edges.forEach(e => {
+        if (adj[e.u]) adj[e.u].push({ to: e.v, edge: e });
+        if (adj[e.v]) adj[e.v].push({ to: e.u, edge: e });
+      });
+      return adj;
+    }
+
+    function collectNodeDegrees(nodes, adj) {
+      const degrees = {};
+      const odd = [];
+      const active = [];
+      nodes.forEach(n => {
+        const d = adj[n.id].length;
+        degrees[n.id] = d;
+        if (d > 0) active.push(n.id);
+        if (d % 2 === 1) odd.push(n.id);
+      });
+      return { degrees, odd, active };
+    }
+
+    function isActiveGraphConnected(adj, active) {
+      const visited = new Set([active[0]]);
+      const queue = [active[0]];
+      let head = 0;
+      while (head < queue.length) {
+        const u = queue[head++];
+        for (const item of adj[u]) {
+          if (!visited.has(item.to)) {
+            visited.add(item.to);
+            queue.push(item.to);
+          }
+        }
+      }
+      return active.every(id => visited.has(id));
+    }
+
+    function checkEuler(dataset, prebuiltAdj = null) {
+      const adj = prebuiltAdj || buildAdj(dataset.nodes, dataset.edges);
+      const { degrees, odd, active } = collectNodeDegrees(dataset.nodes, adj);
+
+      if (dataset.edges.length === 0 || active.length === 0) {
+        return {
+          status: "EMPTY",
+          connected: true,
+          degrees,
+          odd,
+          active,
+          validStarts: [],
+          adj,
+          errorMessage: "Đồ thị không có đoạn đường nào (|E| = 0).",
+        };
+      }
+
+      if (!isActiveGraphConnected(adj, active)) {
+        return {
+          status: "DISCONNECTED",
+          connected: false,
+          degrees,
+          odd,
+          active,
+          validStarts: [],
+          adj,
+          errorMessage: "Đồ thị KHÔNG liên thông: tồn tại nhiều thành phần liên thông có cạnh riêng biệt nên không có lộ trình Euler/CPP.",
+        };
+      }
+
+      if (odd.length === 0) return { status: "EULER_CIRCUIT", connected: true, degrees, odd, active, validStarts: [...active], adj };
+      if (odd.length === 2) return { status: "EULER_PATH", connected: true, degrees, odd, active, validStarts: [...odd], adj };
+      return { status: "NONE", connected: true, degrees, odd, active, validStarts: [...active], adj };
+    }
+
+    function dijkstraFrom(nodes, adj, source, targets = null) {
+      const dist = {};
+      const prevNode = {};
+      const prevEdge = {};
+      const settled = new Set();
+      const remainingTargets = targets ? new Set(targets) : null;
+
+      nodes.forEach(n => {
+        dist[n.id] = Infinity;
+        prevNode[n.id] = null;
+        prevEdge[n.id] = null;
+      });
+      dist[source] = 0;
+
+      const heap = new MinHeap();
+      heap.push({ d: 0, u: source });
+
+      while (heap.size > 0) {
+        const { d, u } = heap.pop();
+        if (settled.has(u) || d > dist[u] + EPS) continue;
+        settled.add(u);
+
+        if (remainingTargets) {
+          remainingTargets.delete(u);
+          if (remainingTargets.size === 0) break;
+        }
+
+        for (const { to, edge } of adj[u]) {
+          if (settled.has(to)) continue;
+          const cand = d + edge.length_m;
+          if (cand < dist[to] - EPS) {
+            dist[to] = cand;
+            prevNode[to] = u;
+            prevEdge[to] = edge;
+            heap.push({ d: cand, u: to });
+          }
+        }
+      }
+      return { dist, prevNode, prevEdge };
+    }
+
+    function reconstructDijkstraPath(source, target, dist, prevNode, prevEdge) {
+      if (!Number.isFinite(dist[target])) {
+        throw new Error(`Không có đường đi nối từ '${source}' đến '${target}'.`);
+      }
+      const nodesRev = [];
+      const edgesRev = [];
+      let cur = target;
+      while (cur !== null) {
+        nodesRev.push(cur);
+        if (prevEdge[cur]) edgesRev.push(prevEdge[cur]);
+        cur = prevNode[cur];
+      }
+      return {
+        source,
+        target,
+        distance: dist[target],
+        nodePath: nodesRev.reverse(),
+        edges: edgesRev.reverse(),
+      };
+    }
+
+    function reverseShortestPath(sp) {
+      return {
+        source: sp.target,
+        target: sp.source,
+        distance: sp.distance,
+        nodePath: [...sp.nodePath].reverse(),
+        edges: [...sp.edges].reverse(),
+      };
+    }
+
+    function floydWarshallAll(nodes, edges) {
+      const ids = nodes.map(n => n.id);
+      const n = ids.length;
+      const idxOf = new Map(ids.map((id, i) => [id, i]));
+      const dist = Array.from({ length: n }, () => new Float64Array(n).fill(Infinity));
+      const next = Array.from({ length: n }, () => new Int32Array(n).fill(-1));
+      const direct = new Map();
+
+      for (let i = 0; i < n; i++) {
+        dist[i][i] = 0;
+        next[i][i] = i;
+      }
+
+      edges.forEach(e => {
+        const iu = idxOf.get(e.u);
+        const iv = idxOf.get(e.v);
+        if (iu === undefined || iv === undefined) return;
+        if (e.length_m < dist[iu][iv] - EPS) {
+          dist[iu][iv] = e.length_m;
+          dist[iv][iu] = e.length_m;
+          next[iu][iv] = iv;
+          next[iv][iu] = iu;
+          direct.set(iu * n + iv, e);
+          direct.set(iv * n + iu, e);
+        }
+      });
+
+      for (let k = 0; k < n; k++) {
+        const distK = dist[k];
+        for (let i = 0; i < n; i++) {
+          const dIk = dist[i][k];
+          if (!Number.isFinite(dIk)) continue;
+          const distI = dist[i];
+          const nextI = next[i];
+          const nextIk = nextI[k];
+          for (let j = 0; j < n; j++) {
+            const cand = dIk + distK[j];
+            if (cand < distI[j] - EPS) {
+              distI[j] = cand;
+              nextI[j] = nextIk;
+            }
+          }
+        }
+      }
+      return { ids, idxOf, dist, next, direct };
+    }
+
+    function createEmptyOddMatrix(oddNodes) {
+      const matrix = {};
+      oddNodes.forEach(u => {
+        matrix[u] = {};
+        oddNodes.forEach(v => { matrix[u][v] = 0; });
+      });
+      return matrix;
+    }
+
+    function storeSymmetricPairSP(matrix, pairSP, spUV) {
+      matrix[spUV.source][spUV.target] = spUV.distance;
+      matrix[spUV.target][spUV.source] = spUV.distance;
+      pairSP[`${spUV.source}|${spUV.target}`] = spUV;
+      pairSP[`${spUV.target}|${spUV.source}`] = reverseShortestPath(spUV);
+    }
+
+    function computeOddPairsDijkstra(nodes, adj, oddNodes, matrix, pairSP) {
+      for (let i = 0; i < oddNodes.length - 1; i++) {
+        const u = oddNodes[i];
+        const laterTargets = oddNodes.slice(i + 1);
+        const { dist, prevNode, prevEdge } = dijkstraFrom(nodes, adj, u, laterTargets);
+        laterTargets.forEach(v => {
+          const spUV = reconstructDijkstraPath(u, v, dist, prevNode, prevEdge);
+          storeSymmetricPairSP(matrix, pairSP, spUV);
+        });
+      }
+    }
+
+    function reconstructFloydPath(u, v, iu, iv, fw) {
+      const { ids, dist, next, direct } = fw;
+      const n = ids.length;
+      const path = [u];
+      const eList = [];
+      let cur = iu;
+      while (cur !== iv) {
+        const nxt = next[cur][iv];
+        if (nxt === -1) throw new Error(`Không có đường đi nối từ '${u}' đến '${v}'.`);
+        eList.push(direct.get(cur * n + nxt));
+        path.push(ids[nxt]);
+        cur = nxt;
+      }
+      return { source: u, target: v, distance: dist[iu][iv], nodePath: path, edges: eList };
+    }
+
+    function computeOddPairsFloyd(nodes, edges, oddNodes, matrix, pairSP) {
+      const fw = floydWarshallAll(nodes, edges);
+      for (let i = 0; i < oddNodes.length; i++) {
+        const u = oddNodes[i];
+        const iu = fw.idxOf.get(u);
+        for (let j = i + 1; j < oddNodes.length; j++) {
+          const v = oddNodes[j];
+          const spUV = reconstructFloydPath(u, v, iu, fw.idxOf.get(v), fw);
+          storeSymmetricPairSP(matrix, pairSP, spUV);
+        }
+      }
+    }
+
+    function computeOddPairsSP(dataset, oddNodes, algo, prebuiltAdj = null) {
+      const matrix = createEmptyOddMatrix(oddNodes);
+      const pairSP = {};
+      if (algo === "dijkstra") {
+        const adj = prebuiltAdj || buildAdj(dataset.nodes, dataset.edges);
+        computeOddPairsDijkstra(dataset.nodes, adj, oddNodes, matrix, pairSP);
+      } else {
+        computeOddPairsFloyd(dataset.nodes, dataset.edges, oddNodes, matrix, pairSP);
+      }
+      return { matrix, pairSP };
+    }
+
+    function generatePerfectMatchings(oddNodes) {
+      if (oddNodes.length === 0) return [[]];
+      const first = oddNodes[0];
+      const result = [];
+      for (let i = 1; i < oddNodes.length; i++) {
+        const pair = [first, oddNodes[i]];
+        const rest = oddNodes.slice(1, i).concat(oddNodes.slice(i + 1));
+        for (const sub of generatePerfectMatchings(rest)) {
+          result.push([pair, ...sub]);
+        }
+      }
+      return result;
+    }
+
+    function canonicalMatchingKey(pairs) {
+      return pairs
+        .map(([u, v]) => (u < v ? `${u}-${v}` : `${v}-${u}`))
+        .sort()
+        .join("|");
+    }
+
+    function computeGreedyPairs(oddNodes, pairSP) {
+      const candidates = [];
+      for (let i = 0; i < oddNodes.length; i++) {
+        for (let j = i + 1; j < oddNodes.length; j++) {
+          const u = oddNodes[i];
+          const v = oddNodes[j];
+          candidates.push({ d: roundCost(pairSP[`${u}|${v}`].distance), i, j, u, v });
+        }
+      }
+      candidates.sort((a, b) => (a.d - b.d) || (a.i - b.i) || (a.j - b.j));
+
+      const used = new Set();
+      const chosen = [];
+      for (const item of candidates) {
+        if (!used.has(item.u) && !used.has(item.v)) {
+          chosen.push([item.u, item.v]);
+          used.add(item.u);
+          used.add(item.v);
+          if (used.size === oddNodes.length) break;
+        }
+      }
+      return chosen;
+    }
+
+    function buildOddCostMatrices(oddNodes, pairSP) {
+      const k = oddNodes.length;
+      const distMat = new Float64Array(k * k);
+      const hopMat = new Int32Array(k * k);
+      for (let i = 0; i < k; i++) {
+        const u = oddNodes[i];
+        for (let j = i + 1; j < k; j++) {
+          const sp = pairSP[`${u}|${oddNodes[j]}`];
+          distMat[i * k + j] = distMat[j * k + i] = sp.distance;
+          hopMat[i * k + j] = hopMat[j * k + i] = sp.edges.length;
+        }
+      }
+      return { distMat, hopMat };
+    }
+
+    function reconstructBitmaskPairs(oddNodes, choiceJ, fullMask, lowMask) {
+      const pairs = [];
+      let cur = fullMask;
+      while (cur) {
+        const lsb = cur & -cur;
+        const i = 31 - Math.clz32(lsb);
+        const j = choiceJ[cur & lowMask];
+        pairs.push([oddNodes[i], oddNodes[j]]);
+        cur ^= lsb | (1 << j);
+      }
+      return pairs;
+    }
+
+    function solveMwpmBitmaskDP(oddNodes, pairSP) {
+      const k = oddNodes.length;
+      if (k % 2 !== 0) throw new Error(`Số đỉnh bậc lẻ phải là số chẵn (nhận ${k}).`);
+      if (k === 0) return [];
+      if (k > BITMASK_DP_MAX_ODD) {
+        throw new Error(
+          `Giao diện trình duyệt hỗ trợ tối đa ${BITMASK_DP_MAX_ODD} đỉnh lẻ (nhận ${k}); với quy mô lớn hơn hãy chạy bản Python (Edmonds' Blossom O(k³)).`
+        );
+      }
+
+      const { distMat, hopMat } = buildOddCostMatrices(oddNodes, pairSP);
+      const fullMask = (1 << k) - 1;
+      const lowMask = (1 << (k - 1)) - 1;
+      const halfSize = 1 << (k - 1);
+      const memoDist = new Float64Array(halfSize).fill(-1);
+      const memoHops = new Int32Array(halfSize);
+      const choiceJ = new Int32Array(halfSize).fill(-1);
+      memoDist[0] = 0;
+
+      function dp(mask) {
+        const idx = mask & lowMask;
+        if (memoDist[idx] >= 0) return idx;
+
+        const lsb = mask & -mask;
+        const i = 31 - Math.clz32(lsb);
+        const rest = mask ^ lsb;
+        const rowOff = i * k;
+
+        let bestDist = Infinity;
+        let bestHops = 0x7fffffff;
+        let bestJ = -1;
+
+        let sub = rest;
+        while (sub) {
+          const bitJ = sub & -sub;
+          const j = 31 - Math.clz32(bitJ);
+          const subIdx = dp(rest ^ bitJ);
+          const candDist = distMat[rowOff + j] + memoDist[subIdx];
+          const candHops = hopMat[rowOff + j] + memoHops[subIdx];
+          if (candDist < bestDist - EPS || (Math.abs(candDist - bestDist) <= EPS && candHops < bestHops)) {
+            bestDist = candDist;
+            bestHops = candHops;
+            bestJ = j;
+          }
+          sub ^= bitJ;
+        }
+
+        memoDist[idx] = bestDist;
+        memoHops[idx] = bestHops;
+        choiceJ[idx] = bestJ;
+        return idx;
+      }
+
+      dp(fullMask);
+      return reconstructBitmaskPairs(oddNodes, choiceJ, fullMask, lowMask);
+    }
+
+    function buildMatchingOption(rank, enumIndex, pairs, pairSP, flags) {
+      const paths = pairs.map(([u, v]) => pairSP[`${u}|${v}`]);
+      return {
+        rank,
+        enumIndex,
+        pairs,
+        paths,
+        extra: paths.reduce((sum, p) => sum + p.distance, 0),
+        hops: paths.reduce((sum, p) => sum + p.edges.length, 0),
+        isOptimal: Boolean(flags.isOptimal),
+        isGreedy: Boolean(flags.isGreedy),
+        isWorst: Boolean(flags.isWorst),
+      };
+    }
+
+    function evaluateMatchingsWithDP(oddNodes, pairSP, greedyPairs, greedyKey, totalPossible) {
+      const optPairs = solveMwpmBitmaskDP(oddNodes, pairSP);
+      const optIsGreedy = canonicalMatchingKey(optPairs) === greedyKey;
+      const optOption = buildMatchingOption(1, 1, optPairs, pairSP, {
+        isOptimal: true,
+        isGreedy: optIsGreedy,
+        isWorst: false,
+      });
+      if (optIsGreedy) {
+        return { options: [optOption], method: "bitmask_dp", totalPossible };
+      }
+      const greedyExtra = greedyPairs.reduce((sum, [u, v]) => sum + pairSP[`${u}|${v}`].distance, 0);
+      const greedyOption = buildMatchingOption(2, 2, greedyPairs, pairSP, {
+        isOptimal: Math.abs(greedyExtra - optOption.extra) <= EPS,
+        isGreedy: true,
+        isWorst: false,
+      });
+      return { options: [optOption, greedyOption], method: "bitmask_dp", totalPossible };
+    }
+
+    function evaluateMatchingsExhaustive(oddNodes, pairSP, greedyKey, totalPossible) {
+      const raw = generatePerfectMatchings(oddNodes);
+      const scored = raw.map((pairs, idx) => {
+        const paths = pairs.map(([u, v]) => pairSP[`${u}|${v}`]);
+        return {
+          enumIndex: idx + 1,
+          pairs,
+          paths,
+          extra: paths.reduce((sum, p) => sum + p.distance, 0),
+          hops: paths.reduce((sum, p) => sum + p.edges.length, 0),
+        };
+      });
+
+      scored.sort((a, b) =>
+        (roundCost(a.extra) - roundCost(b.extra)) || (a.hops - b.hops) || (a.enumIndex - b.enumIndex)
+      );
+      const minE = scored[0].extra;
+      const maxE = scored[scored.length - 1].extra;
+
+      const options = scored.map((item, i) => ({
+        ...item,
+        rank: i + 1,
+        isOptimal: Math.abs(item.extra - minE) <= EPS,
+        isGreedy: canonicalMatchingKey(item.pairs) === greedyKey,
+        isWorst: Math.abs(item.extra - maxE) <= EPS,
+      }));
+      return { options, method: "exhaustive", totalPossible };
+    }
+
+    function evaluateMatchings(oddNodes, pairSP) {
+      const greedyPairs = computeGreedyPairs(oddNodes, pairSP);
+      const greedyKey = canonicalMatchingKey(greedyPairs);
+      const totalPossible = countPerfectMatchings(oddNodes.length);
+
+      if (oddNodes.length > EXACT_ENUM_MAX_ODD) {
+        return evaluateMatchingsWithDP(oddNodes, pairSP, greedyPairs, greedyKey, totalPossible);
+      }
+      return evaluateMatchingsExhaustive(oddNodes, pairSP, greedyKey, totalPossible);
+    }
+
+    function applyTraceStep(tr, stack, circuitRev) {
+      if (tr.action === "INIT") {
+        stack.length = 0;
+        circuitRev.length = 0;
+        stack.push(tr.current);
+      } else if (tr.action === "TRAVERSE" || tr.action === "SPLICE_BRANCH") {
+        stack.push(tr.next);
+      } else if (tr.action === "BACKTRACK_COMMIT") {
+        const popped = stack.pop();
+        if (popped !== undefined) circuitRev.push(popped);
+      }
+    }
+
+    function replayTraceUpTo(traces, targetStep) {
+      const stack = [];
+      const circuitRev = [];
+      const limit = Math.min(targetStep, traces.length - 1);
+      for (let i = 0; i <= limit; i++) {
+        applyTraceStep(traces[i], stack, circuitRev);
+      }
+      return { stack, circuitRev };
+    }
+
+    function replayAllTraces(traces, onStep) {
+      const stack = [];
+      const circuitRev = [];
+      for (let i = 0; i < traces.length; i++) {
+        applyTraceStep(traces[i], stack, circuitRev);
+        onStep(traces[i], stack, circuitRev);
+      }
+    }
+
+    function formatTraverseNote(u, v, edge, unit, isSplice) {
+      const dupTag = edge.is_duplicated ? " [CẠNH LẶP]" : "";
+      if (isSplice) {
+        return `GHÉP CHU TRÌNH CON: từ ${u} rẽ nhánh qua ${edge.edge_id} (${u} → ${v}, ${edge.length_m} ${unit})${dupTag}.`;
+      }
+      return `Đi qua ${edge.edge_id} (${u} → ${v}, ${edge.length_m} ${unit})${dupTag}, đẩy ${v} vào Stack.`;
+    }
+
+    function buildRoutePrefixMetrics(edgePath) {
+      const routeStepByEdgeId = new Map();
+      const cumLenPrefix = new Float64Array(edgePath.length + 1);
+      const cumDupPrefix = new Float64Array(edgePath.length + 1);
+      for (let i = 0; i < edgePath.length; i++) {
+        const e = edgePath[i];
+        routeStepByEdgeId.set(e.edge_id, i + 1);
+        cumLenPrefix[i + 1] = cumLenPrefix[i] + e.length_m;
+        cumDupPrefix[i + 1] = cumDupPrefix[i] + (e.is_duplicated ? e.length_m : 0);
+      }
+      return { routeStepByEdgeId, cumLenPrefix, cumDupPrefix };
+    }
+
+    function runHierholzer(nodes, edges, startNode, unit, prebuiltAdj = null) {
+      const adj = prebuiltAdj || buildAdj(nodes, edges);
+      const nodeMap = Object.fromEntries(nodes.map(n => [n.id, n]));
+      if (!nodeMap[startNode]) {
+        throw new Error(`Đỉnh xuất phát '${startNode}' không tồn tại trong đồ thị.`);
+      }
+
+      const used = new Set();
+      const adjPtr = Object.fromEntries(nodes.map(n => [n.id, 0]));
+      const stack = [{ node: startNode, edge: null }];
+      const nodeRev = [];
+      const edgeRev = [];
+      const traceStepByEdgeId = new Map();
+      const traces = [{
+        step: 0,
+        action: "INIT",
+        current: startNode,
+        next: null,
+        edge: null,
+        usedCount: 0,
+        note: `Khởi tạo Stack với đỉnh xuất phát ${startNode} (${nodeMap[startNode].name}).`,
+      }];
+
+      let stepNo = 0;
+      let splices = 0;
+      let justPopped = false;
+
+      while (stack.length) {
+        const u = stack[stack.length - 1].node;
+        const listU = adj[u];
+        while (adjPtr[u] < listU.length && used.has(listU[adjPtr[u]].edge.edge_id)) {
+          adjPtr[u]++;
+        }
+
+        if (adjPtr[u] < listU.length) {
+          const { to: v, edge } = listU[adjPtr[u]++];
+          used.add(edge.edge_id);
+          const isSplice = justPopped;
+          if (isSplice) {
+            splices++;
+            justPopped = false;
+          }
+          stack.push({ node: v, edge });
+          stepNo++;
+          traceStepByEdgeId.set(edge.edge_id, stepNo);
+          traces.push({
+            step: stepNo,
+            action: isSplice ? "SPLICE_BRANCH" : "TRAVERSE",
+            current: u,
+            next: v,
+            edge,
+            usedCount: used.size,
+            note: formatTraverseNote(u, v, edge, unit, isSplice),
+          });
+        } else {
+          const popped = stack.pop();
+          nodeRev.push(popped.node);
+          if (popped.edge) edgeRev.push(popped.edge);
+          justPopped = true;
+          stepNo++;
+          traces.push({
+            step: stepNo,
+            action: "BACKTRACK_COMMIT",
+            current: popped.node,
+            next: stack.length ? stack[stack.length - 1].node : null,
+            edge: popped.edge,
+            usedCount: used.size,
+            note: `Đỉnh ${popped.node} hết cạnh chưa đi → rút khỏi Stack, chốt vào đầu lộ trình (${nodeRev.length} đỉnh đã chốt).`,
+          });
+        }
+      }
+
+      const nodePath = nodeRev.reverse();
+      const edgePath = edgeRev.reverse();
+      const { routeStepByEdgeId, cumLenPrefix, cumDupPrefix } = buildRoutePrefixMetrics(edgePath);
+
+      return {
+        nodePath,
+        edgePath,
+        totalLen: cumLenPrefix[edgePath.length],
+        duplicatedLen: cumDupPrefix[edgePath.length],
+        splices,
+        traces,
+        routeStepByEdgeId,
+        traceStepByEdgeId,
+        cumLenPrefix,
+        cumDupPrefix,
+      };
+    }
+
+    const cppCache = new Map();
+
+    function getCachedCPPAnalysis(datasetSlug, dataset, oddNodes, algo, prebuiltAdj = null) {
+      const cacheKey = `${datasetSlug}|${algo}`;
+      if (cppCache.has(cacheKey)) return cppCache.get(cacheKey);
+      const { matrix, pairSP } = computeOddPairsSP(dataset, oddNodes, algo, prebuiltAdj);
+      const { options: allMatchings, method, totalPossible } = evaluateMatchings(oddNodes, pairSP);
+      const payload = {
+        oddMatrix: matrix,
+        allMatchings,
+        matchingMethod: method,
+        totalPossibleMatchings: totalPossible,
+        optimalMatching: allMatchings[0],
+        worstMatching: method === "exhaustive" ? allMatchings[allMatchings.length - 1] : null,
+        greedyMatching: allMatchings.find(m => m.isGreedy) || null,
+      };
+      cppCache.set(cacheKey, payload);
+      return payload;
+    }
+
+    function createErrorSolution(dataset, check, opts, errorMessage) {
+      return {
+        error: errorMessage,
+        dataset,
+        check,
+        neededCPP: Boolean(opts.neededCPP),
+        forceClosedCircuit: Boolean(opts.forceClosedCircuit),
+        algo: opts.algo,
+        oddMatrix: {},
+        allMatchings: [],
+        matchingMethod: "none",
+        totalPossibleMatchings: 0,
+        activeMatching: null,
+        optimalMatching: null,
+        greedyMatching: null,
+        worstMatching: null,
+        duplicatedEdges: [],
+        allEdges: opts.allEdges || dataset.edges.map(e => ({ ...e })),
+        startNode: null,
+        route: null,
+        idealLen: opts.idealLen,
+        extraLen: 0,
+        actualLen: 0,
+        repeatPct: 0,
+      };
+    }
+
+    function buildDuplicatedEdges(activeMatching) {
+      const duplicatedEdges = [];
+      let dupIdx = 0;
+      activeMatching.paths.forEach(sp => {
+        sp.edges.forEach(orig => {
+          dupIdx++;
+          duplicatedEdges.push({
+            edge_id: `DUP${String(dupIdx).padStart(2, "0")}_${orig.edge_id}`,
+            u: orig.u,
+            v: orig.v,
+            road_name: `${orig.road_name} (chạy lặp)`,
+            road_type: orig.road_type,
+            length_m: orig.length_m,
+            is_duplicated: true,
+            source_edge_id: orig.edge_id,
+          });
+        });
+      });
+      return duplicatedEdges;
+    }
+
+    function getAllowedStartNodes(check, forceClosedCircuit) {
+      if (check.status === "EULER_PATH" && !forceClosedCircuit) return check.validStarts;
+      return check.active || [];
+    }
+
+    function resolveValidStartNode(dataset, check, startNode, forceClosedCircuit) {
+      const allowedStarts = getAllowedStartNodes(check, forceClosedCircuit);
+      if (allowedStarts.includes(startNode)) return startNode;
+      if (allowedStarts.includes(dataset.default_start)) return dataset.default_start;
+      return allowedStarts[0];
+    }
+
+    function solveDataset(
+      datasetSlug,
+      dataset,
+      startNode,
+      algo,
+      selectedMatchingRank = null,
+      precomputedCheck = null,
+      forceClosedCircuit = false
+    ) {
+      const check = precomputedCheck || checkEuler(dataset);
+      const idealLen = dataset.edges.reduce((sum, e) => sum + e.length_m, 0);
+
+      if (check.status === "EMPTY" || check.status === "DISCONNECTED") {
+        return createErrorSolution(
+          dataset,
+          check,
+          { neededCPP: false, forceClosedCircuit, algo, idealLen },
+          check.errorMessage || "Đồ thị không hợp lệ để lập lộ trình Euler/CPP."
+        );
+      }
+
+      const neededCPP = check.status === "NONE" || (forceClosedCircuit && check.status === "EULER_PATH");
+      const allEdges = dataset.edges.map(e => ({ ...e }));
+      let cppFields = {
+        oddMatrix: {},
+        allMatchings: [],
+        matchingMethod: "none",
+        totalPossibleMatchings: 0,
+        activeMatching: null,
+        optimalMatching: null,
+        greedyMatching: null,
+        worstMatching: null,
+        duplicatedEdges: [],
+      };
+
+      if (neededCPP) {
+        try {
+          const cppData = getCachedCPPAnalysis(datasetSlug, dataset, check.odd, algo, check.adj);
+          const activeMatching =
+            (selectedMatchingRank && cppData.allMatchings.find(m => m.rank === selectedMatchingRank)) ||
+            cppData.optimalMatching;
+          const duplicatedEdges = buildDuplicatedEdges(activeMatching);
+          allEdges.push(...duplicatedEdges);
+          cppFields = { ...cppData, activeMatching, duplicatedEdges };
+        } catch (err) {
+          return createErrorSolution(
+            dataset,
+            check,
+            { neededCPP: true, forceClosedCircuit, algo, idealLen, allEdges },
+            err.message || String(err)
+          );
+        }
+      }
+
+      const validStart = resolveValidStartNode(dataset, check, startNode, forceClosedCircuit);
+      const route = runHierholzer(dataset.nodes, allEdges, validStart, dataset.unit, neededCPP ? null : check.adj);
+      const extraLen = route.duplicatedLen;
+      const actualLen = route.totalLen;
+      const repeatPct = idealLen > 0 ? (extraLen / idealLen) * 100 : 0;
+
+      return {
+        error: null,
+        dataset,
+        check,
+        neededCPP,
+        forceClosedCircuit,
+        algo,
+        ...cppFields,
+        allEdges,
+        startNode: validStart,
+        route,
+        idealLen,
+        extraLen,
+        actualLen,
+        repeatPct,
+      };
+    }
+
+    const state = {
+      datasetSlug: "scenario2",
+      startNode: "N01",
+      algo: "dijkstra",
+      forceClosedCircuit: false,
+      selectedMatchingRank: null,
+      showLengths: true,
+      showStepNums: true,
+      simMode: "route",
+      stepIdx: 0,
+      playing: false,
+      timerId: null,
+      speedMs: 650,
+      solution: null,
+      mapScene: null,
+      suppressNextNodeClick: false,
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+    };
+
+    const fmtLen = (val, unit) =>
+      unit === "m"
+        ? `${Math.round(val).toLocaleString("vi-VN")} m (${(val / 1000).toFixed(2)} km)`
+        : `${Number.isInteger(val) ? val : val.toFixed(2)} ${unit}`;
+
+    const fmtShortLen = (val, unit) =>
+      unit === "m" ? `${Math.round(val).toLocaleString("vi-VN")} m` : `${val} ${unit}`;
+
+    function getStatusLabel(sol) {
+      const { status, odd } = sol.check;
+      if (status === "EMPTY") return "Đồ thị rỗng";
+      if (status === "DISCONNECTED") return "Không liên thông";
+      if (status === "EULER_CIRCUIT") return "Chu trình Euler";
+      if (status === "EULER_PATH") {
+        return sol.forceClosedCircuit ? "Đường đi Euler → CPP khép kín" : "Đường đi Euler";
+      }
+      return `Cần mở rộng CPP (${odd.length} lẻ)`;
+    }
+
+    function getMatchingRoleLabel(m) {
+      if (m.isOptimal) return "Phương án TỐI ƯU";
+      if (m.isGreedy) return "Phương án THAM LAM";
+      if (m.isWorst) return "Phương án TỆ NHẤT";
+      return "Phương án đối chứng";
+    }
+
+    function getMatchingColor(m) {
+      if (m.isOptimal) return "#059669";
+      if (m.isGreedy) return "#d97706";
+      if (m.isWorst) return "#dc2626";
+      return "#64748b";
+    }
+
+    function getMatchingBadgesHtml(m) {
+      const badges = [];
+      if (m.isOptimal) badges.push('<span class="tag-pill tag-opt">Tối ưu</span>');
+      if (m.isGreedy) badges.push('<span class="tag-pill tag-greedy">Tham lam</span>');
+      if (m.isWorst) badges.push('<span class="tag-pill tag-worst">Tệ nhất</span>');
+      return badges.join(" ");
+    }
+
+    function stopPlayback() {
+      state.playing = false;
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+      document.getElementById("btnPlay").textContent = "▶ Chạy";
+    }
+
+    function getMaxSteps() {
+      if (!state.solution || !state.solution.route) return 0;
+      return state.simMode === "route"
+        ? state.solution.route.edgePath.length
+        : state.solution.route.traces.length - 1;
+    }
+
+    function populateStartDropdown(dataset, check) {
+      const sel = document.getElementById("selectStart");
+      const allowedIds = getAllowedStartNodes(check, state.forceClosedCircuit);
+      const validSet = new Set(allowedIds);
+      sel.innerHTML = "";
+      dataset.nodes.forEach(n => {
+        if (!validSet.has(n.id)) return;
+        const opt = document.createElement("option");
+        opt.value = n.id;
+        opt.textContent = `${n.id} — ${n.name} (bậc ${check.degrees[n.id]})`;
+        sel.appendChild(opt);
+      });
+      if (validSet.size === 0) {
+        state.startNode = "";
+        sel.disabled = true;
+        return;
+      }
+      sel.disabled = false;
+      if (!validSet.has(state.startNode)) {
+        state.startNode = validSet.has(dataset.default_start) ? dataset.default_start : allowedIds[0];
+      }
+      sel.value = state.startNode;
+    }
+
+    function recomputeAndRender() {
+      stopPlayback();
+      const ds = DATASETS[state.datasetSlug];
+      const check = checkEuler(ds);
+      const wrapClosed = document.getElementById("wrapForceClosed");
+      const chkClosed = document.getElementById("chkForceClosed");
+      const isEulerPath = check.status === "EULER_PATH";
+      if (!isEulerPath) state.forceClosedCircuit = false;
+      wrapClosed.hidden = !isEulerPath;
+      chkClosed.checked = state.forceClosedCircuit;
+
+      populateStartDropdown(ds, check);
+      state.solution = solveDataset(
+        state.datasetSlug,
+        ds,
+        state.startNode,
+        state.algo,
+        state.selectedMatchingRank,
+        check,
+        state.forceClosedCircuit
+      );
+      state.stepIdx = 0;
+
+      document.querySelectorAll(".pill-btn[data-dataset]").forEach(btn => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.dataset === state.datasetSlug));
+      });
+
+      renderBanner();
+      renderKPIs();
+      buildMapScene();
+      renderSimPanel();
+      renderCPPTab();
+      renderRouteTab();
+      renderOverviewTab();
+
+      const sol = state.solution;
+      document.getElementById("btnExportCsv").disabled = !sol.route;
+      const algoSel = document.getElementById("selectAlgo");
+      algoSel.disabled = !sol.neededCPP;
+      algoSel.title = sol.neededCPP
+        ? "Chọn thuật toán tìm đường đi ngắn nhất giữa các đỉnh bậc lẻ"
+        : "Đồ thị hiện tại đã thỏa điều kiện Euler nên không cần bước tìm đường đi ngắn nhất CPP";
+
+      const tabCpp = document.getElementById("tab-cpp");
+      if (sol.neededCPP && sol.allMatchings.length > 0) {
+        const suffix = sol.matchingMethod === "bitmask_dp"
+          ? "Bitmask DP"
+          : `${sol.allMatchings.length} cách`;
+        tabCpp.textContent = `1. So sánh ghép cặp CPP (${suffix}) & Ma trận khoảng cách`;
+      } else {
+        tabCpp.textContent = "1. So sánh ghép cặp CPP (không cần) & Ma trận khoảng cách";
+      }
+    }
+
+    function renderBanner() {
+      const banner = document.getElementById("matchingPreviewBanner");
+      const errBanner = document.getElementById("graphErrorBanner");
+      const sol = state.solution;
+
+      if (sol.error) {
+        errBanner.textContent = `Lỗi đồ thị: ${sol.error}`;
+        errBanner.hidden = false;
+        banner.classList.remove("show");
+        return;
+      }
+      errBanner.hidden = true;
+
+      if (sol.neededCPP && sol.activeMatching && !sol.activeMatching.isOptimal) {
+        const diff = sol.activeMatching.extra - sol.optimalMatching.extra;
+        const label = getMatchingRoleLabel(sol.activeMatching);
+        document.getElementById("matchingPreviewText").textContent =
+          `Đang xem thử ghép cặp #${sol.activeMatching.rank}/${sol.allMatchings.length} (${label}): đi lặp ${fmtShortLen(sol.activeMatching.extra, sol.dataset.unit)} — kém hơn Tối ưu ${fmtShortLen(diff, sol.dataset.unit)}!`;
+        banner.classList.add("show");
+      } else {
+        banner.classList.remove("show");
+      }
+    }
+
+    function renderKPIs() {
+      const sol = state.solution;
+      const chk = sol.check;
+
+      document.getElementById("kpiStatusVal").textContent = getStatusLabel(sol);
+      if (sol.error) {
+        document.getElementById("kpiStatusSub").textContent = sol.error;
+      } else {
+        document.getElementById("kpiStatusSub").textContent = chk.odd.length
+          ? `Đỉnh bậc lẻ: ${chk.odd.join(", ")} • Liên thông BFS: Đạt`
+          : `100% đỉnh bậc chẵn (${sol.dataset.num_nodes} đỉnh) • Liên thông BFS: Đạt`;
+      }
+
+      document.getElementById("kpiIdealVal").textContent = fmtLen(sol.idealLen, sol.dataset.unit);
+      document.getElementById("kpiIdealSub").textContent = `${sol.dataset.num_edges} đoạn đường gốc (mỗi đoạn đúng 1 lần)`;
+
+      if (!sol.route) {
+        document.getElementById("kpiActualVal").textContent = "—";
+        document.getElementById("kpiActualSub").textContent = "Không khả dụng do đồ thị chưa thỏa điều kiện lập lộ trình";
+        document.getElementById("kpiRepeatVal").textContent = "—";
+        document.getElementById("kpiRepeatSub").textContent = "—";
+        return;
+      }
+
+      document.getElementById("kpiActualVal").textContent = fmtLen(sol.actualLen, sol.dataset.unit);
+      document.getElementById("kpiActualSub").textContent =
+        `${sol.route.edgePath.length} chặng (${sol.route.nodePath[0]} → ${sol.route.nodePath[sol.route.nodePath.length - 1]}) • ${sol.route.splices} lần ghép con`;
+
+      document.getElementById("kpiRepeatVal").textContent =
+        `${fmtShortLen(sol.extraLen, sol.dataset.unit)} (${sol.repeatPct.toFixed(2)}%)`;
+
+      if (sol.neededCPP && sol.optimalMatching) {
+        let extraInfo;
+        if (sol.allMatchings.length === 1) {
+          extraInfo = `Chỉ có 1 cặp đỉnh lẻ (${sol.check.odd.join("–")}) cần nối để khép kín chu trình`;
+        } else if (sol.greedyMatching && !sol.greedyMatching.isOptimal) {
+          extraInfo = `Tối ưu tiết kiệm ${fmtShortLen(sol.greedyMatching.extra - sol.optimalMatching.extra, sol.dataset.unit)} so với Tham lam`;
+        } else if (sol.worstMatching) {
+          extraInfo = `Phương án tệ nhất tốn ${fmtShortLen(sol.worstMatching.extra, sol.dataset.unit)}`;
+        } else {
+          extraInfo = `Giải tối ưu bằng Bitmask DP (${sol.totalPossibleMatchings.toLocaleString("vi-VN")} phương án lý thuyết)`;
+        }
+        document.getElementById("kpiRepeatSub").textContent = `${sol.duplicatedEdges.length} đoạn nhân đôi • ${extraInfo}`;
+      } else {
+        document.getElementById("kpiRepeatSub").textContent = "Quét tối ưu 100% không phải đi lặp bất kỳ đoạn đường nào";
+      }
+    }
+
+    function computeNodePositions(nodes) {
+      if (nodes.length === 0) return {};
+      const xs = nodes.map(n => n.x);
+      const ys = nodes.map(n => n.y);
+      const minX = Math.min(...xs);
+      const maxX = Math.max(...xs);
+      const minY = Math.min(...ys);
+      const maxY = Math.max(...ys);
+      const spanX = Math.max(maxX - minX, 1);
+      const spanY = Math.max(maxY - minY, 1);
+
+      const usableW = SVG_WIDTH - MAP_PAD.left - MAP_PAD.right;
+      const usableH = SVG_HEIGHT - MAP_PAD.top - MAP_PAD.bottom;
+
+      const positions = {};
+      nodes.forEach(n => {
+        const nx = (n.x - minX) / spanX;
+        const ny = (n.y - minY) / spanY;
+        positions[n.id] = {
+          x: MAP_PAD.left + nx * usableW,
+          y: MAP_PAD.top + (1 - ny) * usableH,
+        };
+      });
+      return positions;
+    }
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+      return el;
+    }
+
+    function computeEdgeGeometry(p1, p2, isDuplicated, dupRank) {
+      const isHoriz = Math.abs(p1.y - p2.y) < EDGE_CURVE_CFG.axisThreshold;
+      const isVert = Math.abs(p1.x - p2.x) < EDGE_CURVE_CFG.axisThreshold;
+
+      if (!isDuplicated) {
+        const mx = (p1.x + p2.x) / 2;
+        const my = (p1.y + p2.y) / 2;
+        const labelX = isVert ? mx + 36 : (isHoriz ? mx : mx + 12);
+        const labelY = isHoriz ? my + 14 : (isVert ? my : my - 10);
+        return { dPath: `M ${p1.x} ${p1.y} L ${p2.x} ${p2.y}`, labelX, labelY, ctrl: null };
+      }
+
+      if (isVert) {
+        const top = p1.y <= p2.y ? p1 : p2;
+        const bottom = p1.y <= p2.y ? p2 : p1;
+        const mx = (top.x + bottom.x) / 2;
+        const cy = (top.y + bottom.y) / 2;
+        const cx = mx - EDGE_CURVE_CFG.vertCtrlOffset * dupRank;
+        return {
+          dPath: `M ${top.x} ${top.y} Q ${cx} ${cy} ${bottom.x} ${bottom.y}`,
+          labelX: mx - EDGE_CURVE_CFG.vertLabelOffset * dupRank - 10,
+          labelY: cy,
+          ctrl: { x: cx, y: cy },
+        };
+      }
+
+      const left = p1.x <= p2.x ? p1 : p2;
+      const right = p1.x <= p2.x ? p2 : p1;
+      const dx = right.x - left.x;
+      const dy = right.y - left.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      const lift = (isHoriz ? EDGE_CURVE_CFG.horizLift : EDGE_CURVE_CFG.diagLift) * dupRank;
+      const cx = (left.x + right.x) / 2 + (dy / dist) * lift;
+      const cy = (left.y + right.y) / 2 + (-dx / dist) * lift;
+      return {
+        dPath: `M ${left.x} ${left.y} Q ${cx} ${cy} ${right.x} ${right.y}`,
+        labelX: 0.25 * left.x + 0.5 * cx + 0.25 * right.x,
+        labelY: 0.25 * left.y + 0.5 * cy + 0.25 * right.y - 3,
+        ctrl: { x: cx, y: cy },
+      };
+    }
+
+    function computeEdgeStyle(edge, isCurrent, isDone) {
+      if (isCurrent && state.stepIdx > 0) {
+        return { stroke: "#f59e0b", strokeW: 5.4, opacity: 1 };
+      }
+      if (isDone && state.stepIdx > 0) {
+        return {
+          stroke: edge.is_duplicated ? "#dc2626" : "#059669",
+          strokeW: edge.is_duplicated ? 3.6 : 3.4,
+          opacity: 0.96,
+        };
+      }
+      const isMain = edge.road_type === "Trục chính";
+      return {
+        stroke: edge.is_duplicated ? "#ef4444" : (isMain ? "#1e3a8a" : "#64748b"),
+        strokeW: edge.is_duplicated ? 3.2 : (isMain ? 2.9 : 2.1),
+        opacity: state.stepIdx === 0 ? 0.88 : 0.34,
+      };
+    }
+
+    function getStepHighlightSummary(sol) {
+      if (!sol.route) {
+        return { currentEdgeId: null, currentFrom: null, currentTo: null, activeNodeId: null };
+      }
+      if (state.simMode === "route") {
+        if (state.stepIdx === 0) {
+          return { currentEdgeId: null, currentFrom: null, currentTo: null, activeNodeId: sol.startNode };
+        }
+        const ce = sol.route.edgePath[state.stepIdx - 1];
+        const from = sol.route.nodePath[state.stepIdx - 1];
+        const to = sol.route.nodePath[state.stepIdx];
+        return { currentEdgeId: ce.edge_id, currentFrom: from, currentTo: to, activeNodeId: to };
+      }
+      const tr = sol.route.traces[state.stepIdx];
+      return {
+        currentEdgeId: tr.edge ? tr.edge.edge_id : null,
+        currentFrom: tr.edge ? tr.current : null,
+        currentTo: tr.edge ? tr.next : null,
+        activeNodeId: tr.current,
+      };
+    }
+
+    function createEdgeLabel(edge, unit, stepNum, labelX, labelY) {
+      const parts = [];
+      if (state.showStepNums && stepNum) parts.push(`#${stepNum}`);
+      if (state.showLengths) parts.push(unit === "m" ? `${Math.round(edge.length_m)}m` : `${edge.length_m}`);
+      const txt = edge.is_duplicated ? `${parts.join(" · ")} lặp` : parts.join(" · ");
+      const pillW = Math.max(38, txt.length * 6.0 + 10);
+
+      const gLbl = createSvgEl("g", { style: "pointer-events:none" });
+      const labelRect = createSvgEl("rect", {
+        x: labelX - pillW / 2, y: labelY - 9, width: pillW, height: 17, rx: 5,
+        "stroke-width": 1, opacity: 0.96,
+      });
+      const labelText = createSvgEl("text", {
+        x: labelX, y: labelY + 3.2, "text-anchor": "middle", "font-size": 9.8,
+      });
+      labelText.textContent = txt;
+      gLbl.appendChild(labelRect);
+      gLbl.appendChild(labelText);
+      return { gLbl, labelRect, labelText };
+    }
+
+    function buildEdgesLayer(vp, sol, nodePos) {
+      const dupCounterPerSource = {};
+      const edgeGeoById = {};
+      const edgeRecords = [];
+      const routeStepMap = sol.route ? sol.route.routeStepByEdgeId : null;
+
+      sol.allEdges.forEach(edge => {
+        const p1 = nodePos[edge.u];
+        const p2 = nodePos[edge.v];
+        if (!p1 || !p2) return;
+
+        let dupRank = 0;
+        if (edge.is_duplicated) {
+          const srcKey = edge.source_edge_id || `${edge.u}-${edge.v}`;
+          dupCounterPerSource[srcKey] = (dupCounterPerSource[srcKey] || 0) + 1;
+          dupRank = dupCounterPerSource[srcKey];
+        }
+
+        const geo = computeEdgeGeometry(p1, p2, edge.is_duplicated, dupRank);
+        edgeGeoById[edge.edge_id] = geo;
+        const stepNum = routeStepMap ? routeStepMap.get(edge.edge_id) : null;
+
+        const pathEl = createSvgEl("path", {
+          d: geo.dPath,
+          fill: "none",
+          "stroke-dasharray": edge.is_duplicated ? "8 5" : "none",
+          "stroke-linecap": "round",
+          style: "cursor:pointer; transition: opacity 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;",
+        });
+
+        const tooltipHtml =
+          `<strong>${escapeHtml(edge.edge_id)}: ${escapeHtml(edge.road_name)}</strong><br>` +
+          `Nối: ${escapeHtml(edge.u)} ↔ ${escapeHtml(edge.v)} • Chiều dài: <strong>${escapeHtml(fmtShortLen(edge.length_m, sol.dataset.unit))}</strong><br>` +
+          `Loại: ${edge.is_duplicated ? '<span style="color:#fca5a5">Đoạn nhân đôi CPP (đi lặp)</span>' : escapeHtml(edge.road_type)}` +
+          (stepNum ? `<br>Thứ tự quét trong lộ trình: <strong>Chặng #${stepNum}</strong>` : "");
+
+        pathEl.addEventListener("mousemove", ev => showTooltip(ev, tooltipHtml));
+        pathEl.addEventListener("mouseleave", hideTooltip);
+        vp.appendChild(pathEl);
+
+        let labelRect = null;
+        let labelText = null;
+        if (state.showLengths || (state.showStepNums && stepNum)) {
+          const lbl = createEdgeLabel(edge, sol.dataset.unit, stepNum, geo.labelX, geo.labelY);
+          labelRect = lbl.labelRect;
+          labelText = lbl.labelText;
+          vp.appendChild(lbl.gLbl);
+        }
+
+        edgeRecords.push({ edge, pathEl, labelRect, labelText, geo });
+      });
+
+      return { edgeRecords, edgeGeoById };
+    }
+
+    function createNodeElement(node, pos, sol, canSelectStart) {
+      const origDeg = sol.check.degrees[node.id] || 0;
+      const isOdd = origDeg % 2 === 1;
+      const isStart = node.id === sol.startNode;
+
+      const gNode = createSvgEl("g", { style: canSelectStart ? "cursor:pointer" : "cursor:default" });
+      const haloEl = createSvgEl("circle", {
+        cx: pos.x, cy: pos.y, r: 24,
+        fill: "rgba(245, 158, 11, 0.22)", stroke: "#f59e0b", "stroke-width": 2,
+        opacity: 0, style: "transition: opacity 0.18s ease;",
+      });
+      gNode.appendChild(haloEl);
+
+      gNode.appendChild(createSvgEl("circle", {
+        cx: pos.x, cy: pos.y, r: isOdd || isStart ? 16.5 : 15,
+        fill: isOdd ? "#dc2626" : (isStart ? "#1d4ed8" : "#0d9488"),
+        stroke: "#ffffff", "stroke-width": 2.6,
+      }));
+
+      const idText = createSvgEl("text", {
+        x: pos.x, y: pos.y + 4, "text-anchor": "middle",
+        fill: "#ffffff", "font-size": 11.2, "font-weight": "800",
+      });
+      idText.textContent = node.id;
+      gNode.appendChild(idText);
+
+      gNode.appendChild(createSvgEl("circle", {
+        cx: pos.x + 14, cy: pos.y - 14, r: 8.5,
+        fill: isOdd ? "#fee2e2" : "#ccfbf1",
+        stroke: isOdd ? "#dc2626" : "#0f766e", "stroke-width": 1.3,
+      }));
+      const bTxt = createSvgEl("text", {
+        x: pos.x + 14, y: pos.y - 10.8, "text-anchor": "middle",
+        "font-size": 9.2, "font-weight": "800", fill: isOdd ? "#991b1b" : "#115e59",
+      });
+      bTxt.textContent = String(origDeg);
+      gNode.appendChild(bTxt);
+
+      let shortN = node.name.replace("Ngã tư ", "").replace("Vòng xoay ", "VX ");
+      if (shortN.length > 22) shortN = shortN.slice(0, 20) + "…";
+      const nameTxt = createSvgEl("text", {
+        x: pos.x, y: pos.y + 29, "text-anchor": "middle", class: "node-name-label",
+      });
+      nameTxt.textContent = shortN;
+      gNode.appendChild(nameTxt);
+
+      const clickHint = canSelectStart && !isStart
+        ? '<br><span style="color:#93c5fd">Nhấn để đặt làm điểm xuất phát</span>'
+        : "";
+      const nodeTooltipHtml =
+        `<strong>${escapeHtml(node.id)} — ${escapeHtml(node.name)}</strong><br>` +
+        `Khu vực: ${escapeHtml(node.zone)} (${escapeHtml(node.node_type)})<br>` +
+        `Bậc ban đầu: <strong>${origDeg}</strong> (${isOdd ? '<span style="color:#fca5a5">Bậc lẻ</span>' : '<span style="color:#6ee7b7">Bậc chẵn</span>'})` +
+        clickHint;
+
+      gNode.addEventListener("mousemove", ev => showTooltip(ev, nodeTooltipHtml));
+      gNode.addEventListener("mouseleave", hideTooltip);
+      if (canSelectStart) {
+        gNode.addEventListener("click", () => {
+          if (state.suppressNextNodeClick || node.id === state.startNode) return;
+          hideTooltip();
+          state.startNode = node.id;
+          recomputeAndRender();
+        });
+      }
+      return { gNode, haloEl };
+    }
+
+    function buildNodesLayer(vp, sol, nodePos) {
+      const nodeHaloById = new Map();
+      const allowedStarts = sol.error ? new Set() : new Set(getAllowedStartNodes(sol.check, sol.forceClosedCircuit));
+      sol.dataset.nodes.forEach(node => {
+        const pos = nodePos[node.id];
+        if (!pos) return;
+        const { gNode, haloEl } = createNodeElement(node, pos, sol, allowedStarts.has(node.id));
+        nodeHaloById.set(node.id, haloEl);
+        vp.appendChild(gNode);
+      });
+      return nodeHaloById;
+    }
+
+    function buildSweeperTruck(vp) {
+      const truckG = createSvgEl("g", { style: "pointer-events:none; transition: transform 0.2s ease;", opacity: 0 });
+      truckG.appendChild(createSvgEl("rect", {
+        x: -30, y: -11, width: 60, height: 21, rx: 10,
+        fill: "#f59e0b", stroke: "#ffffff", "stroke-width": 2,
+      }));
+      const tt = createSvgEl("text", {
+        x: 0, y: 3.5, "text-anchor": "middle",
+        "font-size": 10.0, "font-weight": "800", fill: "#ffffff",
+      });
+      tt.textContent = "XE QUÉT";
+      truckG.appendChild(tt);
+      vp.appendChild(truckG);
+      return truckG;
+    }
+
+    function applyViewportTransform() {
+      const vp = document.getElementById("mapViewport");
+      if (vp) vp.setAttribute("transform", `translate(${state.panX}, ${state.panY}) scale(${state.zoom})`);
+    }
+
+    function buildMapScene() {
+      const sol = state.solution;
+      const svg = document.getElementById("networkSvg");
+      svg.innerHTML = "";
+      document.getElementById("mapTitle").textContent = sol.dataset.name;
+
+      const vp = createSvgEl("g", {
+        id: "mapViewport",
+        transform: `translate(${state.panX}, ${state.panY}) scale(${state.zoom})`,
+      });
+      svg.appendChild(vp);
+
+      const nodePos = computeNodePositions(sol.dataset.nodes);
+      const { edgeRecords, edgeGeoById } = buildEdgesLayer(vp, sol, nodePos);
+      const nodeHaloById = buildNodesLayer(vp, sol, nodePos);
+      const truckGroup = buildSweeperTruck(vp);
+
+      state.mapScene = { nodePos, edgeRecords, edgeGeoById, nodeHaloById, truckGroup };
+      updateMapStep();
+    }
+
+    function updateMapStep() {
+      const sol = state.solution;
+      const scene = state.mapScene;
+      if (!sol || !scene) return;
+
+      const stepState = getStepHighlightSummary(sol);
+      const stepIndexMap = sol.route
+        ? (state.simMode === "route" ? sol.route.routeStepByEdgeId : sol.route.traceStepByEdgeId)
+        : null;
+
+      scene.edgeRecords.forEach(({ edge, pathEl, labelRect, labelText }) => {
+        const isCurrent = edge.edge_id === stepState.currentEdgeId;
+        const edgeStep = stepIndexMap ? stepIndexMap.get(edge.edge_id) : undefined;
+        const isDone = edgeStep !== undefined && edgeStep <= state.stepIdx;
+        const style = computeEdgeStyle(edge, isCurrent, isDone);
+
+        pathEl.setAttribute("stroke", style.stroke);
+        pathEl.setAttribute("stroke-width", String(style.strokeW));
+        pathEl.setAttribute("opacity", String(style.opacity));
+
+        if (labelRect && labelText) {
+          const bgFill = edge.is_duplicated ? "#fef2f2" : (isCurrent ? "#fef3c7" : "#ffffff");
+          const bdCol = edge.is_duplicated ? "#fca5a5" : (isCurrent ? "#f59e0b" : "#cbd5e1");
+          const txCol = edge.is_duplicated ? "#b91c1c" : (isCurrent ? "#92400e" : "#334155");
+          labelRect.setAttribute("fill", bgFill);
+          labelRect.setAttribute("stroke", bdCol);
+          labelText.setAttribute("fill", txCol);
+          labelText.setAttribute("font-weight", edge.is_duplicated || isCurrent ? "700" : "600");
+        }
+      });
+
+      scene.nodeHaloById.forEach((haloEl, nodeId) => {
+        haloEl.setAttribute("opacity", nodeId === stepState.activeNodeId ? "1" : "0");
+      });
+
+      const activePos = stepState.activeNodeId ? scene.nodePos[stepState.activeNodeId] : null;
+      if (!activePos) {
+        scene.truckGroup.setAttribute("opacity", "0");
+        return;
+      }
+
+      let tx = activePos.x - 16;
+      let ty = activePos.y - 31;
+      if (state.simMode === "route" && stepState.currentFrom && stepState.currentTo) {
+        const pf = scene.nodePos[stepState.currentFrom];
+        const pt = scene.nodePos[stepState.currentTo];
+        const geo = stepState.currentEdgeId ? scene.edgeGeoById[stepState.currentEdgeId] : null;
+        const t = TRUCK_INTERP_T;
+        if (geo && geo.ctrl) {
+          const mt = 1 - t;
+          tx = mt * mt * pf.x + 2 * mt * t * geo.ctrl.x + t * t * pt.x;
+          ty = mt * mt * pf.y + 2 * mt * t * geo.ctrl.y + t * t * pt.y - 16;
+        } else {
+          tx = pf.x * (1 - t) + pt.x * t;
+          ty = pf.y * (1 - t) + pt.y * t - 20;
+        }
+      }
+      scene.truckGroup.setAttribute("transform", `translate(${tx}, ${ty})`);
+      scene.truckGroup.setAttribute("opacity", "1");
+    }
+
+    function showTooltip(ev, html) {
+      const tip = document.getElementById("mapTooltip");
+      const stage = document.getElementById("mapStage").getBoundingClientRect();
+      tip.innerHTML = html;
+      tip.style.opacity = "1";
+      tip.style.left = `${Math.min(stage.width - 280, Math.max(10, ev.clientX - stage.left + 14))}px`;
+      tip.style.top = `${Math.min(stage.height - 96, Math.max(10, ev.clientY - stage.top + 14))}px`;
+    }
+
+    function hideTooltip() {
+      document.getElementById("mapTooltip").style.opacity = "0";
+    }
+
+    function renderSimEmptyState(sol, callout) {
+      callout.classList.add("duplicated");
+      callout.innerHTML = `<span class="badge">KHÔNG KHẢ DỤNG</span> ${escapeHtml(sol.error || "Không thể tạo lộ trình.")}`;
+      document.getElementById("fullRouteText").textContent = "—";
+      document.getElementById("routeCumStats").textContent = "—";
+      document.getElementById("stackPills").innerHTML = "";
+      document.getElementById("circuitPills").innerHTML = "";
+    }
+
+    function renderRouteModePanel(sol, callout) {
+      document.getElementById("fullRouteText").textContent = sol.route.nodePath.join(" → ");
+      const cumLen = sol.route.cumLenPrefix[state.stepIdx];
+      const cumDup = sol.route.cumDupPrefix[state.stepIdx];
+      document.getElementById("routeCumStats").innerHTML =
+        `Đã đi: <strong>${escapeHtml(fmtLen(cumLen, sol.dataset.unit))}</strong> / ${escapeHtml(fmtLen(sol.actualLen, sol.dataset.unit))}<br>` +
+        `Trong đó đi lặp CPP: <strong style="color:${cumDup > 0 ? "#dc2626" : "#059669"}">${escapeHtml(fmtShortLen(cumDup, sol.dataset.unit))}</strong>`;
+
+      if (state.stepIdx === 0) {
+        callout.innerHTML = `<span class="badge">XUẤT PHÁT</span> Xe quét rác sẵn sàng tại <strong>${escapeHtml(sol.startNode)}</strong>. Nhấn <strong>Chạy</strong> hoặc <strong>Sau ▶</strong> để theo dõi từng đoạn đường.`;
+        return;
+      }
+
+      const e = sol.route.edgePath[state.stepIdx - 1];
+      const u = sol.route.nodePath[state.stepIdx - 1];
+      const v = sol.route.nodePath[state.stepIdx];
+      if (e.is_duplicated) callout.classList.add("duplicated");
+      callout.innerHTML =
+        `<span class="badge">${e.is_duplicated ? "ĐI LẶP CPP" : "QUÉT MỚI"}</span>` +
+        `Chặng <strong>#${state.stepIdx}</strong>: <strong>${escapeHtml(u)} → ${escapeHtml(v)}</strong> qua <code>${escapeHtml(e.edge_id)}</code> (${escapeHtml(e.road_name)}, <strong>${escapeHtml(fmtShortLen(e.length_m, sol.dataset.unit))}</strong>).`;
+    }
+
+    function renderHierholzerModePanel(sol, callout) {
+      const tr = sol.route.traces[state.stepIdx];
+      const { stack, circuitRev } = replayTraceUpTo(sol.route.traces, state.stepIdx);
+      if (tr.action === "SPLICE_BRANCH") callout.classList.add("splice");
+      callout.innerHTML = `<span class="badge">${escapeHtml(tr.action)}</span> ${escapeHtml(tr.note)}`;
+
+      document.getElementById("stackPills").innerHTML = stack.length
+        ? stack.map((id, i) => `<span class="node-chip ${i === stack.length - 1 ? "top" : ""}">${escapeHtml(id)}</span>`).join("")
+        : `<span style="font-size:0.8rem; color:var(--muted)">(Stack rỗng — Hoàn tất!)</span>`;
+
+      document.getElementById("circuitPills").innerHTML = circuitRev.length
+        ? circuitRev.map(id => `<span class="node-chip committed">${escapeHtml(id)}</span>`).join("")
+        : `<span style="font-size:0.8rem; color:var(--muted)">(Chưa có đỉnh nào rút khỏi Stack)</span>`;
+    }
+
+    function renderSimPanel() {
+      const sol = state.solution;
+      const maxS = getMaxSteps();
+      const hasRoute = Boolean(sol.route && maxS > 0);
+      const slider = document.getElementById("stepSlider");
+      slider.max = String(maxS);
+      slider.value = String(state.stepIdx);
+      slider.disabled = !hasRoute;
+
+      document.getElementById("btnPrev").disabled = !hasRoute || state.stepIdx <= 0;
+      document.getElementById("btnNext").disabled = !hasRoute || state.stepIdx >= maxS;
+      document.getElementById("btnResetStep").disabled = !hasRoute || state.stepIdx <= 0;
+      document.getElementById("btnPlay").disabled = !hasRoute;
+
+      const pct = maxS > 0 ? Math.round((state.stepIdx / maxS) * 100) : 100;
+      document.getElementById("stepPctLabel").textContent = `${pct}%`;
+      document.getElementById("simCountBadge").textContent = `Bước ${state.stepIdx} / ${maxS}`;
+
+      const callout = document.getElementById("stepCallout");
+      callout.className = "step-callout";
+
+      document.getElementById("modeRouteBtn").setAttribute("aria-pressed", String(state.simMode === "route"));
+      document.getElementById("modeHierholzerBtn").setAttribute("aria-pressed", String(state.simMode === "hierholzer"));
+      document.getElementById("routeModeDetails").hidden = state.simMode !== "route";
+      document.getElementById("hierholzerModeDetails").hidden = state.simMode !== "hierholzer";
+
+      if (sol.error || !sol.route) {
+        renderSimEmptyState(sol, callout);
+        return;
+      }
+      if (state.simMode === "route") renderRouteModePanel(sol, callout);
+      else renderHierholzerModePanel(sol, callout);
+    }
+
+    function selectMatchingRank(rank) {
+      state.selectedMatchingRank = rank === 1 ? null : rank;
+      recomputeAndRender();
+    }
+
+    function renderMatchingBarsHtml(sol) {
+      const maxExtra = Math.max(...sol.allMatchings.map(m => m.extra), 1);
+      return sol.allMatchings.map(m => {
+        const wPct = Math.max(12, Math.round((m.extra / maxExtra) * 100));
+        const col = getMatchingColor(m);
+        const pairTxt = m.pairs.map(([u, v]) => `${u}–${v}`).join(" | ");
+        const isSel = Boolean(sol.activeMatching && sol.activeMatching.rank === m.rank);
+        const badge = getMatchingBadgesHtml(m);
+        return `
+          <button type="button" class="bar-row ${isSel ? "selected" : ""}" data-rank="${m.rank}" aria-pressed="${isSel}" title="Nhấn để vẽ phương án #${m.rank} trực tiếp trên bản đồ">
+            <span class="bar-label">#${String(m.rank).padStart(2, "0")} ${escapeHtml(pairTxt)}</span>
+            <span class="bar-track"><span class="bar-fill" style="display:block; width:${wPct}%; background:${col}"></span></span>
+            <span class="bar-meta" style="color:${col}">${badge}<span>${escapeHtml(fmtShortLen(m.extra, sol.dataset.unit))}</span></span>
+          </button>`;
+      }).join("");
+    }
+
+    function renderOddDistanceMatrixHtml(sol) {
+      const oddIds = sol.check.odd;
+      let globalMinPairDist = Infinity;
+      oddIds.forEach(u => oddIds.forEach(v => {
+        if (u !== v && sol.oddMatrix[u][v] < globalMinPairDist) globalMinPairDist = sol.oddMatrix[u][v];
+      }));
+
+      const head = `<th scope="col">Đỉnh lẻ (bậc)</th>${oddIds.map(id => `<th scope="col">${escapeHtml(id)}</th>`).join("")}`;
+      const rows = oddIds.map(u => {
+        const cells = oddIds.map(v => {
+          const val = sol.oddMatrix[u][v];
+          const isMin = u !== v && Math.abs(val - globalMinPairDist) <= EPS;
+          return `<td class="${isMin ? "cell-min-pair" : ""}" data-label="${escapeHtml(v)}">${u === v ? "0" : escapeHtml(fmtShortLen(val, sol.dataset.unit))}</td>`;
+        }).join("");
+        return `<tr><th scope="row">${escapeHtml(u)} (d=${sol.check.degrees[u]})</th>${cells}</tr>`;
+      }).join("");
+      return { head, rows, count: oddIds.length };
+    }
+
+    function renderMatchingTableRowsHtml(sol) {
+      return sol.allMatchings.map(m => {
+        const isSel = Boolean(sol.activeMatching && sol.activeMatching.rank === m.rank);
+        const highlightCls = isSel ? "row-selected" : (m.isOptimal ? "row-optimal" : (m.isGreedy ? "row-greedy" : ""));
+        const detail = m.paths.map(p =>
+          `<strong>${escapeHtml(p.source)}–${escapeHtml(p.target)}</strong> (${escapeHtml(fmtShortLen(p.distance, sol.dataset.unit))}: ${escapeHtml(p.nodePath.join("→"))})`
+        ).join(" + ");
+        const pct = sol.idealLen > 0 ? ((m.extra / sol.idealLen) * 100).toFixed(2) : "0.00";
+        return `
+          <tr class="clickable ${highlightCls}" data-row-rank="${m.rank}">
+            <th scope="row"><button type="button" class="rank-btn" data-rank="${m.rank}" aria-pressed="${isSel}">#${m.rank}</button></th>
+            <td data-label="Các cặp ghép & đường ngắn nhất">${detail}</td>
+            <td data-label="Tổng đi lặp"><strong>${escapeHtml(fmtShortLen(m.extra, sol.dataset.unit))}</strong></td>
+            <td data-label="Số đoạn lặp">${m.hops} đoạn</td>
+            <td data-label="% đi lặp">${pct}%</td>
+            <td data-label="Đánh giá">${getMatchingBadgesHtml(m) || "—"}</td>
+          </tr>`;
+      }).join("");
+    }
+
+    function bindCPPMatchingEvents(box) {
+      box.querySelectorAll("button[data-rank]").forEach(btn => {
+        btn.addEventListener("click", ev => {
+          ev.stopPropagation();
+          selectMatchingRank(Number(btn.dataset.rank));
+        });
+      });
+      box.querySelectorAll("tr[data-row-rank]").forEach(row => {
+        row.addEventListener("click", () => selectMatchingRank(Number(row.dataset.rowRank)));
+      });
+    }
+
+    function renderCPPTab() {
+      const sol = state.solution;
+      const box = document.getElementById("cppTabContent");
+
+      if (sol.error) {
+        box.innerHTML = `<div class="error-banner">${escapeHtml(sol.error)}</div>`;
+        return;
+      }
+
+      if (!sol.neededCPP) {
+        const statusDesc = sol.check.status === "EULER_CIRCUIT"
+          ? "0 đỉnh bậc lẻ — Chu trình Euler"
+          : "Đúng 2 đỉnh bậc lẻ — Đường đi Euler";
+        box.innerHTML = `
+          <div class="step-callout" style="background: var(--emerald-soft); border-color: #6ee7b7;">
+            <strong>Đồ thị này ĐÃ THỎA ĐIỀU KIỆN EULER (${statusDesc})!</strong><br>
+            Không cần chạy bước mở rộng Người đưa thư Trung Hoa hay nhân đôi cạnh. Thuật toán Hierholzer tìm trực tiếp lộ trình quét 100% đoạn đường với <strong>0,00% quãng đường đi lặp lại</strong>.
+            <br><br>Hãy chuyển sang <strong>Kịch bản 2 (6 đỉnh lẻ — 15 cách ghép)</strong> hoặc <strong>Ví dụ 2: Infographic (4 đỉnh lẻ — 3 cách ghép)</strong> để xem đầy đủ bảng ghép cặp tối ưu!
+          </div>`;
+        return;
+      }
+
+      const barsHtml = renderMatchingBarsHtml(sol);
+      const matrix = renderOddDistanceMatrixHtml(sol);
+      const tableRows = renderMatchingTableRowsHtml(sol);
+      const matchingTitle = sol.matchingMethod === "bitmask_dp"
+        ? `Đối chứng phương án Tối ưu (Bitmask DP) vs Tham lam (${sol.totalPossibleMatchings.toLocaleString("vi-VN")} phương án lý thuyết)`
+        : `Biểu đồ xếp hạng toàn bộ ${sol.allMatchings.length} cách ghép cặp hoàn hảo`;
+
+      box.innerHTML = `
+        <div class="sub-card">
+          <div class="sub-card-title">
+            <span>${matchingTitle}</span>
+            <span style="font-size:0.78rem; font-weight:600; color:var(--muted);">Nhấn vào bất kỳ thanh nào để xem thử trực tiếp cạnh nhân đôi trên bản đồ</span>
+          </div>
+          <div class="bar-list">${barsHtml}</div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="cap-odd-matrix" class="table-wrapper">
+          <table class="data-table matrix-table">
+            <caption id="cap-odd-matrix">Ma trận khoảng cách đường đi ngắn nhất giữa ${matrix.count} đỉnh bậc lẻ (${sol.algo === "dijkstra" ? "Dijkstra Min-Heap" : "Floyd-Warshall"} — ô tô vàng là cặp ngắn nhất toàn đồ thị)</caption>
+            <thead><tr>${matrix.head}</tr></thead>
+            <tbody>${matrix.rows}</tbody>
+          </table>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="cap-matchings-all" class="table-wrapper">
+          <table class="data-table responsive-stack">
+            <caption id="cap-matchings-all">Bảng chi tiết ${sol.allMatchings.length} phương án ghép cặp hoàn hảo (Nhấn nút #Hạng hoặc dòng để so sánh trực tiếp trên bản đồ)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Hạng</th>
+                <th scope="col">Chi tiết ghép cặp &amp; Đường đi ngắn nhất</th>
+                <th scope="col">Tổng đi lặp</th>
+                <th scope="col">Đoạn lặp</th>
+                <th scope="col">% đi lặp</th>
+                <th scope="col">Đánh giá</th>
+              </tr>
+            </thead>
+            <tbody>${tableRows}</tbody>
+          </table>
+        </div>`;
+
+      bindCPPMatchingEvents(box);
+    }
+
+    function renderRouteSegmentRowsHtml(sol) {
+      return sol.route.edgePath.map((e, i) => {
+        const u = sol.route.nodePath[i];
+        const v = sol.route.nodePath[i + 1];
+        const cum = sol.route.cumLenPrefix[i + 1];
+        const badge = e.is_duplicated
+          ? '<span class="tag-pill tag-dup">Đi lặp CPP</span>'
+          : '<span class="tag-pill tag-orig">Quét lần 1</span>';
+        return `
+          <tr>
+            <th scope="row">Chặng ${i + 1}</th>
+            <td data-label="Hướng đi"><strong>${escapeHtml(u)} → ${escapeHtml(v)}</strong></td>
+            <td data-label="Mã cạnh"><code>${escapeHtml(e.edge_id)}</code></td>
+            <td data-label="Tên tuyến đường">${escapeHtml(e.road_name)}</td>
+            <td data-label="Chiều dài">${escapeHtml(fmtShortLen(e.length_m, sol.dataset.unit))}</td>
+            <td data-label="Tích lũy">${escapeHtml(fmtShortLen(cum, sol.dataset.unit))}</td>
+            <td data-label="Trạng thái">${badge}</td>
+          </tr>`;
+      }).join("");
+    }
+
+    function renderHierholzerTraceRowsHtml(traces) {
+      const parts = [];
+      replayAllTraces(traces, (tr, stack, circuitRev) => {
+        parts.push(`
+          <tr>
+            <th scope="row">Bước ${tr.step}</th>
+            <td data-label="Thao tác"><strong>${escapeHtml(tr.action)}</strong></td>
+            <td data-label="Cạnh">${tr.edge ? `<code>${escapeHtml(tr.edge.edge_id)}</code>` : "—"}</td>
+            <td data-label="Ngăn xếp (Stack)"><code>[${escapeHtml(stack.join(", "))}]</code></td>
+            <td data-label="Circuit rút ngược"><code>[${escapeHtml(circuitRev.join(", "))}]</code></td>
+            <td data-label="Diễn giải">${escapeHtml(tr.note)}</td>
+          </tr>`);
+      });
+      return parts.join("");
+    }
+
+    function renderRouteTab() {
+      const sol = state.solution;
+      const box = document.getElementById("routeTabContent");
+
+      if (sol.error || !sol.route) {
+        box.innerHTML = `<div class="error-banner">${escapeHtml(sol.error || "Không có lộ trình.")}</div>`;
+        return;
+      }
+
+      const segRows = renderRouteSegmentRowsHtml(sol);
+      const traceRows = renderHierholzerTraceRowsHtml(sol.route.traces);
+
+      box.innerHTML = `
+        <div tabindex="0" role="region" aria-labelledby="cap-route-segs" class="table-wrapper">
+          <table class="data-table responsive-stack">
+            <caption id="cap-route-segs">Chi tiết ${sol.route.edgePath.length} chặng trong lộ trình xe quét rác (${escapeHtml(sol.startNode)} → ${escapeHtml(sol.route.nodePath[sol.route.nodePath.length - 1])})</caption>
+            <thead>
+              <tr>
+                <th scope="col">STT</th>
+                <th scope="col">Hướng đi</th>
+                <th scope="col">Mã cạnh</th>
+                <th scope="col">Tên đoạn đường</th>
+                <th scope="col">Chiều dài</th>
+                <th scope="col">Tích lũy</th>
+                <th scope="col">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>${segRows}</tbody>
+          </table>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="cap-hierholzer-trace" class="table-wrapper">
+          <table class="data-table responsive-stack">
+            <caption id="cap-hierholzer-trace">Bảng vết chạy tay từng bước thuật toán Hierholzer (${sol.route.traces.length} trạng thái Stack)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Bước</th>
+                <th scope="col">Hành động</th>
+                <th scope="col">Cạnh</th>
+                <th scope="col">Trạng thái Stack</th>
+                <th scope="col">Circuit rút ngược</th>
+                <th scope="col">Diễn giải</th>
+              </tr>
+            </thead>
+            <tbody>${traceRows}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function runNaiveGreedyWalk(nodes, edges, startNode) {
+      const adj = buildAdj(nodes, edges);
+      const used = new Set();
+      const adjPtr = Object.fromEntries(nodes.map(n => [n.id, 0]));
+      let cur = startNode;
+      let covered = 0;
+
+      while (true) {
+        const listU = adj[cur] || [];
+        while (adjPtr[cur] < listU.length && used.has(listU[adjPtr[cur]].edge.edge_id)) {
+          adjPtr[cur]++;
+        }
+        if (adjPtr[cur] >= listU.length) break;
+        const { to, edge } = listU[adjPtr[cur]++];
+        used.add(edge.edge_id);
+        covered++;
+        cur = to;
+      }
+
+      const total = edges.length;
+      const missed = total - covered;
+      const coveragePct = total > 0 ? (covered / total) * 100 : 100;
+      return { startNode, endNode: cur, covered, missed, total, coveragePct };
+    }
+
+    function renderPipelineCardsHtml(sol) {
+      const oddCount = sol.check.odd.length;
+      const isDijkstra = sol.algo === "dijkstra";
+      const spName = isDijkstra ? "Dijkstra (Min-Heap)" : "Floyd-Warshall";
+      const spComp = isDijkstra ? "O(k(|V|+|E|) log |V|)" : "O(|V|³)";
+      const matchComp = sol.matchingMethod === "bitmask_dp" ? "O(k·2^k)" : "O((k-1)!!)";
+      const stages = [
+        {
+          step: "Bước 1",
+          title: "Kiểm tra điều kiện Euler",
+          comp: "O(|V| + |E|)",
+          desc: "Duyệt BFS kiểm tra tính liên thông (bỏ qua đỉnh cô lập bậc 0) và đếm bậc chẵn/lẻ mọi giao lộ.",
+          metric: `${sol.dataset.num_nodes} đỉnh • ${sol.dataset.num_edges} cạnh • ${oddCount} đỉnh bậc lẻ`,
+          skipped: false,
+        },
+        {
+          step: "Bước 2",
+          title: `Đường đi ngắn nhất (${spName})`,
+          comp: spComp,
+          desc: "Tính ma trận khoảng cách và đường đi ngắn nhất giữa mọi cặp đỉnh bậc lẻ trên đồ thị vô hướng.",
+          metric: sol.neededCPP
+            ? `${(oddCount * (oddCount - 1)) / 2} cặp đỉnh lẻ đã tính`
+            : "Bỏ qua — đồ thị đã thỏa điều kiện Euler",
+          skipped: !sol.neededCPP,
+        },
+        {
+          step: "Bước 3",
+          title: "Ghép cặp tối ưu (MWPM) & Nhân đôi",
+          comp: sol.neededCPP ? matchComp : "—",
+          desc: "Tìm cách ghép cặp đỉnh lẻ có tổng chiều dài đi lặp nhỏ nhất và nhân đôi các đoạn đường tương ứng.",
+          metric: sol.neededCPP && sol.activeMatching
+            ? `Ghép #${sol.activeMatching.rank}/${sol.allMatchings.length} • Nhân đôi ${sol.duplicatedEdges.length} đoạn (+${fmtShortLen(sol.extraLen, sol.dataset.unit)})`
+            : "Bỏ qua — 0 đoạn nhân đôi (0,00% đi lặp)",
+          skipped: !sol.neededCPP,
+        },
+        {
+          step: "Bước 4",
+          title: "Tìm lộ trình Hierholzer (Stack)",
+          comp: "O(|V| + |E|)",
+          desc: "Dùng Stack kết hợp con trỏ danh sách kề để duyệt qua 100% đoạn đường và ghép các chu trình con.",
+          metric: `${sol.route.edgePath.length}/${sol.allEdges.length} chặng (100%) • ${sol.route.splices} lần ghép chu trình con`,
+          skipped: false,
+        },
+      ];
+
+      return `<div class="pipeline-grid">${stages.map(st => `
+        <article class="stage-card ${st.skipped ? "skipped" : ""}">
+          <div class="stage-head">
+            <span class="stage-step">${st.step}</span>
+            <span class="tag-pill tag-orig"><code>${st.comp}</code></span>
+          </div>
+          <h3>${escapeHtml(st.title)}</h3>
+          <p>${escapeHtml(st.desc)}</p>
+          <div class="stage-metric">${escapeHtml(st.metric)}</div>
+        </article>`).join("")}</div>`;
+    }
+
+    function renderWalkComparisonTableHtml(sol) {
+      const naive = runNaiveGreedyWalk(sol.dataset.nodes, sol.allEdges, sol.startNode);
+      const total = sol.allEdges.length;
+      const naiveTag = naive.missed === 0
+        ? '<span class="tag-pill tag-opt">Phủ đủ</span>'
+        : `<span class="tag-pill tag-worst">Bỏ sót ${naive.missed} đoạn</span>`;
+      return `
+        <div tabindex="0" role="region" aria-labelledby="cap-walk-compare" class="table-wrapper">
+          <table class="data-table responsive-stack">
+            <caption id="cap-walk-compare">Đối chứng duyệt cạnh trực tiếp trên đồ thị hiện tại (xuất phát tại ${escapeHtml(sol.startNode)}, tổng ${total} đoạn)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Thuật toán duyệt</th>
+                <th scope="col">Hành trình</th>
+                <th scope="col">Số đoạn phủ được</th>
+                <th scope="col">Số đoạn bỏ sót</th>
+                <th scope="col">Tỷ lệ phủ</th>
+                <th scope="col">Kết quả</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Duyệt tham lam đơn giản</th>
+                <td data-label="Hành trình">${escapeHtml(naive.startNode)} → ${escapeHtml(naive.endNode)}</td>
+                <td data-label="Số đoạn phủ được">${naive.covered} / ${total} đoạn</td>
+                <td data-label="Số đoạn bỏ sót"><strong>${naive.missed} đoạn</strong></td>
+                <td data-label="Tỷ lệ phủ">${naive.coveragePct.toFixed(2)}%</td>
+                <td data-label="Kết quả">${naiveTag}</td>
+              </tr>
+              <tr class="row-optimal">
+                <th scope="row">Hierholzer (Stack + ghép chu trình con)</th>
+                <td data-label="Hành trình">${escapeHtml(sol.route.nodePath[0])} → ${escapeHtml(sol.route.nodePath[sol.route.nodePath.length - 1])}</td>
+                <td data-label="Số đoạn phủ được"><strong>${sol.route.edgePath.length} / ${total} đoạn</strong></td>
+                <td data-label="Số đoạn bỏ sót"><strong>0 đoạn</strong></td>
+                <td data-label="Tỷ lệ phủ"><strong>100.00%</strong></td>
+                <td data-label="Kết quả"><span class="tag-pill tag-opt">Phủ trọn 100% (${sol.route.splices} lần ghép con)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    function renderMatchingSummaryTableHtml(sol) {
+      if (!sol.neededCPP || !sol.optimalMatching) return "";
+      const opt = sol.optimalMatching;
+      const rows = [
+        { label: `Ghép tối ưu (#${opt.rank})`, m: opt, cls: "row-optimal", badge: '<span class="tag-pill tag-opt">Tối ưu</span>' },
+      ];
+      if (sol.greedyMatching) {
+        rows.push({
+          label: `Ghép tham lam (#${sol.greedyMatching.rank})`,
+          m: sol.greedyMatching,
+          cls: sol.greedyMatching.isOptimal ? "" : "row-greedy",
+          badge: sol.greedyMatching.isOptimal
+            ? '<span class="tag-pill tag-opt">Trùng tối ưu</span>'
+            : '<span class="tag-pill tag-greedy">Tham lam (chưa tối ưu)</span>',
+        });
+      }
+      if (sol.worstMatching && sol.worstMatching.rank !== opt.rank) {
+        rows.push({
+          label: `Ghép tệ nhất (#${sol.worstMatching.rank})`,
+          m: sol.worstMatching,
+          cls: "",
+          badge: '<span class="tag-pill tag-worst">Tốn nhiều nhất</span>',
+        });
+      }
+
+      const bodyHtml = rows.map(r => {
+        const diff = r.m.extra - opt.extra;
+        const pct = sol.idealLen > 0 ? ((r.m.extra / sol.idealLen) * 100).toFixed(2) : "0.00";
+        const diffTxt = Math.abs(diff) <= EPS ? "Chuẩn tối ưu (0)" : `+${fmtShortLen(diff, sol.dataset.unit)}`;
+        return `
+          <tr class="${r.cls}">
+            <th scope="row">${escapeHtml(r.label)}</th>
+            <td data-label="Các cặp ghép">${escapeHtml(r.m.pairs.map(([u, v]) => `${u}–${v}`).join(" | "))}</td>
+            <td data-label="Quãng đường đi lặp"><strong>${escapeHtml(fmtShortLen(r.m.extra, sol.dataset.unit))}</strong></td>
+            <td data-label="Số đoạn lặp">${r.m.hops} đoạn</td>
+            <td data-label="% đi lặp">${pct}%</td>
+            <td data-label="Chênh lệch">${escapeHtml(diffTxt)}</td>
+            <td data-label="Đánh giá">${r.badge}</td>
+          </tr>`;
+      }).join("");
+
+      return `
+        <div tabindex="0" role="region" aria-labelledby="cap-matching-summary" class="table-wrapper">
+          <table class="data-table responsive-stack">
+            <caption id="cap-matching-summary">So sánh các chiến lược ghép cặp đỉnh lẻ trên ${escapeHtml(sol.dataset.name)}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Chiến lược</th>
+                <th scope="col">Các cặp ghép</th>
+                <th scope="col">Quãng đường đi lặp</th>
+                <th scope="col">Đoạn lặp</th>
+                <th scope="col">% đi lặp</th>
+                <th scope="col">Chênh lệch so với Tối ưu</th>
+                <th scope="col">Đánh giá</th>
+              </tr>
+            </thead>
+            <tbody>${bodyHtml}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function renderComplexityTableHtml() {
+      return `
+        <div tabindex="0" role="region" aria-labelledby="cap-complexity-ref" class="table-wrapper">
+          <table class="data-table responsive-stack">
+            <caption id="cap-complexity-ref">Tổng hợp độ phức tạp các thuật toán được triển khai trong hệ thống</caption>
+            <thead>
+              <tr>
+                <th scope="col">Thành phần</th>
+                <th scope="col">Cấu trúc dữ liệu</th>
+                <th scope="col">Thời gian</th>
+                <th scope="col">Bộ nhớ</th>
+                <th scope="col">Phạm vi áp dụng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Kiểm tra liên thông &amp; Euler (BFS)</th>
+                <td data-label="Cấu trúc dữ liệu">Danh sách kề + Hàng đợi BFS</td>
+                <td data-label="Thời gian"><code>O(|V| + |E|)</code></td>
+                <td data-label="Bộ nhớ"><code>O(|V| + |E|)</code></td>
+                <td data-label="Phạm vi áp dụng">Phân loại Chu trình / Đường đi Euler / CPP</td>
+              </tr>
+              <tr>
+                <th scope="row">Dijkstra (dừng sớm)</th>
+                <td data-label="Cấu trúc dữ liệu">Binary Min-Heap</td>
+                <td data-label="Thời gian"><code>O(k(|V| + |E|) log |V|)</code></td>
+                <td data-label="Bộ nhớ"><code>O(|V| + |E|)</code></td>
+                <td data-label="Phạm vi áp dụng">Mạng đường phố thưa (mặc định)</td>
+              </tr>
+              <tr>
+                <th scope="row">Floyd-Warshall</th>
+                <td data-label="Cấu trúc dữ liệu">Mảng phẳng 2D chỉ số nguyên</td>
+                <td data-label="Thời gian"><code>O(|V|³)</code></td>
+                <td data-label="Bộ nhớ"><code>O(|V|²)</code></td>
+                <td data-label="Phạm vi áp dụng">Đối chứng kết quả đường ngắn nhất mọi cặp</td>
+              </tr>
+              <tr>
+                <th scope="row">Ghép cặp tối ưu (MWPM)</th>
+                <td data-label="Cấu trúc dữ liệu">Vét cạn / Bitmask DP <code>2^(k-1)</code> / Blossom</td>
+                <td data-label="Thời gian"><code>O((k-1)!!)</code> / <code>O(k·2^k)</code> / <code>O(k³)</code></td>
+                <td data-label="Bộ nhớ"><code>O(2^(k-1))</code> / <code>O(k²)</code></td>
+                <td data-label="Phạm vi áp dụng"><code>k ≤ 8</code> liệt kê bảng; <code>8 &lt; k ≤ 20</code> DP; <code>k &gt; 20</code> Blossom (Python)</td>
+              </tr>
+              <tr>
+                <th scope="row">Hierholzer + Vết delta</th>
+                <td data-label="Cấu trúc dữ liệu">Stack + <code>adjPtr</code> + <code>usedEdgeIds</code></td>
+                <td data-label="Thời gian"><code>O(|V| + |E|)</code></td>
+                <td data-label="Bộ nhớ"><code>O(|V| + |E|)</code></td>
+                <td data-label="Phạm vi áp dụng">Tìm lộ trình phủ 100% cạnh (hỗ trợ đa cạnh song song)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    function renderOverviewTab() {
+      const sol = state.solution;
+      const box = document.getElementById("overviewTabContent");
+
+      if (sol.error || !sol.route) {
+        box.innerHTML = `<div class="error-banner">${escapeHtml(sol.error || "Không có dữ liệu phân tích.")}</div>`;
+        return;
+      }
+
+      box.innerHTML =
+        renderPipelineCardsHtml(sol) +
+        renderWalkComparisonTableHtml(sol) +
+        renderMatchingSummaryTableHtml(sol) +
+        renderComplexityTableHtml();
+    }
+
+    function escapeCsvField(val) {
+      let s = String(val ?? "");
+      if (/^[=+\-@\t\r]/.test(s) && !/^-\d+(\.\d+)?$/.test(s)) {
+        s = `'${s}`;
+      }
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+
+    function flashButtonLabel(buttonId, temporaryLabel, durationMs = 1500) {
+      const btn = document.getElementById(buttonId);
+      if (!btn) return;
+      const target = btn.querySelector(".btn-label") || btn;
+      const prev = target.dataset.defaultLabel || target.textContent;
+      target.dataset.defaultLabel = prev;
+      target.textContent = temporaryLabel;
+      clearTimeout(btn._flashTimer);
+      btn._flashTimer = setTimeout(() => { target.textContent = prev; }, durationMs);
+    }
+
+    function exportCurrentRouteCsv() {
+      const sol = state.solution;
+      if (!sol || !sol.route) return;
+      const unit = sol.dataset.unit;
+      const rows = [["STT", "Chặng", "Mã cạnh", "Tên tuyến đường", `Chiều dài (${unit})`, `Tích lũy (${unit})`, "Trạng thái"]];
+      sol.route.edgePath.forEach((edge, idx) => {
+        const u = sol.route.nodePath[idx];
+        const v = sol.route.nodePath[idx + 1];
+        rows.push([
+          idx + 1,
+          `${u} -> ${v}`,
+          edge.edge_id,
+          edge.road_name,
+          edge.length_m,
+          sol.route.cumLenPrefix[idx + 1],
+          edge.is_duplicated ? "Đi lặp (CPP)" : "Quét mới",
+        ]);
+      });
+
+      const csvContent = "\uFEFF" + rows.map(r => r.map(escapeCsvField).join(",")).join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const rankSuffix = sol.neededCPP && sol.activeMatching ? `_ghep${sol.activeMatching.rank}` : "";
+      link.href = url;
+      link.download = `lo_trinh_${state.datasetSlug}${rankSuffix}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      flashButtonLabel("btnExportCsv", "Đã tải CSV ✓");
+    }
+
+    function resetMapViewport(showFeedback = false) {
+      state.zoom = 1;
+      state.panX = 0;
+      state.panY = 0;
+      applyViewportTransform();
+      if (showFeedback) flashButtonLabel("btnResetZoom", "Đã căn giữa ✓", 1100);
+    }
+
+    function startPlayback() {
+      if (!state.solution || !state.solution.route || getMaxSteps() === 0) return;
+      if (state.stepIdx >= getMaxSteps()) state.stepIdx = 0;
+      state.playing = true;
+      document.getElementById("btnPlay").textContent = "❚❚ Tạm dừng";
+      state.timerId = setInterval(() => {
+        if (state.stepIdx >= getMaxSteps()) {
+          stopPlayback();
+          return;
+        }
+        state.stepIdx++;
+        updateMapStep();
+        renderSimPanel();
+      }, state.speedMs);
+    }
+
+    function setSimMode(mode) {
+      stopPlayback();
+      state.simMode = mode;
+      state.stepIdx = 0;
+      updateMapStep();
+      renderSimPanel();
+    }
+
+    function bindControlEvents() {
+      document.querySelectorAll(".pill-btn[data-dataset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.datasetSlug = btn.dataset.dataset;
+          state.selectedMatchingRank = null;
+          state.startNode = DATASETS[state.datasetSlug].default_start;
+          resetMapViewport(false);
+          recomputeAndRender();
+        });
+      });
+
+      document.getElementById("selectStart").addEventListener("change", e => {
+        state.startNode = e.target.value;
+        recomputeAndRender();
+      });
+
+      document.getElementById("selectAlgo").addEventListener("change", e => {
+        state.algo = e.target.value;
+        recomputeAndRender();
+      });
+
+      document.getElementById("chkShowLengths").addEventListener("change", e => {
+        state.showLengths = e.target.checked;
+        buildMapScene();
+      });
+
+      document.getElementById("chkShowStepNums").addEventListener("change", e => {
+        state.showStepNums = e.target.checked;
+        buildMapScene();
+      });
+
+      document.getElementById("chkForceClosed").addEventListener("change", e => {
+        state.forceClosedCircuit = e.target.checked;
+        state.selectedMatchingRank = null;
+        recomputeAndRender();
+      });
+
+      document.getElementById("btnRestoreOptimal").addEventListener("click", () => {
+        state.selectedMatchingRank = null;
+        recomputeAndRender();
+      });
+
+      document.getElementById("btnExportCsv").addEventListener("click", exportCurrentRouteCsv);
+      document.getElementById("btnResetZoom").addEventListener("click", () => resetMapViewport(true));
+    }
+
+    function stepPlaybackBy(delta) {
+      stopPlayback();
+      const nextIdx = Math.min(getMaxSteps(), Math.max(0, state.stepIdx + delta));
+      if (nextIdx === state.stepIdx) return;
+      state.stepIdx = nextIdx;
+      updateMapStep();
+      renderSimPanel();
+    }
+
+    function bindPlaybackEvents() {
+      document.getElementById("modeRouteBtn").addEventListener("click", () => setSimMode("route"));
+      document.getElementById("modeHierholzerBtn").addEventListener("click", () => setSimMode("hierholzer"));
+
+      document.getElementById("btnPrev").addEventListener("click", () => stepPlaybackBy(-1));
+      document.getElementById("btnNext").addEventListener("click", () => stepPlaybackBy(1));
+
+      document.getElementById("btnResetStep").addEventListener("click", () => {
+        stopPlayback();
+        state.stepIdx = 0;
+        updateMapStep();
+        renderSimPanel();
+      });
+
+      document.getElementById("stepSlider").addEventListener("input", e => {
+        stopPlayback();
+        state.stepIdx = Number(e.target.value);
+        updateMapStep();
+        renderSimPanel();
+      });
+
+      document.getElementById("selectSpeed").addEventListener("change", e => {
+        state.speedMs = Number(e.target.value);
+        if (state.playing) {
+          stopPlayback();
+          startPlayback();
+        }
+      });
+
+      document.getElementById("btnPlay").addEventListener("click", () => {
+        if (state.playing) stopPlayback();
+        else startPlayback();
+      });
+    }
+
+    function bindMapZoomPanEvents() {
+      const svg = document.getElementById("networkSvg");
+      svg.addEventListener("wheel", e => {
+        e.preventDefault();
+        const rect = svg.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const mouseX = ((e.clientX - rect.left) / rect.width) * SVG_WIDTH;
+        const mouseY = ((e.clientY - rect.top) / rect.height) * SVG_HEIGHT;
+        const prevZoom = state.zoom;
+        const nextZoom = Math.min(2.4, Math.max(0.65, prevZoom * (e.deltaY < 0 ? 1.12 : 0.89)));
+        const ratio = nextZoom / prevZoom;
+        state.panX = mouseX - (mouseX - state.panX) * ratio;
+        state.panY = mouseY - (mouseY - state.panY) * ratio;
+        state.zoom = nextZoom;
+        applyViewportTransform();
+      }, { passive: false });
+
+      let dragging = false;
+      let dragDist = 0;
+      let lastPt = null;
+      svg.addEventListener("pointerdown", e => {
+        if (e.button !== 0) return;
+        dragging = true;
+        dragDist = 0;
+        state.suppressNextNodeClick = false;
+        lastPt = { x: e.clientX, y: e.clientY };
+      });
+      window.addEventListener("pointermove", e => {
+        if (!dragging || !lastPt) return;
+        const dx = e.clientX - lastPt.x;
+        const dy = e.clientY - lastPt.y;
+        dragDist += Math.hypot(dx, dy);
+        if (dragDist > 5) state.suppressNextNodeClick = true;
+        const rect = svg.getBoundingClientRect();
+        const scaleX = rect.width > 0 ? SVG_WIDTH / rect.width : 1;
+        const scaleY = rect.height > 0 ? SVG_HEIGHT / rect.height : 1;
+        state.panX += dx * scaleX;
+        state.panY += dy * scaleY;
+        lastPt = { x: e.clientX, y: e.clientY };
+        applyViewportTransform();
+      });
+      const stopDragging = () => {
+        dragging = false;
+        lastPt = null;
+        if (state.suppressNextNodeClick) {
+          setTimeout(() => { state.suppressNextNodeClick = false; }, 0);
+        }
+      };
+      window.addEventListener("pointerup", stopDragging);
+      window.addEventListener("pointercancel", stopDragging);
+    }
+
+    function bindKeyboardShortcuts() {
+      window.addEventListener("keydown", e => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const activeEl = document.activeElement;
+        if (activeEl) {
+          const tag = activeEl.tagName;
+          if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || tag === "BUTTON" || activeEl.isContentEditable) {
+            return;
+          }
+          if (activeEl.getAttribute("role") === "tab") return;
+        }
+        if (e.key === " ") {
+          e.preventDefault();
+          if (state.playing) stopPlayback();
+          else startPlayback();
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          stepPlaybackBy(1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepPlaybackBy(-1);
+        } else if (e.key === "r" || e.key === "R") {
+          stopPlayback();
+          state.stepIdx = 0;
+          updateMapStep();
+          renderSimPanel();
+        }
+      });
+    }
+
+    function bindTabEvents() {
+      const tabs = Array.from(document.querySelectorAll('.tablist [role="tab"]'));
+      const panels = tabs.map(t => document.querySelector(`[aria-labelledby="${t.id}"]`));
+
+      function activateTab(tab, shouldFocus = false) {
+        tabs.forEach((t, idx) => {
+          const selected = t === tab;
+          t.setAttribute("aria-selected", String(selected));
+          t.tabIndex = selected ? 0 : -1;
+          const p = panels[idx];
+          if (selected) {
+            p.removeAttribute("hidden");
+            p.tabIndex = 0;
+          } else {
+            p.setAttribute("hidden", "until-found");
+            p.removeAttribute("tabindex");
+          }
+        });
+        tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+        if (shouldFocus) tab.focus();
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => activateTab(tab, false));
+        tab.addEventListener("keydown", e => {
+          if (e.key === "ArrowRight") { e.preventDefault(); activateTab(tabs[(idx + 1) % tabs.length], true); }
+          else if (e.key === "ArrowLeft") { e.preventDefault(); activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+          else if (e.key === "Home") { e.preventDefault(); activateTab(tabs[0], true); }
+          else if (e.key === "End") { e.preventDefault(); activateTab(tabs[tabs.length - 1], true); }
+        });
+        panels[idx].addEventListener("beforematch", () => activateTab(tab, false));
+      });
+    }
+
+    function initEvents() {
+      bindControlEvents();
+      bindPlaybackEvents();
+      bindMapZoomPanEvents();
+      bindKeyboardShortcuts();
+      bindTabEvents();
+    }
+
+    initEvents();
+    recomputeAndRender();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,171 @@
+{
+  "name": "Ví dụ 2 — Hình minh họa đề bài (6 giao lộ A–F)",
+  "description": "Đồ thị trong hình Infographic trang 9 đề bài: 6 giao lộ A–F và 9 đoạn đường hai chiều. Bậc các đỉnh: A=3, B=3, C=3, D=2, E=5, F=2 (4 đỉnh bậc lẻ: A, B, C, E) nên không tồn tại đường đi/chu trình Euler — xử lý bằng Người đưa thư Trung Hoa (3 cách ghép).",
+  "unit": "đoạn",
+  "default_start": "A",
+  "num_nodes": 6,
+  "num_edges": 9,
+  "total_length": 9.0,
+  "is_connected": true,
+  "is_all_nodes_connected": true,
+  "odd_vertices": [
+    "A",
+    "B",
+    "C",
+    "E"
+  ],
+  "nodes": [
+    {
+      "id": "A",
+      "name": "Giao lộ A",
+      "zone": "Infographic đề bài",
+      "node_type": "Giao lộ mẫu",
+      "x": 18,
+      "y": 72,
+      "degree": 3,
+      "is_odd": true
+    },
+    {
+      "id": "B",
+      "name": "Giao lộ B",
+      "zone": "Infographic đề bài",
+      "node_type": "Giao lộ mẫu",
+      "x": 50,
+      "y": 72,
+      "degree": 3,
+      "is_odd": true
+    },
+    {
+      "id": "C",
+      "name": "Giao lộ C",
+      "zone": "Infographic đề bài",
+      "node_type": "Giao lộ mẫu",
+      "x": 82,
+      "y": 72,
+      "degree": 3,
+      "is_odd": true
+    },
+    {
+      "id": "D",
+      "name": "Giao lộ D",
+      "zone": "Infographic đề bài",
+      "node_type": "Giao lộ mẫu",
+      "x": 18,
+      "y": 28,
+      "degree": 2,
+      "is_odd": false
+    },
+    {
+      "id": "E",
+      "name": "Giao lộ E",
+      "zone": "Infographic đề bài",
+      "node_type": "Giao lộ mẫu",
+      "x": 50,
+      "y": 28,
+      "degree": 5,
+      "is_odd": true
+    },
+    {
+      "id": "F",
+      "name": "Giao lộ F",
+      "zone": "Infographic đề bài",
+      "node_type": "Giao lộ mẫu",
+      "x": 82,
+      "y": 28,
+      "degree": 2,
+      "is_odd": false
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "E1",
+      "u": "A",
+      "v": "B",
+      "road_name": "Tuyến A–B",
+      "road_type": "Đoạn đường mẫu",
+      "length_m": 1.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E2",
+      "u": "B",
+      "v": "C",
+      "road_name": "Tuyến B–C",
+      "road_type": "Đoạn đường mẫu",
+      "length_m": 1.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E3",
+      "u": "A",
+      "v": "D",
+      "road_name": "Tuyến A–D",
+      "road_type": "Đoạn đường mẫu",
+      "length_m": 1.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E4",
+      "u": "A",
+      "v": "E",
+      "road_name": "Tuyến chéo A–E",
+      "road_type": "Đoạn đường mẫu",
+      "length_m": 1.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E5",
+      "u": "B",
+      "v": "E",
+      "road_name": "Tuyến B–E",
+      "road_type": "Đoạn đường mẫu",
+      "length_m": 1.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E6",
+      "u": "C",
+      "v": "E",
+      "road_name": "Tuyến chéo C–E",
+      "road_type": "Đoạn đường mẫu",
+      "length_m": 1.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E7",
+      "u": "C",
+      "v": "F",
+      "road_name": "Tuyến C–F",
+      "road_type": "Đoạn đường mẫu",
+      "length_m": 1.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E8",
+      "u": "D",
+      "v": "E",
+      "road_name": "Tuyến D–E",
+      "road_type": "Đoạn đường mẫu",
+      "length_m": 1.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    },
+    {
+      "edge_id": "E9",
+      "u": "E",
+      "v": "F",
+      "road_name": "Tuyến E–F",
+      "road_type": "Đoạn đường mẫu",
+      "length_m": 1.0,
+      "is_duplicated": false,
+      "source_edge_id": null
+    }
+  ]
+}

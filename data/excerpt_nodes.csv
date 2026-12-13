@@ -1,0 +1,5 @@
+﻿id,name,zone,node_type,x,y,degree,parity
+A,Ngã tư A,Ví dụ đề bài,Ngã tư mẫu,22,74,2,Chẵn
+B,Ngã tư B,Ví dụ đề bài,Ngã tư mẫu,54,52,3,Lẻ
+C,Ngã tư C,Ví dụ đề bài,Ngã tư mẫu,22,26,2,Chẵn
+D,Ngã tư D,Ví dụ đề bài,Ngã tư mẫu,84,52,1,Lẻ

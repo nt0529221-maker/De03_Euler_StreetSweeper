@@ -1,0 +1,10 @@
+﻿edge_id,u,v,road_name,road_type,length_m,unit,is_duplicated
+E1,A,B,Tuyến A–B,Đoạn đường mẫu,1,đoạn,False
+E2,B,C,Tuyến B–C,Đoạn đường mẫu,1,đoạn,False
+E3,A,D,Tuyến A–D,Đoạn đường mẫu,1,đoạn,False
+E4,A,E,Tuyến chéo A–E,Đoạn đường mẫu,1,đoạn,False
+E5,B,E,Tuyến B–E,Đoạn đường mẫu,1,đoạn,False
+E6,C,E,Tuyến chéo C–E,Đoạn đường mẫu,1,đoạn,False
+E7,C,F,Tuyến C–F,Đoạn đường mẫu,1,đoạn,False
+E8,D,E,Tuyến D–E,Đoạn đường mẫu,1,đoạn,False
+E9,E,F,Tuyến E–F,Đoạn đường mẫu,1,đoạn,False

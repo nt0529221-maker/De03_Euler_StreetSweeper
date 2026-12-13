@@ -1,0 +1,5 @@
+﻿Ma,Ten_Bo_Du_Lieu,So_Dinh,So_Canh_Goc,So_Dinh_Le,Phan_Loai_Euler,Can_CPP,So_Cach_Ghep_Cap,So_Canh_Nhan_Doi,Chieu_Dai_Ly_Tuong,Quang_Duong_Di_Lap,Quang_Duong_Thuc_Te,Ty_Le_Di_Lap_Pct,Don_Vi
+excerpt,Ví dụ 1 — Trích đoạn đề bài (4 ngã tư A–D),4,4,2,EULER_PATH,Không,0,0,4,0,4,0.00%,đoạn
+infographic,Ví dụ 2 — Hình minh họa đề bài (6 giao lộ A–F),6,9,4,NONE,Có,3,2,9,2,11,22.22%,đoạn
+scenario1,Kịch bản 1 — Khu vực Bắc Bình Thạnh (Thỏa Euler: 0 đỉnh lẻ),20,30,0,EULER_CIRCUIT,Không,0,0,12360,0,12360,0.00%,m
+scenario2,Kịch bản 2 — Khu vực Bắc Bình Thạnh (Không thỏa Euler: 6 đỉnh lẻ),20,29,6,NONE,Có,15,4,12040,1320,13360,10.96%,m

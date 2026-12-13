@@ -1,0 +1,21 @@
+﻿id,name,zone,node_type,x,y,degree,parity
+N01,Trạm tập kết xe – BXMĐ cũ,Phường 26,Trạm tập kết xe quét rác,10,86,2,Chẵn
+N02,Ngã tư Đinh Bộ Lĩnh – Nguyễn Xí,Phường 26,Ngã tư chính,30,88,2,Chẵn
+N03,Ngã tư Chu Văn An – Nơ Trang Long,Phường 12,Ngã tư chính,50,86,2,Chẵn
+N04,Ngã tư Phan Văn Trị – Lê Quang Định,Phường 11,Ngã tư trọng điểm,70,88,4,Chẵn
+N05,Vòng xoay Bình Lợi – Phạm Văn Đồng,Phường 13,Nút giao cửa ngõ,90,84,2,Chẵn
+N06,Ngã tư Đinh Bộ Lĩnh – Bùi Đình Túy,Phường 24,Ngã tư chính,10,62,3,Lẻ
+N07,Ngã tư Bùi Đình Túy – Phan Chu Trinh,Phường 24,Ngã tư nội khu,30,64,3,Lẻ
+N08,Ngã tư Phan Đăng Lưu – Bạch Đằng,Phường 14,Ngã tư chính,50,62,3,Lẻ
+N09,Ngã tư Xô Viết Nghệ Tĩnh – Bạch Đằng,Phường 25,Ngã tư trọng điểm,70,64,5,Lẻ
+N10,Ngã tư Ung Văn Khiêm – XVNT,Phường 25,Ngã tư chính,90,60,4,Chẵn
+N11,Ngã tư Điện Biên Phủ – Đinh Bộ Lĩnh,Phường 15,Ngã tư chính,10,38,2,Chẵn
+N12,Vòng xoay Hàng Xanh,Phường 21,Vòng xoay trọng điểm,30,40,3,Lẻ
+N13,Ngã tư Điện Biên Phủ – Võ Oanh (Cổng UTH),Phường 25,Nút giao UTH,50,38,4,Chẵn
+N14,Ngã tư Điện Biên Phủ – Nguyễn Gia Trí (D2),Phường 25,Ngã tư trọng điểm,70,40,3,Lẻ
+N15,Ngã tư Điện Biên Phủ – Ung Văn Khiêm,Phường 25,Ngã tư chính,90,36,4,Chẵn
+N16,Ngã tư Trường Sa – Cầu Bông,Phường 17,Giao lộ ven kênh,10,14,2,Chẵn
+N17,Ngã tư Trường Sa – Cầu Điện Biên Phủ,Phường 17,Giao lộ ven kênh,30,12,2,Chẵn
+N18,Ngã tư Nguyễn Hữu Cảnh – Võ Oanh,Phường 22,Ngã tư nội khu,50,14,2,Chẵn
+N19,Ngã tư Nguyễn Hữu Cảnh – D2 nối dài,Phường 22,Ngã tư chính,70,12,4,Chẵn
+N20,Cầu Sài Gòn – Công viên Vinhomes,Phường 22,Nút giao ven sông,90,16,2,Chẵn
