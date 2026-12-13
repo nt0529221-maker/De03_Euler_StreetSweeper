@@ -4,6 +4,8 @@
 > **Chủ đề:** Chương 6 (Chu trình / Đường đi Euler & Thuật toán Hierholzer) kết hợp Chương 8 (Đường đi ngắn nhất Dijkstra / Floyd-Warshall & Bài toán Người đưa thư Trung Hoa — Chinese Postman Problem)  
 > **Chuẩn đầu ra:** CLO1, CLO2, CLO3 — Rubric A5.4
 
+**Link chạy trực tiếp trên web (GitHub Pages):** [Mở giao diện mô phỏng (web_demo.html)](https://nt0529221-maker.github.io/De03_Euler_StreetSweeper/web_demo.html)
+
 ---
 
 ## 1. Cấu trúc thư mục dự án
@@ -11,6 +13,7 @@
 ```text
 De03_Euler_StreetSweeper/
 ├── main.py                      # CLI: --all, --benchmark, --interactive, --sync-web, --algo, --closed
+├── index.html                   # Tự động chuyển hướng sang web_demo.html khi mở link GitHub Pages
 ├── web_demo.html                # Giao diện trực quan chạy ĐỘC LẬP trên trình duyệt (hỗ trợ Bitmask DP, xuất CSV)
 ├── README.md                    # Hướng dẫn cài đặt và vận hành
 ├── requirements.txt             # Thư viện tùy chọn (đối chiếu NetworkX & Edmonds' Blossom O(k^3) khi k > 20)
